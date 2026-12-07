@@ -13,7 +13,7 @@
 
 <p align="center">
   Now with English support — the same deep-metaphor method, rebuilt for Latin letterforms.<br>
-  See <code>references/english-metaphor-mapping.md</code>, <code>references/english-prompt-templates.md</code>, and <code>examples/english/</code>.
+  See <code>references/english-metaphor-mapping.md</code>, <code>references/english-prompt-templates.md</code>, <code>references/english-evolution.md</code>, and <code>examples/english/</code>.
 </p>
 
 ---
@@ -83,6 +83,8 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
 
 **Preference learning:** Your preferred styles, colors, aspect ratios, and complexity levels accumulate over time. After 3 successful uses of a style, it becomes a "strong preference." After 2 rejections, it gets de-weighted.
 
+> **Implementation dependency:** Within a single conversation, preferences are read directly from the dialogue history. Cross-session accumulation requires the host agent platform to provide persistent memory (a memory file, user profile, or similar) — this Skill is static Markdown and ships no storage layer of its own. Without host-side memory, preference learning applies within the current conversation only. Full mechanism: `references/evolution.md` (Chinese) / `references/english-evolution.md` (English).
+
 ---
 
 ## Showcase
@@ -96,43 +98,43 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
   <td align="center" width="50%">
     <b>爱情 · 双星轨道</b><br>
     <em>"Two stars locked in eternal orbit"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/73389eb4b6d2461c9307eb14b08940f2.png" width="100%">
+    <img src="examples/images/zh/73389eb4b6d2461c9307eb14b08940f2.png" width="100%">
   </td>
   <td align="center" width="50%">
     <b>幸福 · 暖光镂空</b><br>
     <em>"Warm light shining through cut-out letters"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/8cb36155c26b4552babcd44767e83741.png" width="100%">
+    <img src="examples/images/zh/8cb36155c26b4552babcd44767e83741.png" width="100%">
   </td>
 </tr>
 <tr>
   <td align="center" width="50%">
     <b>欲望 · 丝绒金液</b><br>
     <em>"Liquid gold swirling in black velvet"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/b1c9ed7128e9447eb7b1d9198f2b46c4.png" width="100%">
+    <img src="examples/images/zh/b1c9ed7128e9447eb7b1d9198f2b46c4.png" width="100%">
   </td>
   <td align="center" width="50%">
     <b>奋斗 · 攀登者</b><br>
     <em>"A climber's silhouette against golden dawn"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/d53daf4588b5485b80f4aa54025fa4d9.png" width="100%">
+    <img src="examples/images/zh/d53daf4588b5485b80f4aa54025fa4d9.png" width="100%">
   </td>
 </tr>
 <tr>
   <td align="center" width="50%">
     <b>欲望 · 万手攀援</b><br>
     <em>"A thousand hands reaching upward — desire as collective gravity"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/2c0a8d0ee0ff421088136166e6186ef0.png" width="100%">
+    <img src="examples/images/zh/2c0a8d0ee0ff421088136166e6186ef0.png" width="100%">
   </td>
   <td align="center" width="50%">
     <b>奋斗 · 千里长跑</b><br>
     <em>"A thousand runners on a winding mountain road at dawn"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/55500f54730445f2996d9968ba322315.png" width="100%">
+    <img src="examples/images/zh/55500f54730445f2996d9968ba322315.png" width="100%">
   </td>
 </tr>
 <tr>
   <td align="center" colspan="2">
     <b>幸福 · 人间烟火</b><br>
     <em>"Happiness is a warm bowl of rice — the ordinary, the abundant"</em><br>
-    <img src="https://platform-outputs.agnes-ai.space/images/text-to-image/2026/06/f587d107f4964d6bb7806be34b9d6fe7.png" width="100%">
+    <img src="examples/images/zh/f587d107f4964d6bb7806be34b9d6fe7.png" width="100%">
   </td>
 </tr>
 </table>
@@ -234,20 +236,23 @@ After each generation, answer one question. The Skill learns.
 font-aesthetics/
 ├── SKILL.md                          # Core: personality + workflow + bottom lines
 ├── UPGRADE-NOTES.md                  # Design philosophy: personality-driven design
+├── CHANGELOG.md                      # Version history
 ├── README.md                         # This file
-├── LICENSE                           # Apache 2.0
+├── LICENSE                           # MIT
 ├── references/
 │   ├── metaphor-mapping.md           # Metaphor notebook: deep word → metaphor mappings
 │   ├── prompt-templates.md           # Two prompt templates (Author + Xiao Xiaodong)
 │   ├── evolution.md                  # Growth instinct: feedback → diagnosis → iteration
 │   ├── english-metaphor-mapping.md   # English metaphor notebook: 22 words, Latin letterform toolbox
-│   └── english-prompt-templates.md   # English prompt templates (Author + Xiao Xiaodong), English spelling checks
+│   ├── english-prompt-templates.md   # English prompt templates (Author + Xiao Xiaodong), English spelling checks
+│   └── english-evolution.md          # English growth instinct: feedback → diagnosis → iteration
 └── examples/
-    ├── 01-奋斗/
-    ├── 02-孤独/
-    ├── 03-幸福/
-    ├── 04-欲望/
-    ├── 05-爱情/
+    ├── 爱情_字体美学五方案.md         # 5 schemes each + generation prompts
+    ├── 幸福_字体美学五方案.md
+    ├── 欲望_字体美学五方案.md
+    ├── 奋斗_字体美学五方案.md
+    ├── 孤独_字体美学五方案.md
+    ├── images/zh/                    # Self-hosted showcase images (Chinese)
     └── english/                      # LOVE, HAPPINESS, DESIRE, STRUGGLE, LONELINESS — 5 schemes each + poster images
 ```
 
@@ -265,13 +270,15 @@ font-aesthetics/
 
 ## Platform Compatibility
 
+The Skill is plain Markdown with no platform-specific code — its core requirement is only that the agent can load `SKILL.md` plus the `references/` folder.
+
 | Platform | Setup | Status |
 |----------|-------|--------|
-| **OpenClaw** | `git clone` into skills directory | ✅ Compatible |
-| **Windsurf / Claude Code** | `git clone` into `.skills` directory | ✅ Compatible |
-| **Cursor** | `git clone` into `.cursor/rules` directory | ✅ Compatible |
-| **WorkBuddy / QClaw** (Tencent) | Upload SKILL.md + references/ | ✅ Compatible |
-| **Any markdown-skill agent** | Point agent to SKILL.md | ✅ Compatible |
+| **Any markdown-skill agent** | Point agent to SKILL.md + references/ | ✅ Core mechanism — all the Skill needs |
+| **Claude Code / Windsurf / Cursor** | `git clone` into the framework's skills/rules directory | 🔧 Expected to work — test on your side |
+| **OpenClaw / WorkBuddy / QClaw** (Tencent) | Upload SKILL.md + references/ via skill management UI | 🔧 Expected to work — verify token budget |
+
+> Platform-specific directory conventions and context limits vary. The ✅ row is what the Skill actually guarantees; the 🔧 rows are community-reported setups we have not re-verified on every release.
 
 ---
 
@@ -279,8 +286,8 @@ font-aesthetics/
 
 This Skill is built upon the pioneering work of:
 
-- **小小东** — Original "typographic concept poster" prompt design
-- **你说的完全正确** — Extended version with 14 design constraints
+- **小小东** — Original "typographic concept poster" prompt design (source of Template B)
+- **你说的完全正确** — Extended version with 14 design constraints (source of Template A's 14 rules, re-distilled by this repo's author)
 
 Prompt sources: [WeChat Article](https://mp.weixin.qq.com/s/c9R-1bx01nrzbZp9hN-3sQ)
 

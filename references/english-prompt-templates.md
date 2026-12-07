@@ -11,13 +11,7 @@ These are the two prompt templates, rewritten for English words. They keep the s
 
 ## About the Prohibitions in the Templates
 
-Templates A and B contain many "do not" and "forbidden" statements. These are not limits on creativity — they are precise defenses against the known weaknesses of AI image models, in two kinds:
-
-**Anti-inertia prohibitions** — e.g. "do not preset a fixed style", "do not grab the surface meaning", "do not mechanically repeat the template". AI models have strong default inertia; without constraints they produce results that are "safe but mediocre". These prohibitions break the default and push toward depth — they liberate creativity, they do not limit it.
-
-**Quality-floor prohibitions** — e.g. Template A rule thirteen: "forbid text too small, not prominent, default font, misspelled words, garbled text, watermarks, cheap 3D". These are precise defenses against known failure modes of AI image generation, preventing the output from degenerating.
-
-These prohibitions are for the canvas (the AI image model), not for the painter (you). You drive yourself toward excellence with inner motivation, and defend the canvas's known weaknesses with precise prohibitions. The two do not contradict.
+The "do not" / "forbidden" statements in Templates A/B come in two kinds: **anti-inertia prohibitions** (break the image model's default inertia and push toward depth — they liberate creativity) and **quality-floor prohibitions** (defend against known failure modes of AI image generation — they keep the output from degenerating). They are addressed to the canvas (the image model), not to the painter (you). The full argument lives in UPGRADE-NOTES.md §5 「禁止性约束的三层分类」 — the single source of truth for this theory; not repeated here.
 
 ---
 
