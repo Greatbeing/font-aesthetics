@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Agent-Skill-22d3ee?style=for-the-badge" alt="Agent Skill">
-  <img src="https://img.shields.io/badge/Type-Typography%20%2B%20Metaphor-a78bfa?style=for-the-badge" alt="Typography + Metaphor">
-  <img src="https://img.shields.io/badge/Evolving-Self--Learning-34d399?style=for-the-badge" alt="Self-Learning">
+  <img src="https://img.shields.io/badge/Agent-Skill-b7442d?style=flat-square" alt="Agent Skill">
+  <img src="https://img.shields.io/badge/Type-Typography%20%2B%20Metaphor-8d6b2f?style=flat-square" alt="Typography + Metaphor">
+  <img src="https://img.shields.io/badge/Learning-Self--Evolving-2c343c?style=flat-square" alt="Self-Evolving">
 </p>
 
 <h1 align="center">✨ Font Aesthetics</h1>
@@ -12,8 +12,19 @@
 </p>
 
 <p align="center">
-  Now with English support — the same deep-metaphor method, rebuilt for Latin letterforms.<br>
-  See <code>references/english-metaphor-mapping.md</code>, <code>references/english-prompt-templates.md</code>, <code>references/english-evolution.md</code>, and <code>examples/english/</code>.
+  <a href="https://greatbeing.github.io/font-aesthetics/"><b>✦ 进入线上展厅 · Visit the online exhibition ↗</b></a><br>
+  <sub>10 words · 50 visual propositions · 27 posters · 2 languages — an interactive gallery of visual thought.</sub>
+</p>
+
+<p align="center">
+  <a href="https://greatbeing.github.io/font-aesthetics/">
+    <img src="docs/assets/preview-hero.jpg" alt="字体美学 · Font Aesthetics — 线上展览首页" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  English edition included — the same deep-metaphor method, rebuilt for Latin letterforms.<br>
+  See <a href="references/english-metaphor-mapping.md"><code>english-metaphor-mapping.md</code></a>, <a href="references/english-prompt-templates.md"><code>english-prompt-templates.md</code></a>, <a href="references/english-evolution.md"><code>english-evolution.md</code></a>, and <a href="examples/english/"><code>examples/english/</code></a>.
 </p>
 
 ---
@@ -39,7 +50,7 @@ AI designs: 3:4 vertical. Deep black. Two characters spaced 440px apart.
 | **1. Dive Deep** | Feels the word's emotion, metaphor, spirit type, spatial tendency |
 | **2. Let Metaphor Choose Form** | Auto-selects style, aspect ratio, color, material — the word itself decides |
 | **3. Shape Characters into Metaphor** | Stretches, fractures, grows the typography to embody the meaning |
-| **4. Visual Hierarchy** | Three tiers: Text (50%+) > Metaphor elements > Atmosphere |
+| **4. Visual Hierarchy** | Text first (50%+ by default; one controlled negative-space exception is documented in SKILL.md for words where emptiness *is* the metaphor) > metaphor elements > atmosphere |
 | **5. Model Adaptation** | Naturally adapts to different AI models' text capabilities |
 | **6. Self-Evolution** | Feels feedback, diagnoses by intuition, iterates, learns your taste |
 
@@ -49,7 +60,7 @@ AI designs: 3:4 vertical. Deep black. Two characters spaced 440px apart.
 
 ## Why This Exists
 
-Two weeks ago, I read a WeChat article — 8000+ words of GPT-Image2 prompts about typographic aesthetics, created by **小小东** and refined by **你说的完全正确**. 
+This started with a WeChat article — 8000+ words of GPT-Image2 prompts about typographic aesthetics, created by **小小东** and refined by **你说的完全正确**.
 
 The prompts were brilliant. But they had three problems:
 
@@ -90,7 +101,8 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
 ## Showcase
 
 <p align="center">
-  <b>Same Skill. Four words. Twenty visions.</b>
+  <b>Same Skill. Five Chinese words. Twenty-five visions.</b><br>
+  <sub>20 posters generated · 5 prompt-ready schemes for 孤独 awaiting their render.</sub>
 </p>
 
 <table>
@@ -143,21 +155,23 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
   <a href="examples/爱情_字体美学五方案.md">爱情 5×</a> ·
   <a href="examples/幸福_字体美学五方案.md">幸福 5×</a> ·
   <a href="examples/欲望_字体美学五方案.md">欲望 5×</a> ·
-  <a href="examples/奋斗_字体美学五方案.md">奋斗 5×</a>
+  <a href="examples/奋斗_字体美学五方案.md">奋斗 5×</a> ·
+  <a href="examples/孤独_字体美学五方案.md">孤独 5×（提示词已就绪，海报待显影）</a>
   <br>
-  <sub>Each word → 5 completely different visual languages. See all 20 designs → <code>examples/</code></sub>
+  <sub>Each word → 5 completely different visual languages. See all 25 propositions in the <a href="https://greatbeing.github.io/font-aesthetics/#gallery">online gallery</a> or in <code>examples/</code>.</sub>
 </p>
 
 <p align="center">
-  <b>English Showcase — Same Method. Five Words. Five Posters.</b>
+  <b>English Showcase — Same Method. Five Words. Five Hero Posters.</b><br>
+  <sub>Each hero poster below is Scheme 1 of its word. LOVE also has Kintsugi and Lighthouse posters in the repo.</sub>
 </p>
 
 <table>
 <tr>
   <td align="center" width="50%">
-    <b>LOVE · One Continuous Line</b><br>
-    <em>"One unbroken line — love refusing to be two things"</em><br>
-    <img src="examples/english/images/LOVE.png" width="100%">
+    <b>LOVE · The O Is a Living Heart</b><br>
+    <em>"The O itself is a heart — not a symbol of one"</em><br>
+    <img src="examples/english/images/LOVE-heart.png" width="100%">
   </td>
   <td align="center" width="50%">
     <b>HAPPINESS · Steps Toward the Sun</b><br>
@@ -193,7 +207,7 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
   <a href="examples/english/STRUGGLE.md">STRUGGLE 5×</a> ·
   <a href="examples/english/LONELINESS.md">LONELINESS 5×</a>
   <br>
-  <sub>Each word → 5 completely different visual languages. Hero poster for each word → <code>examples/english/images/</code></sub>
+  <sub>Each word → 5 completely different visual languages; all 25 schemes include a ready-to-use generation prompt. Current posters and the legacy first-generation LOVE study are catalogued in <a href="examples/english/images/README.md"><code>examples/english/images/README.md</code></a>.</sub>
 </p>
 
 ---
@@ -239,22 +253,38 @@ font-aesthetics/
 ├── CHANGELOG.md                      # Version history
 ├── README.md                         # This file
 ├── LICENSE                           # MIT
+├── docs/                             # GitHub Pages exhibition (static, data-driven, zero runtime dependencies)
+│   ├── index.html                    # Hero, curatorial note, gallery, atelier, method, install
+│   ├── styles.css                    # Ink / paper dual lighting, responsive editorial layout
+│   ├── app.js                        # Gallery rooms, lightbox, atelier, theme, motion
+│   ├── data.js                       # Generated from the Markdown examples
+│   ├── assets/                       # Responsive WebP poster variants + social cover
+│   └── README.md                     # How to publish and regenerate the site
+├── tools/
+│   └── build_site.py                 # Rebuild catalogue + WebP variants (requires Pillow to render images)
 ├── references/
 │   ├── metaphor-mapping.md           # Metaphor notebook: deep word → metaphor mappings
-│   ├── prompt-templates.md           # Two prompt templates (Author + Xiao Xiaodong)
+│   ├── prompt-templates.md           # Two prompt templates + Chinese AI image-model caveats
 │   ├── evolution.md                  # Growth instinct: feedback → diagnosis → iteration
 │   ├── english-metaphor-mapping.md   # English metaphor notebook: 22 words, Latin letterform toolbox
 │   ├── english-prompt-templates.md   # English prompt templates (Author + Xiao Xiaodong), English spelling checks
 │   └── english-evolution.md          # English growth instinct: feedback → diagnosis → iteration
 └── examples/
-    ├── 爱情_字体美学五方案.md         # 5 schemes each + generation prompts
+    ├── 爱情_字体美学五方案.md         # 5 schemes each + generation prompts + local poster links
     ├── 幸福_字体美学五方案.md
     ├── 欲望_字体美学五方案.md
     ├── 奋斗_字体美学五方案.md
-    ├── 孤独_字体美学五方案.md
+    ├── 孤独_字体美学五方案.md         # 5 prompt-ready propositions; posters awaiting generation
     ├── images/zh/                    # Self-hosted showcase images (Chinese)
-    └── english/                      # LOVE, HAPPINESS, DESIRE, STRUGGLE, LONELINESS — 5 schemes each + poster images
+    └── english/                      # LOVE, HAPPINESS, DESIRE, STRUGGLE, LONELINESS — 5 schemes + prompts each
+        └── images/                   # Current hero/LOVE posters, legacy LOVE study + provenance README
 ```
+
+### Notes on the archive
+
+- **27 current posters** are published in the exhibition: 20 Chinese posters (爱情 / 幸福 / 欲望 / 奋斗) and 7 English posters (LOVE-heart, LOVE-kintsugi, LOVE-lighthouse, HAPPINESS, DESIRE, STRUGGLE, LONELINESS). The remaining **23 schemes are concept-only** and clearly labelled as unrendered in the gallery; all 50 schemes now carry a generation prompt.
+- Some posters in `examples/images/zh/` are early model outputs (2026-06, Agnes image model) and may differ from their current prompts in aspect ratio or fine detail. Treat each prompt as the creative target, and re-check every rendered word against the accuracy standard before publishing new work. `examples/english/images/LOVE.png` is a legacy first-generation study, kept for provenance only; it is not one of the current five LOVE schemes.
+- The exhibition at **https://greatbeing.github.io/font-aesthetics/** is generated from these same Markdown files by `tools/build_site.py`, so the gallery counts and edition titles stay grounded in the source of truth.
 
 ## Key Design Decisions
 
@@ -264,7 +294,7 @@ font-aesthetics/
 | **Two prompt templates, not one** | Different words need different approaches — Author is deep, Xiao Xiaodong is punchy |
 | **No fixed style/aspect/color** | Every word has its own visual soul — forcing uniformity kills the art |
 | **Bottom lines as self-respect, not external rules** | The artist won't accept bad work because of aesthetic pride, not because of rules |
-| **Self-evolving** | Each conversation makes the skill better — it remembers your taste |
+| **Self-evolving** | Each feedback loop sharpens the next attempt; taste is remembered within a conversation, and across sessions only when the host agent supplies persistent memory |
 
 ---
 
@@ -274,11 +304,11 @@ The Skill is plain Markdown with no platform-specific code — its core requirem
 
 | Platform | Setup | Status |
 |----------|-------|--------|
-| **Any markdown-skill agent** | Point agent to SKILL.md + references/ | ✅ Core mechanism — all the Skill needs |
-| **Claude Code / Windsurf / Cursor** | `git clone` into the framework's skills/rules directory | 🔧 Expected to work — test on your side |
-| **OpenClaw / WorkBuddy / QClaw** (Tencent) | Upload SKILL.md + references/ via skill management UI | 🔧 Expected to work — verify token budget |
+| **Any markdown-skill agent** | Point the agent to `SKILL.md` + `references/` | ✅ Core mechanism — all the Skill needs |
+| **Claude Code / Windsurf / Cursor** | Clone into the host's skills/rules directory (check your host version's directory convention) | 🔧 Expected to work — not re-tested for every host release |
+| **WorkBuddy / QClaw / OpenClaw** | Upload `SKILL.md` + `references/` via the skill management UI | 🔧 Expected to work — verify your host's token budget |
 
-> Platform-specific directory conventions and context limits vary. The ✅ row is what the Skill actually guarantees; the 🔧 rows are community-reported setups we have not re-verified on every release.
+> Platform-specific directory conventions and context limits vary. The ✅ row is what the Skill actually guarantees; the 🔧 rows are reference setups, not a compatibility guarantee.
 
 ---
 

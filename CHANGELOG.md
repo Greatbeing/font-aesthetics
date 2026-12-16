@@ -2,6 +2,35 @@
 
 本仓库不沿用语义化版本号前的历史以 commit 记录为准；自 v1.1.0 起记录用户可感知的变更。
 
+## v1.2.0 — 2026-12-16
+
+「展览与一致性」版本：新增线上展厅，补齐英文示例提示词，并修复评审发现的文档断链与口径冲突。
+
+### 新增：线上展览（GitHub Pages）
+
+- 用一套独立策展的静态站点替代初版落地页：`docs/index.html`、`styles.css`、`app.js`、`data.js` 与 `docs/assets/`，无运行时框架依赖。站点入口已设为仓库 About 的 Website 链接：<https://greatbeing.github.io/font-aesthetics/>。
+- 新结构按「展厅」浏览十词五十案：每词一个独立展厅（中文 / English 切换），27 张现行海报以大幅编辑式网格呈现；23 个概念方案明确标注“未显影 / UNREALIZED”，并以可读的字体概念牌而非空白占位呈现。
+- 新增 **造像台（The Atelier）**：六个完整策展命题（自由 / 控制 / 时间 / 沉默 / 梦 / 远方）+ 任意词造像委托，可一键复制给 Agent；**六次转译**方法论、**灯箱**（色彩、构图、完整意象与生成提示词、上一件/下一件、焦点约束）与「夜展 / 纸色」双灯光。
+- 展示资产改为响应的 WebP 变体（480w / 900w，共 3.8 MB，较约 47 MB 源 PNG 显著变轻），附带副标题、Open Graph 元数据与骨架化加载。`tools/build_site.py` 可从 Markdown 重建 `data.js` 与图片变体。
+- 视觉：墨夜与暖纸对照的展览识别、朱砂与旧金点缀、衬线巨幅标题、精选作品轮换、细颗粒、滚动显现、键盘可达的导航与移动端独立菜单——移动端导航不再挤压换行。
+
+### 修复：示例与文档一致性
+
+- **中文示例配图断链**：五份中文示例里的 20 处 `examples/images/zh/...` 相对链接改为 `images/zh/...`，与文件所在目录一致（20/20 修复）。
+- **LOVE 展示口径**：README 英文 Showcase 改用现行方案一 *The O Is a Living Heart* 与 `LOVE-heart.png`；`examples/english/images/README.md` 区分 5 张各词 hero、LOVE 的 Kintsugi / Lighthouse 两张额外当前海报，以及仅作历史留存的旧稿 `LOVE.png`。
+- **英文提示词补齐**：为 HAPPINESS、DESIRE、STRUGGLE、LONELINESS 四个文件共 20 个方案补上可直接使用的英文 Generation prompt，与 LOVE.md 体裁统一——现在全部 50 个方案都有提示词。
+- **拼写示例修正**：STRUGGLE 方案四「Two Weights Arguing」中 `STRU in Black, GLE in Light` 少了一个 G，更正为 `STRUG in Black, GLE in Light`。
+- **中文 Showcase 口径**：README 标题更新为「五词、二十五案、20 张海报 + 孤独 5 个提示词方案待显影」，补上「孤独 5×」入口与准确链接；新增 `docs/`、`tools/` 与图片说明的文件树。
+- **留白型例外写入方法论**：明确 LONELINESS 方案一以「空旷/缺席」为主角的非常态构图边界——文字仍是唯一且最清晰的语义锚点，其他命题仍遵循文字占画面 50% 以上的常态；SKILL.md 与英文隐喻笔记本同步说明。
+- **中文提示词工具箱补全 AI 模型 caveat**：移植语言无关的技术前提（模型是在画字不是排字、字体名要配质感描述、逐字核对、真实字体合成兜底），英文提示词工具箱与中文版保护强度对齐。
+- **成长机制英文版补案例**：`references/english-evolution.md` 新增真实 Overthrow 案例指针，指向 `examples/english/LOVE.md` 的 *What changed vs. the original five schemes*。
+- **平台兼容表**：移除易误读的国别括注，改为诚实的参考性说明；补充归档现状说明（早期中文海报与现提示词可能存在画幅/细节差异）。
+
+### 已知未修项（如实记录）
+
+- 23 个概念方案（中文「孤独」5 案 + 英文 18 案）尚未生成海报；展页与 README 均明确标注，不以占位图冒充成品。
+- 部分早期中文海报（2026-06 生成）与其提示词的画幅或细节并非一一对应，个别图形还有多字/走形现象；本次不重绘既有作品，在 README「Notes on the archive」中如实说明，并建议再发布前按准确性标准复核或重绘。
+
 ## v1.1.0 — 2026-12-07
 
 依据全库深度评审（REVIEW-REPORT）完成系统性修复。

@@ -1,281 +1,803 @@
-/* Font Aesthetics — 画廊数据、筛选、灯箱、主题与滚动效果 */
+/* ═══════════════════════════════════════════════════════════════════
+   FONT AESTHETICS — Exhibition interactions
+   Vanilla JS. No dependencies, no build step.
+   ═══════════════════════════════════════════════════════════════════ */
+(() => {
+  'use strict';
 
-const RAW = 'https://raw.githubusercontent.com/Greatbeing/font-aesthetics/master/examples/';
+  const CATALOG = window.FA_CATALOG;
+  if (!CATALOG) return;
 
-// 中文：5 词 × 5 方案，配图文件名逐一核对自 examples/*.md
-const ZH = [
-  { word: '爱情', schemes: [
-    { name: '双旋共舞', metaphor: '相遇 · 纠缠', img: '84f104ec95c64cbf9ba9442556422247.png' },
-    { name: '水彩泪痕', metaphor: '脆弱 · 真实', img: '2a92d61080fe4e7886e87055567ccbcf.png' },
-    { name: '咫尺呼吸', metaphor: '亲密 · 距离', img: '7535562ddfba4e2983ddae6bbe43caea.png' },
-    { name: '双星轨道', metaphor: '永恒 · 引力', img: '73389eb4b6d2461c9307eb14b08940f2.png' },
-    { name: '双墨交融', metaphor: '融合 · 化一', img: 'd3c3946a43b64d6d9975455a5f631dc2.png' },
-  ]},
-  { word: '幸福', schemes: [
-    { name: '剪影童趣', metaphor: '纯真 · 回望', img: 'ac90f420e97d496ab184af79889c1038.png' },
-    { name: '人间烟火', metaphor: '日常 · 丰盛', img: 'f587d107f4964d6bb7806be34b9d6fe7.png' },
-    { name: '暖光镂空', metaphor: '通透 · 温暖', img: '8cb36155c26b4552babcd44767e83741.png' },
-    { name: '剪纸囍字', metaphor: '民俗 · 喜庆', img: '3e4b23e9b0a141baa67f4475a9fe8dfd.png' },
-    { name: '霓虹家宴', metaphor: '现代 · 团聚', img: '9a1788da841947f299942e26a4584567.png' },
-  ]},
-  { word: '欲望', schemes: [
-    { name: '丝绒金液', metaphor: '贪婪 · 流动', img: 'b1c9ed7128e9447eb7b1d9198f2b46c4.png' },
-    { name: '万手攀援', metaphor: '执念 · 群体', img: '2c0a8d0ee0ff421088136166e6186ef0.png' },
-    { name: '毒花荆棘', metaphor: '诱惑 · 危险', img: 'c3e3e81520c645a59a555b682f0e0924.png' },
-    { name: '屏幕之城', metaphor: '消费 · 幻象', img: 'd193f69f6cbf4ef895ce8da93101c0fd.png' },
-    { name: '巴洛克幻梦', metaphor: '过度 · 奢华', img: '2e05a0380fe04fa493f4466c7857c68e.png' },
-  ]},
-  { word: '奋斗', schemes: [
-    { name: '攀登者', metaphor: '目标 · 攀登', img: 'd53daf4588b5485b80f4aa54025fa4d9.png' },
-    { name: '血印攀岩', metaphor: '代价 · 坚持', img: '74aaab6d3ab8442188674e34dd401e9f.png' },
-    { name: '熔炉锻造', metaphor: '淬炼 · 成形', img: 'dd1f86e370294f32bb0de40b9219d331.png' },
-    { name: '破石而出', metaphor: '突破 · 束缚', img: '13a17b8688e94ee58d764f18df795e45.png' },
-    { name: '千里长跑', metaphor: '漫长 · 坚持', img: '55500f54730445f2996d9968ba322315.png' },
-  ]},
-  { word: '孤独', schemes: [
-    { name: '消散的回声', metaphor: '回应 · 缺席', img: null },
-    { name: '尺度的失衡', metaphor: '个体 · 虚空', img: null },
-    { name: '断裂的纪念碑', metaphor: '记忆 · 断裂', img: null },
-    { name: '未抵达的微粒', metaphor: '声音 · 未达', img: null },
-    { name: '秩序中的失位', metaphor: '位置 · 错位', img: null },
-  ]},
-];
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const BASE = 'https://greatbeing.github.io/font-aesthetics/';
+  const GH_BLOB = 'https://github.com/Greatbeing/font-aesthetics/blob/master/';
 
-// 英文：5 词 × 5 方案；仅已有海报者给出 img，其余为提示词待生成
-const EN = [
-  { word: 'LOVE', schemes: [
-    { name: 'The O Is a Living Heart', metaphor: '心即 O', img: 'LOVE-heart.png' },
-    { name: 'Kintsugi', metaphor: '破碎后以金相接', img: 'LOVE-kintsugi.png' },
-    { name: 'The Word Burns', metaphor: '燃而不尽', img: null },
-    { name: 'The Word Is a Lighthouse', metaphor: '黑暗中的光', img: 'LOVE-lighthouse.png' },
-    { name: 'The O Is an Eclipse', metaphor: '罕见而完整的天象', img: null },
-  ]},
-  { word: 'HAPPINESS', schemes: [
-    { name: 'Steps Toward the Sun', metaphor: '向光而行', img: 'HAPPINESS.png' },
-    { name: 'The Ascenders Reach Up', metaphor: '上升的笔画', img: null },
-    { name: 'Light Weight, Barely There', metaphor: '轻盈', img: null },
-    { name: 'The Double P, Two Heartbeats', metaphor: '双 P 心跳', img: null },
-    { name: 'Sunshine in the Counters', metaphor: '字怀中的阳光', img: null },
-  ]},
-  { word: 'DESIRE', schemes: [
-    { name: 'Letters Stretched Like Flame', metaphor: '如火焰拉伸', img: 'DESIRE.png' },
-    { name: 'The Pull Toward the Center', metaphor: '向心牵引', img: null },
-    { name: 'The Hollow Counters', metaphor: '空洞的字怀', img: null },
-    { name: 'Tight Tracking, No Air', metaphor: '没有呼吸的紧排', img: null },
-    { name: 'The S as a River', metaphor: 'S 如河流', img: null },
-  ]},
-  { word: 'STRUGGLE', schemes: [
-    { name: 'Fractured Letters Under Pressure', metaphor: '压力下的碎裂', img: 'STRUGGLE.png' },
-    { name: 'The Sinking Descender', metaphor: '下沉的降部', img: null },
-    { name: 'The T as a Pillar About to Fall', metaphor: '欲倾的柱', img: null },
-    { name: 'Two Weights Arguing', metaphor: '两种重量的争执', img: null },
-    { name: 'The Baseline Shattered', metaphor: '破碎的基线', img: null },
-  ]},
-  { word: 'LONELINESS', schemes: [
-    { name: 'A Small Word in a Vast Empty Field', metaphor: '广袤空场中的小字', img: 'LONELINESS.png' },
-    { name: 'The Dot of the I, Lost', metaphor: '迷失的点', img: null },
-    { name: 'The Long Word as a Horizon', metaphor: '词即地平线', img: null },
-    { name: 'The Counters Closing Down', metaphor: '闭合的字怀', img: null },
-    { name: 'One Letter Left Behind', metaphor: '被留下的字母', img: null },
-  ]},
-];
+  const html = document.documentElement;
+  const body = document.body;
+  const header = $('#siteHeader');
+  const main = $('#main');
 
-function imgURL(lang, file) {
-  const base = lang === 'zh' ? 'images/zh/' : 'english/images/';
-  return RAW + base + file;
-}
-function localURL(lang, file) {
-  const base = lang === 'zh' ? 'examples/images/zh/' : 'examples/english/images/';
-  return '../' + base + file;
-}
-
-const gallery = document.getElementById('gallery');
-const filtersZh = document.getElementById('filtersZh');
-const filtersEn = document.getElementById('filtersEn');
-const galleryNote = document.getElementById('galleryNote');
-let activeFilter = 'all';
-
-function makeFilter(word, lang) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'filter';
-  btn.textContent = word === 'all' ? '全部' : word;
-  btn.setAttribute('aria-pressed', word === 'all' ? 'true' : 'false');
-  btn.addEventListener('click', () => {
-    activeFilter = word === activeFilter ? 'all' : word;
-    document.querySelectorAll('.filter').forEach(b => {
-      const on = b.textContent === (activeFilter === 'all' ? '全部' : activeFilter);
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    render();
-  });
-  return btn;
-}
-
-function render() {
-  gallery.innerHTML = '';
-  const groups = [
-    ...ZH.map(g => ({ ...g, lang: 'zh' })),
-    ...EN.map(g => ({ ...g, lang: 'en' })),
-  ].filter(g => activeFilter === 'all' || g.word === activeFilter);
-
-  groups.forEach(group => {
-    group.schemes.forEach((scheme, idx) => {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'card' + (scheme.img ? '' : ' card--noimg');
-      card.style.animationDelay = Math.min(idx * 60, 420) + 'ms';
-      card.setAttribute('aria-label', `${group.word} · ${scheme.name}，${scheme.metaphor}`);
-
-      const figure = document.createElement('div');
-      figure.className = 'card-figure';
-      if (scheme.img) {
-        const img = document.createElement('img');
-        img.src = imgURL(group.lang, scheme.img);
-        img.alt = `${group.word} · ${scheme.name}`;
-        img.loading = 'lazy';
-        img.onerror = function () {
-          if (!this.dataset.fallback) {
-            this.dataset.fallback = '1';
-            this.src = localURL(group.lang, scheme.img);
-          }
-        };
-        figure.appendChild(img);
-
-        const overlay = document.createElement('div');
-        overlay.className = 'card-overlay';
-        const s = document.createElement('span');
-        s.textContent = scheme.metaphor;
-        const t = document.createElement('strong');
-        t.textContent = scheme.name;
-        overlay.append(s, t);
-        figure.appendChild(overlay);
-      } else {
-        const glyph = document.createElement('span');
-        glyph.className = 'card-glyph';
-        glyph.textContent = group.lang === 'zh' ? group.word.slice(0, 1) : group.word.slice(0, 1);
-        figure.appendChild(glyph);
-        const wait = document.createElement('span');
-        wait.className = 'card-wait';
-        wait.textContent = 'PROMPT READY · POSTER PENDING';
-        figure.appendChild(wait);
-      }
-
-      const meta = document.createElement('div');
-      meta.className = 'card-meta';
-      const name = document.createElement('strong');
-      name.textContent = scheme.name;
-      const tag = document.createElement('span');
-      tag.textContent = group.word + ' / ' + String(idx + 1).padStart(2, '0');
-      meta.append(name, tag);
-
-      card.append(figure, meta);
-      card.addEventListener('click', () => openLightbox(group, scheme));
-      gallery.appendChild(card);
-    });
-  });
-
-  const withPoster = groups.reduce((n, g) => n + g.schemes.filter(s => s.img).length, 0);
-  galleryNote.textContent = `当前显示 ${groups.length} 个词 · ${groups.reduce((n, g) => n + g.schemes.length, 0)} 个方案，其中 ${withPoster} 张海报已入库；标注 PROMPT READY 的方案已备好生成提示词，海报尚未生成。`;
-}
-
-// ── Lightbox ────────────────────────────────────────────
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lightboxImg');
-const lbWord = document.getElementById('lightboxWord');
-const lbTitle = document.getElementById('lightboxTitle');
-const lbDesc = document.getElementById('lightboxDesc');
-const lbSrc = document.getElementById('lightboxSrc');
-let lastFocused = null;
-
-function openLightbox(group, scheme) {
-  lastFocused = document.activeElement;
-  lbWord.textContent = group.word + (group.lang === 'en' ? ' · EN' : ' · 中文');
-  lbTitle.textContent = scheme.name;
-  lbDesc.textContent = '核心隐喻：' + scheme.metaphor + '。文字不是画面的装饰，而是隐喻本身——笔画的形状、材质的选择、画幅与色彩，都由这个词决定。';
-  if (scheme.img) {
-    lbImg.src = imgURL(group.lang, scheme.img);
-    lbImg.alt = `${group.word} · ${scheme.name}`;
-    lbImg.onerror = function () {
-      if (!this.dataset.fallback) { this.dataset.fallback = '1'; this.src = localURL(group.lang, scheme.img); }
-    };
-    lbImg.hidden = false;
-    lbSrc.textContent = 'SOURCE / examples/' + (group.lang === 'zh' ? 'images/zh/' : 'english/images/') + scheme.img;
-  } else {
-    lbImg.hidden = true;
-    lbSrc.textContent = '此方案的生成提示词见仓库 examples/ 对应文档，海报尚未生成。';
+  /* ── Helpers ──────────────────────────────────────────────────── */
+  function getWord(lang, id) {
+    return CATALOG[lang].find(w => w.id === id);
   }
-  lightbox.hidden = false;
-  document.body.style.overflow = 'hidden';
-  document.getElementById('lightboxClose').focus();
-}
+  function sourceUrl(word) {
+    const prefix = word.lang === 'zh' ? 'examples/' : 'examples/english/';
+    return GH_BLOB + encodeURI(prefix + word.file);
+  }
+  function variantsAttr(image, sizes) {
+    if (!image) return '';
+    return `srcset="${image.variants.map(v => `${esc(v.path)} ${v.w}w`).join(', ')}" sizes="${sizes}"`;
+  }
+  function applyImage(img, image, sizes) {
+    img.srcset = image.variants.map(v => `${v.path} ${v.w}w`).join(', ');
+    img.sizes = sizes;
+    img.src = image.fallback;
+    img.width = image.width;
+    img.height = image.height;
+  }
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (err) { return false; }
+    }
+  }
+  let toastTimer;
+  const toast = $('#toast');
+  function showToast(message) {
+    toast.textContent = message;
+    toast.hidden = false;
+    requestAnimationFrame(() => toast.classList.add('is-on'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-on');
+      setTimeout(() => { toast.hidden = true; }, 320);
+    }, 1900);
+  }
+  function flashLabel(btn, label, ms = 1700) {
+    const original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.textContent = label;
+    clearTimeout(btn._timer);
+    btn._timer = setTimeout(() => { btn.textContent = original; }, ms);
+  }
 
-function closeLightbox() {
-  lightbox.hidden = true;
-  document.body.style.overflow = '';
-  if (lastFocused) lastFocused.focus();
-}
-
-document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
-
-// ── 主题切换 ────────────────────────────────────────────
-const themeToggle = document.getElementById('themeToggle');
-try {
-  const saved = localStorage.getItem('fa-theme');
-  if (saved) document.documentElement.dataset.theme = saved;
-} catch (e) { /* file:// 下可能禁用存储 */ }
-function syncTheme() {
-  const light = document.documentElement.dataset.theme === 'light';
-  themeToggle.setAttribute('aria-pressed', light ? 'true' : 'false');
-  themeToggle.title = light ? '切换到墨色' : '切换到纸色';
-}
-themeToggle.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'light' ? 'ink' : 'light';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('fa-theme', next); } catch (e) { /* ignore */ }
-  syncTheme();
-});
-syncTheme();
-
-// ── 滚动：进度条、Hero 字距、步骤显现 ────────────────────
-const progressBar = document.getElementById('progressBar');
-const heroLines = document.querySelectorAll('.hero-line');
-const steps = document.querySelectorAll('.step');
-let ticking = false;
-
-function onScroll() {
-  const y = window.scrollY || window.pageYOffset;
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  progressBar.style.width = (docH > 0 ? (y / docH) * 100 : 0) + '%';
-
-  heroLines.forEach(line => {
-    const depth = Number(line.dataset.depth || 1);
-    const shift = Math.min(y * 0.06 * depth, 80);
-    const spacing = Math.max(0, 0.04 - y * 0.00004 * depth);
-    line.style.transform = `translateY(${shift}px)`;
-    line.style.letterSpacing = `${-spacing}em`;
-    line.style.opacity = String(Math.max(0.15, 1 - y / (window.innerHeight * 0.9)));
+  /* ── Theme ────────────────────────────────────────────────────── */
+  const themeBtn = $('#themeToggle');
+  function applyTheme(theme) {
+    const t = theme === 'paper' ? 'paper' : 'ink';
+    html.dataset.theme = t;
+    themeBtn.setAttribute('aria-pressed', t === 'paper' ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', t === 'paper' ? '切换为夜展灯光' : '切换为纸色灯光');
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'paper' ? '#f2ecdf' : '#08090b');
+  }
+  applyTheme(html.dataset.theme || 'ink');
+  themeBtn.addEventListener('click', () => {
+    const next = html.dataset.theme === 'paper' ? 'ink' : 'paper';
+    applyTheme(next);
+    try { localStorage.setItem('fa-theme', next); } catch (e) { /* ignore */ }
   });
 
-  steps.forEach(step => {
-    if (step.getBoundingClientRect().top < window.innerHeight * 0.88) step.classList.add('is-visible');
-  });
-  ticking = false;
-}
-window.addEventListener('scroll', () => {
-  if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
-}, { passive: true });
+  /* ── Mobile menu ──────────────────────────────────────────────── */
+  const menu = $('#mobileMenu');
+  const menuOpen = $('#menuOpen');
+  let menuOpenState = false;
+  function openMenu() {
+    if (menuOpenState) return;
+    menuOpenState = true;
+    menu.hidden = false;
+    menuOpen.setAttribute('aria-expanded', 'true');
+    menuOpen.setAttribute('aria-label', '关闭导航菜单');
+    body.classList.add('is-locked');
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    const first = menu.querySelector('a');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeMenu(restoreFocus = true) {
+    if (!menuOpenState) return;
+    menuOpenState = false;
+    menu.classList.remove('is-open');
+    menuOpen.setAttribute('aria-expanded', 'false');
+    menuOpen.setAttribute('aria-label', '打开导航菜单');
+    body.classList.remove('is-locked');
+    const hide = () => { if (!menuOpenState) menu.hidden = true; };
+    setTimeout(hide, reduceMotion.matches ? 0 : 300);
+    if (restoreFocus) menuOpen.focus({ preventScroll: true });
+  }
+  menuOpen.addEventListener('click', () => (menuOpenState ? closeMenu() : openMenu()));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => closeMenu(false)));
+  window.matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) closeMenu(false); });
 
-// ── 初始化 ──────────────────────────────────────────────
-filtersZh.appendChild(makeFilter('all'));
-['爱情', '幸福', '欲望', '奋斗', '孤独'].forEach(w => filtersZh.appendChild(makeFilter(w)));
-filtersEn.appendChild(makeFilter('all'));
-['LOVE', 'HAPPINESS', 'DESIRE', 'STRUGGLE', 'LONELINESS'].forEach(w => filtersEn.appendChild(makeFilter(w)));
-// 两组各有一个「全部」，默认激活中文组的
-document.querySelectorAll('.filter')[0].classList.add('is-active');
-document.querySelectorAll('.filter')[0].setAttribute('aria-pressed', 'true');
-render();
-onScroll();
+  /* ── Hero selected works ──────────────────────────────────────── */
+  const FEATURED = [
+    ['zh', 'love', 4], ['zh', 'happiness', 3], ['zh', 'desire', 1],
+    ['zh', 'struggle', 3], ['en', 'LOVE', 2], ['en', 'HAPPINESS', 1],
+  ];
+  const hero = $('.hero');
+  const heroStage = $('#heroStage');
+  const stageArt = $('#stageArt');
+  const stageGlow = $('#stageGlow');
+  const heroPosterA = $('#heroPosterA');
+  const heroPosterB = $('#heroPosterB');
+  const heroPosterBtn = $('#heroPosterBtn');
+  const heroWord = $('#heroWord');
+  const heroScheme = $('#heroScheme');
+  const heroMetaphor = $('#heroMetaphor');
+  const heroCount = $('#heroCount');
+  const heroDots = $('#heroDots');
+  const featured = FEATURED.map(([lang, id, n]) => {
+    const word = getWord(lang, id);
+    const scheme = word && word.schemes.find(s => s.n === n);
+    return { lang, word, scheme };
+  }).filter(x => x.word && x.scheme && x.scheme.image);
+
+  let heroIdx = -1;
+  let activePoster = heroPosterA;
+  let heroTimer = null;
+  let heroPaused = false;
+
+  function stopHeroTimer() { clearInterval(heroTimer); heroTimer = null; }
+  function startHeroTimer() {
+    stopHeroTimer();
+    if (reduceMotion.matches || heroPaused || document.hidden) return;
+    heroTimer = setInterval(() => showHero(heroIdx + 1), 5600);
+  }
+  function renderHeroDots() {
+    heroDots.innerHTML = featured.map((f, i) => `<button class="stage-dot" type="button" aria-label="精选作品 ${i + 1}：${esc(f.word.word)} · ${esc(f.scheme.displayTitle)}"></button>`).join('');
+    $$('.stage-dot', heroDots).forEach((dot, i) => dot.addEventListener('click', () => { showHero(i); startHeroTimer(); }));
+  }
+  function showHero(index) {
+    if (!featured.length) return;
+    const i = ((index % featured.length) + featured.length) % featured.length;
+    const f = featured[i];
+    heroIdx = i;
+    const image = f.scheme.image;
+    heroWord.textContent = f.word.word;
+    heroScheme.textContent = f.scheme.displayTitle;
+    heroMetaphor.textContent = f.scheme.shortMetaphor;
+    heroCount.innerHTML = `${String(i + 1).padStart(2, '0')} <i>/ ${String(featured.length).padStart(2, '0')}</i>`;
+    heroPosterBtn.setAttribute('aria-label', `查看精选作品：${f.word.word} · ${f.scheme.displayTitle}`);
+    hero.style.setProperty('--hero-accent', f.word.accent);
+    stageGlow.style.setProperty('--stage-accent', f.word.accent);
+    stageArt.style.setProperty('--poster-ratio', image.ratio);
+    const incoming = activePoster === heroPosterA ? heroPosterB : heroPosterA;
+    const outgoing = activePoster;
+    const swap = () => {
+      incoming.classList.add('is-active');
+      outgoing.classList.remove('is-active');
+      activePoster = incoming;
+    };
+    applyImage(incoming, image, '(max-width: 1020px) 80vw, 34vw');
+    incoming.alt = `${f.word.word} · ${f.scheme.displayTitle}`;
+    if (incoming.complete && incoming.naturalWidth > 0) {
+      requestAnimationFrame(swap);
+    } else {
+      incoming.onload = () => requestAnimationFrame(swap);
+      incoming.onerror = () => requestAnimationFrame(swap);
+    }
+    $$('.stage-dot', heroDots).forEach((d, di) => {
+      d.classList.toggle('is-active', di === i);
+      if (di === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  renderHeroDots();
+  showHero(0);
+  startHeroTimer();
+  heroStage.addEventListener('pointerenter', () => { heroPaused = true; stopHeroTimer(); });
+  heroStage.addEventListener('pointerleave', () => { heroPaused = false; startHeroTimer(); });
+  heroStage.addEventListener('focusin', () => { heroPaused = true; stopHeroTimer(); });
+  heroStage.addEventListener('focusout', () => { heroPaused = false; startHeroTimer(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopHeroTimer(); else startHeroTimer(); });
+  $('#heroPrev').addEventListener('click', () => { showHero(heroIdx - 1); startHeroTimer(); });
+  $('#heroNext').addEventListener('click', () => { showHero(heroIdx + 1); startHeroTimer(); });
+  heroPosterBtn.addEventListener('click', () => {
+    const f = featured[heroIdx];
+    openLightbox(f.lang, f.word.id, f.scheme.n);
+  });
+
+  // Gentle pointer parallax — fine pointers only, never with reduced motion.
+  hero.addEventListener('pointermove', e => {
+    if (!finePointer.matches || reduceMotion.matches) return;
+    const r = hero.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    hero.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    hero.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    const sr = stageArt.getBoundingClientRect();
+    if (e.clientX >= sr.left - 30 && e.clientX <= sr.right + 30 && e.clientY >= sr.top - 30 && e.clientY <= sr.bottom + 30) {
+      const rx = ((e.clientY - (sr.top + sr.height / 2)) / sr.height) * -4.5;
+      const ry = ((e.clientX - (sr.left + sr.width / 2)) / sr.width) * 4.5;
+      heroPosterBtn.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      heroPosterBtn.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+    } else {
+      heroPosterBtn.style.setProperty('--rx', '0deg');
+      heroPosterBtn.style.setProperty('--ry', '0deg');
+    }
+  });
+  hero.addEventListener('pointerleave', () => {
+    heroPosterBtn.style.setProperty('--rx', '0deg');
+    heroPosterBtn.style.setProperty('--ry', '0deg');
+    hero.style.setProperty('--mx', '68%');
+    hero.style.setProperty('--my', '42%');
+  });
+
+  /* ── Gallery ──────────────────────────────────────────────────── */
+  const gallerySection = $('#gallery');
+  const roomStage = $('#roomStage');
+  const wordList = $('#wordList');
+  const railCount = $('#railCount');
+  const galleryState = { lang: 'zh', wordIndex: 0, userNavigated: false };
+
+  const PENDING_BG = {
+    loneliness: ['#0c0e13', '#10151d', '#14181d', '#171411', '#10151c'],
+    LOVE: ['#190d0f', '#171113', '#1a0f08', '#0e121b', '#171018'],
+    HAPPINESS: ['#1b1710', '#151b20', '#1a1915', '#1e1510', '#1a170f'],
+    DESIRE: ['#1b0d10', '#1b130e', '#1a0b12', '#10131b', '#1b130d'],
+    STRUGGLE: ['#11161b', '#181613', '#1d120d', '#101810', '#14181b'],
+    LONELINESS: ['#10141b', '#141820', '#171b20', '#1c1915', '#0f151c'],
+  };
+  function pendingPlate(word, scheme) {
+    const variant = ((scheme.n - 1) % 5) + 1;
+    const bg = (PENDING_BG[word.id] || ['#11141b'])[(scheme.n - 1) % 5];
+    const fg = word.lang === 'zh' ? '#eee6d8' : '#ece4d6';
+    const state = scheme.prompt ? '提示词已就绪 · PROMPT READY' : '仅概念稿 · CONCEPT ONLY';
+    return `<div class="unprinted unprinted--p${variant}${word.lang === 'en' ? ' unprinted--en' : ''}" style="--p-bg:${esc(bg)};--p-a:${esc(word.accent)};--p-fg:${fg}">
+      <div class="unprinted-top"><span>${word.lang === 'en' ? 'EN' : 'ZH'} · ${esc(word.word)}</span><b>未显影 / UNREALIZED</b></div>
+      <div class="unprinted-word" aria-hidden="true">${esc(word.word)}</div>
+      <div class="unprinted-bottom"><div><span class="unprinted-title">${esc(scheme.shortMetaphor)}</span><span class="unprinted-note">${state}</span></div></div>
+    </div>`;
+  }
+
+  function renderWordList() {
+    const words = CATALOG[galleryState.lang];
+    wordList.classList.toggle('room-tab-en', galleryState.lang === 'en');
+    wordList.innerHTML = words.map((w, i) => {
+      const active = i === galleryState.wordIndex;
+      const local = galleryState.lang === 'zh' ? w.latin : w.local;
+      return `<button class="word-tab${active ? ' is-active' : ''}" type="button" role="tab" id="word-tab-${i}" aria-selected="${active}" aria-controls="roomPanel" tabindex="${active ? '0' : '-1'}" data-index="${i}">
+        <span class="word-tab-no">${esc(w.index)}</span>
+        <span class="word-tab-word">${esc(w.word)}</span>
+        <span class="word-tab-latin">${esc(local)}</span>
+      </button>`;
+    }).join('');
+    $$('.word-tab', wordList).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.index);
+        if (idx === galleryState.wordIndex) return;
+        galleryState.wordIndex = idx;
+        galleryState.userNavigated = true;
+        renderWordList();
+        renderRoom();
+        updateGalleryHash();
+        const active = $(`#word-tab-${idx}`, wordList);
+        if (active) active.focus({ preventScroll: true });
+      });
+      btn.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const dir = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+        const count = CATALOG[galleryState.lang].length;
+        galleryState.wordIndex = (galleryState.wordIndex + dir + count) % count;
+        galleryState.userNavigated = true;
+        renderWordList();
+        renderRoom();
+        updateGalleryHash();
+        const active = $(`#word-tab-${galleryState.wordIndex}`, wordList);
+        if (active) active.focus({ preventScroll: true });
+      });
+    });
+    railCount.textContent = `${galleryState.lang === 'zh' ? 'ZH' : 'EN'} · ${words.length} WORDS / 25 VISIONS`;
+  }
+
+  function renderRoom() {
+    const word = CATALOG[galleryState.lang][galleryState.wordIndex];
+    roomStage.dataset.lang = galleryState.lang;
+    roomStage.style.setProperty('--room-accent', word.accent);
+    gallerySection.style.setProperty('--room-accent', word.accent);
+    const withPoster = word.schemes.filter(s => s.image).length;
+    const palette = word.colors.map((c, i) => `<span class="room-swatch" style="--sw:${esc(c)}" title="${esc(word.palette[i] || '')}"></span>`).join('');
+    const plates = word.schemes.map((scheme, i) => {
+      const big = i < 2;
+      const sizes = big
+        ? '(max-width: 760px) 92vw, (max-width: 1020px) 46vw, 36vw'
+        : '(max-width: 760px) 92vw, (max-width: 1020px) 30vw, 24vw';
+      const media = scheme.image
+        ? `<img src="${esc(scheme.image.fallback)}" ${variantsAttr(scheme.image, sizes)} width="${scheme.image.width}" height="${scheme.image.height}" alt="${esc(word.word)} · ${esc(scheme.displayTitle)}" loading="lazy" decoding="async">`
+        : pendingPlate(word, scheme);
+      const stateLabel = scheme.image ? '已显影 · POSTER' : '未显影 · CONCEPT';
+      return `<button class="plate${scheme.image ? '' : ' plate--pending'}" type="button" data-n="${scheme.n}" style="--ratio:${scheme.image ? scheme.image.ratio : (word.lang === 'zh' ? 1 : 0.75)}" aria-label="查看作品：${esc(word.word)} · ${esc(scheme.displayTitle)}，${esc(scheme.shortMetaphor)}">
+        <figure class="plate-media">
+          ${media}
+          <span class="plate-no">${String(scheme.n).padStart(2, '0')} / 05</span>
+        </figure>
+        <div class="plate-caption">
+          <div class="plate-meta"><span>PLATE ${String(scheme.n).padStart(2, '0')}</span><span class="plate-state">${stateLabel}</span></div>
+          <h4 class="plate-name">${esc(scheme.displayTitle)}</h4>
+          <p class="plate-metaphor">${esc(scheme.shortMetaphor)}</p>
+        </div>
+      </button>`;
+    }).join('');
+    roomStage.innerHTML = `<div class="room-head" id="roomPanel" role="tabpanel" aria-labelledby="word-tab-${galleryState.wordIndex}">
+        <div class="room-head-top">
+          <span class="room-label"><b>ROOM ${esc(word.index)}</b> &nbsp;/&nbsp; ${galleryState.lang === 'zh' ? '中文展厅' : 'ENGLISH ROOM'}</span>
+          <div class="room-palette" aria-hidden="true">${palette}<span>${word.palette.slice(0, 3).join(' · ')}</span></div>
+        </div>
+        <div class="room-title-line">
+          <h3 class="room-word">${esc(word.word)}</h3>
+          <span class="${galleryState.lang === 'zh' ? 'room-word-latin' : 'room-word-zh'}">${esc(galleryState.lang === 'zh' ? word.latin : word.local)}</span>
+        </div>
+        <p class="room-essence">${esc(word.essence)}</p>
+        <p class="room-statement">${esc(word.statement)}</p>
+      </div>
+      <div class="room-grid">${plates}</div>
+      <div class="room-foot">
+        <p>本厅 <strong>${withPoster}</strong> 张海报已显影，<strong>${word.schemes.length - withPoster}</strong> 个命题等待显影。${withPoster < word.schemes.length ? '虚线文字为概念牌，不代表已生成海报。' : '点击任意作品，阅读完整意象与生成提示词。'}</p>
+        <span class="room-foot-mark">${withPoster}/${word.schemes.length} REALISED — ${galleryState.lang === 'zh' ? '点击作品详阅' : 'SELECT A PLATE'}</span>
+      </div>`;
+    $$('.plate', roomStage).forEach(btn => {
+      btn.addEventListener('click', () => openLightbox(galleryState.lang, word.id, Number(btn.dataset.n)));
+    });
+    roomStage.classList.remove('is-entering');
+    void roomStage.offsetWidth;
+    roomStage.classList.add('is-entering');
+  }
+
+  function updateGalleryHash() {
+    const word = CATALOG[galleryState.lang][galleryState.wordIndex];
+    try { history.replaceState(null, '', `#gallery/${galleryState.lang}/${word.id}`); } catch (e) { /* ignore */ }
+  }
+  function setGalleryFromHash() {
+    const m = location.hash.match(/^#gallery\/(zh|en)\/([A-Za-z]+)$/);
+    if (!m) return false;
+    const words = CATALOG[m[1]] || [];
+    const index = words.findIndex(w => w.id === m[2]);
+    if (index < 0) return false;
+    galleryState.lang = m[1];
+    galleryState.wordIndex = index;
+    return true;
+  }
+
+  $$('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      if (lang === galleryState.lang) return;
+      galleryState.lang = lang;
+      galleryState.userNavigated = true;
+      $$('.lang-btn').forEach(b => {
+        const on = b.dataset.lang === lang;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderWordList();
+      renderRoom();
+      updateGalleryHash();
+    });
+  });
+  setGalleryFromHash();
+  const initialLang = galleryState.lang;
+  $$('.lang-btn').forEach(b => {
+    const on = b.dataset.lang === initialLang;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderWordList();
+  renderRoom();
+
+  /* ── Atelier : commissioned studies ───────────────────────────── */
+  const PRESETS = [
+    {
+      id: 'freedom', word: '自由', latin: 'FREEDOM', fig: '01', caption: 'BOUNDARY, DISSOLVED', artSub: '16:9 · 宣纸 / 风 / 留白',
+      essence: '自由不是飞向天空，而是框不再能定义你。',
+      meta: {
+        core: '边界失效——风从被打开的字形里穿过',
+        form: '16:9 超宽横幅 · 让字有地方消失',
+        palette: '雾白 · 天青 · 朱砂一点',
+        material: '宣纸 / 风 / 留白 / 极细墨线',
+        gesture: '打开“自”的外框，让“由”的竖笔越出纸界',
+      },
+      prompt: '字体美学概念海报，横版 16:9。目标文字“自由”是绝对主角，占画面 50% 以上。雾白色宣纸如被风平铺，二字以极淡的天青墨写成，字形清瘦、疏朗；“自”的外部方框被一道水平裂口打开，墨迹沿着裂口被风带走，框不再闭合；“由”的竖笔越出纸面边界，向上生长成一道极细的天青线，消失在留白中。右下角只留一枚针尖大的朱砂红点，与广阔留白对峙。整体空、轻、却有力量：不是飞起来，而是不再被框住。画面只出现“自由”二字，无其他文字，文字准确无错字，无水印签名。',
+    },
+    {
+      id: 'control', word: '控制', latin: 'CONTROL', fig: '02', caption: 'THE INVISIBLE THREAD', artSub: '1:1 · 金属网格 / 玻璃 / 细线',
+      essence: '控制不是锁链，是你以为自己在选择。',
+      meta: {
+        core: '看不见的牵引——所有自由都在同一根线上',
+        form: '1:1 方形 · 精确、封闭、不可逃逸的秩序',
+        palette: '墨黑 · 灰白 · 荧光青一根',
+        material: '金属网格 / 玻璃 / 极细丝线',
+        gesture: '等距网格切割笔画，每根笔画末端连向同一个消失点',
+      },
+      prompt: '字体美学概念海报，方形 1:1。目标文字“控制”以灰白色占据画面中央 50% 以上，被等距的细金属网格精确切割成规整模块。每个笔画的末端都连着一根极细的荧光青线，所有线向上汇入同一个看不见的中心；网格间隙里是深黑而光滑的玻璃反光。字形绝对清晰、冷静、对称，唯一的高饱和色是那几根细线。冷峻、精确、令人不安，不出现人物。画面只出现“控制”二字，无其他文字，文字准确无错字，无水印签名。',
+    },
+    {
+      id: 'time', word: '时间', latin: 'TIME', fig: '03', caption: 'A LENGTH YOU CANNOT HOLD', artSub: '3:1 长卷 · 旧金 / 深褐 / 日影',
+      essence: '时间不是钟表，是你握不住的长度。',
+      meta: {
+        core: '流逝的刻度——一切都是同一束光的回声',
+        form: '3:1 超长横幅 · 让目光沿着时间走',
+        palette: '旧金 · 深褐 · 象牙白',
+        material: '氧化铜 / 旧纸 / 斜阳 / 金尘',
+        gesture: '“时”的竖钩被拉长成日晷指针，末端化作飘散的金尘',
+      },
+      prompt: '字体美学概念海报，超宽横幅 3:1。目标文字“时间”是绝对主角，占据画面 50% 以上。氧化铜与旧纸质感的长卷上，二字以深褐色古铜衬线写成，字形端庄；“时”的竖钩被极度拉长为日晷的指针，斜斜投下一道金色的长影，指针末端渐渐碎成飘散的金色微尘，向右上方延伸并消失。画面左侧暗如旧夜，右侧被一束斜阳照亮，时间在光里被拉得很长。极简、克制、史诗感，背景只有细腻的铜绿与纸纤维。画面只出现“时间”二字，无其他文字，文字准确无错字，无水印签名。',
+    },
+    {
+      id: 'silence', word: '沉默', latin: 'SILENCE', fig: '04', caption: 'THE WEIGHT OF WHAT IS UNSAID', artSub: '3:4 竖版 · 石 / 雾 / 厚纸',
+      essence: '沉默不是没有声音，是所有的声音都停在字里。',
+      meta: {
+        core: '说不出口的重量——所有声音被压回笔画',
+        form: '3:4 竖版 · 让沉默向下沉淀',
+        palette: '墨黑 · 骨白 · 冷灰 · 一点朱砂',
+        material: '厚纸 / 石灰岩 / 雾 / 印刷颗粒',
+        gesture: '字形被压成极扁的横带，大量负形成为唯一的回声',
+      },
+      prompt: '字体美学概念海报，竖版 3:4。目标文字“沉默”是绝对主角，以骨白色占据画面中央 50% 以上，但字形被无形重量压成极扁的横向比例，笔画粗重、相互贴近，像把话咽回去。“沉”与“默”之间被压出一条极细的黑色缝隙；字的下方是层层加深的黑色阴影，如同声音沉入水底。背景为深墨黑与冷灰雾气，唯一的高光是字面上一层微弱的哑光，右下角只有一粒极小的朱砂红点。大面积的负形不是空白，而是没有回声的回声。画面只出现“沉默”二字，无其他文字，文字准确无错字，无水印签名。',
+    },
+    {
+      id: 'dream', word: '梦', latin: 'DREAM', fig: '05', caption: 'WHERE BOUNDARIES DISSOLVE', artSub: '9:16 超竖版 · 墨 / 雾 / 叠影',
+      essence: '梦不解释，它只让形状变得不确定。',
+      meta: {
+        core: '边界的溶解——字的轮廓在醒来的边缘失焦',
+        form: '9:16 超竖版 · 像一场向下坠落的睡眠',
+        palette: '靛青 · 藕紫 · 月白',
+        material: '湿墨 / 雾 / 胶片叠影 / 微光',
+        gesture: '笔画向下融成流动的墨，字的边缘失焦成双重倒影',
+      },
+      prompt: '字体美学概念海报，9:16 超竖版。目标文字“梦”是绝对主角，占据画面中央 50% 以上，以月白色写成，字形微微倾斜，像在上升又像在下坠。字的边缘失焦，向下方拖出两层由藕紫到靛青的柔软倒影，笔画像被水慢慢化开的湿墨，逐渐融进深靛色的雾里。背景是午夜蓝与深紫的渐变，局部有一缕极淡的月光从上方斜照下来，没有明确边界。整体迷离、安静、轻盈而略带不安。画面只出现“梦”字，无其他文字，文字准确无错字，无水印签名。',
+    },
+    {
+      id: 'elsewhere', word: '远方', latin: 'ELSEWHERE', fig: '06', caption: 'A COORDINATE NEVER REACHED', artSub: '21:9 电影宽幅 · 沙 / 地平线 / 逆光',
+      essence: '远方不是一个地方，是眼睛的延长线。',
+      meta: {
+        core: '不可抵达的坐标——目光的尽头仍是更远',
+        form: '21:9 电影宽幅 · 让距离成为画面的主角',
+        palette: '沙金 · 暮蓝 · 暖白 · 余烬橙',
+        material: '沙 / 地平线 / 逆光 / 薄膜颗粒',
+        gesture: '“远”的长捺化入地平线，笔画在逆光里越来越淡',
+      },
+      prompt: '字体美学概念海报，21:9 电影宽幅。目标文字“远方”是绝对主角，占画面 50% 以上，字形极为疏朗、字距开阔，以暖白色立于画面中央的黄昏天光里。背景只有一条极低的地平线：上方是由暮蓝渐变到余烬橙的天空，下方是沙金色的荒原；“远”的长捺被拉得极长，渐渐变细、变淡，最终与地平线融为一体，像一条通往不可抵达之处的路。逆光从字的背后穿过，在笔画边缘留出细薄的金色亮线，沙尘在光中缓缓悬浮。宽阔、安静、苍茫、克制。画面只出现“远方”二字，无其他文字，文字准确无错字，无水印签名。',
+    },
+  ];
+  const workbench = $('#workbench');
+  const wordChips = $('#wordChips');
+  const wordForm = $('#wordForm');
+  const wordInput = $('#wordInput');
+  const dossierEl = $('#atelierDossier');
+  const artWord = $('#artWord');
+  const artEcho = $('#artEcho');
+  const artCaption = $('#artCaption');
+  const artSub = $('#artSub');
+  const atelierState = { kind: 'preset', index: 0, customWord: '' };
+
+  function customPromptFor(word) {
+    return `请以“${word}”为题，创作一张字体美学概念海报。先潜入词义深处，感受它的情绪、核心作用力与精神气质；让隐喻决定画幅、色彩、材质与风格；让字形本身成为隐喻——笔画可以被拉伸、断裂、打开或消散，但“${word}”必须拼写准确、占据画面 50% 以上，成为第一眼的绝对主角。画面只出现“${word}”，无其他文字、无水印。`;
+  }
+
+  function renderChips() {
+    wordChips.innerHTML = PRESETS.map((p, i) => `<button class="word-chip" type="button" data-index="${i}" aria-pressed="false">${esc(p.word)}</button>`).join('');
+    $$('.word-chip', wordChips).forEach(btn => btn.addEventListener('click', () => selectPreset(Number(btn.dataset.index), true)));
+  }
+  function syncChips() {
+    $$('.word-chip', wordChips).forEach((btn, i) => {
+      const on = atelierState.kind === 'preset' && i === atelierState.index;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function copyButton(label = '复制指令') {
+    return `<button class="copy-btn" type="button" data-copy-atelier>${label}</button>`;
+  }
+  function bindCopy(root, getText, label = '复制指令') {
+    const btn = $('[data-copy-atelier]', root);
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(getText());
+      if (ok) {
+        flashLabel(btn, '已复制 ✓');
+        showToast('造像指令已复制');
+      } else { showToast('复制失败，请手动选择文本'); }
+    });
+  }
+  function selectPreset(index, userAction = false) {
+    const p = PRESETS[index];
+    if (!p) return;
+    atelierState.kind = 'preset';
+    atelierState.index = index;
+    workbench.dataset.art = p.id;
+    artWord.textContent = p.word;
+    artEcho.textContent = p.word;
+    artCaption.textContent = `FIG. ${p.fig} — ${p.caption}`;
+    artSub.textContent = p.artSub;
+    artWord.style.fontSize = '';
+    syncChips();
+    dossierEl.innerHTML = `
+      <div class="dossier-top"><span><b>策展示例 ${p.fig} / 06</b></span><span>${esc(p.latin)} · WORD → FORM</span></div>
+      <div class="dossier-name"><h3>${esc(p.word)}</h3><i lang="en">${esc(p.latin)}</i></div>
+      <p class="dossier-essence">${esc(p.essence)}</p>
+      <dl class="dossier-meta">
+        <div class="dossier-row"><dt>核心隐喻</dt><dd>${esc(p.meta.core)}</dd></div>
+        <div class="dossier-row"><dt>画幅</dt><dd>${esc(p.meta.form)}</dd></div>
+        <div class="dossier-row"><dt>色彩</dt><dd>${esc(p.meta.palette)}</dd></div>
+        <div class="dossier-row"><dt>材质</dt><dd>${esc(p.meta.material)}</dd></div>
+        <div class="dossier-row"><dt>字形动作</dt><dd>${esc(p.meta.gesture)}</dd></div>
+      </dl>
+      <div class="dossier-prompt">
+        <div class="dossier-prompt-head"><span>造像指令 · PROMPT</span>${copyButton()}</div>
+        <p class="dossier-prompt-body">${esc(p.prompt)}</p>
+      </div>
+      <p class="dossier-foot">这是依据本 Skill 方法撰写的策展示例，可在下方复制为完整提示词。</p>`;
+    bindCopy(dossierEl, () => p.prompt);
+    if (userAction) wordInput.value = '';
+  }
+  function selectCustom(rawWord) {
+    const word = rawWord.trim().slice(0, 6);
+    if (!word) { wordInput.focus(); return; }
+    const presetIndex = PRESETS.findIndex(p => p.word === word);
+    if (presetIndex >= 0) { selectPreset(presetIndex, true); return; }
+    atelierState.kind = 'custom';
+    atelierState.customWord = word;
+    workbench.dataset.art = 'custom';
+    artWord.textContent = word;
+    artEcho.textContent = '';
+    artCaption.textContent = 'FIG. — A COMMISSION IN WAITING';
+    artSub.textContent = 'YOUR WORD · 待推演 / UNTITLED';
+    artWord.style.fontSize = word.length >= 4 ? 'clamp(2.2rem, 5vw, 4.4rem)' : '';
+    syncChips();
+    const prompt = customPromptFor(word);
+    dossierEl.innerHTML = `
+      <div class="dossier-top"><span><b>造像委托</b></span><span>YOUR WORD · TO BE SEEN</span></div>
+      <div class="dossier-name"><h3>${esc(word)}</h3><i lang="en">Untitled Study</i></div>
+      <p class="dossier-essence">这个词的命题，还没有被命名。它等待一次真正的潜入。</p>
+      <dl class="dossier-meta">
+        <div class="dossier-row"><dt>此时可知</dt><dd>只有这个词本身。它的温度、重量与方向，需要被重新感受。</dd></div>
+        <div class="dossier-row"><dt>下一步</dt><dd>把下面的造像委托交给你的 Agent，让它替这个词选择画幅、色彩、材质与笔画命运。</dd></div>
+        <div class="dossier-row"><dt>判据</dt><dd>字形是否成为隐喻？文字是否第一眼被读到？去掉任意一笔，意义是否就会受损？</dd></div>
+      </dl>
+      <div class="dossier-prompt">
+        <div class="dossier-prompt-head"><span>造像委托 · PROMPT</span>${copyButton('复制委托')}</div>
+        <p class="dossier-prompt-body">${esc(prompt)}</p>
+      </div>
+      <p class="dossier-foot">六个预设词展示了完整的策展命题；任意词将得到一份可以交给 Agent 的起点。</p>`;
+    bindCopy(dossierEl, () => prompt, '复制委托');
+    showToast(`已为“${word}”准备造像委托`);
+  }
+  renderChips();
+  selectPreset(0);
+  wordForm.addEventListener('submit', e => {
+    e.preventDefault();
+    selectCustom(wordInput.value);
+  });
+
+  /* ── Reveal on scroll ─────────────────────────────────────────── */
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -7% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  }
+
+  /* ── Header, scroll progress & nav spy ────────────────────────── */
+  const progressBar = $('#progressBar');
+  const sections = ['gallery', 'atelier', 'method', 'install'].map(id => document.getElementById(id));
+  const deskLinks = $$('.desk-nav a');
+  let scrollTicking = false;
+  function updateOnScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = `${docH > 0 ? Math.min(100, (y / docH) * 100) : 0}%`;
+    header.classList.toggle('is-scrolled', y > 12);
+    let current = '';
+    const marker = y + window.innerHeight * 0.32;
+    sections.forEach(sec => { if (sec && sec.offsetTop <= marker) current = sec.id; });
+    deskLinks.forEach(a => {
+      const on = current && a.dataset.nav === current;
+      a.classList.toggle('is-active', !!on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) { requestAnimationFrame(updateOnScroll); scrollTicking = true; }
+  }, { passive: true });
+  updateOnScroll();
+
+  /* ── Lightbox ─────────────────────────────────────────────────── */
+  const lightbox = $('#lightbox');
+  const lbMedia = $('#lbMedia');
+  const lbKicker = $('#lbKicker');
+  const lbCount = $('#lbCount');
+  const lbTitle = $('#lightboxTitle');
+  const lbMetaphor = $('#lbMetaphor');
+  const lbColor = $('#lbColor');
+  const lbComposition = $('#lbComposition');
+  const lbImagery = $('#lbImagery');
+  const lbPromptBlock = $('#lbPromptBlock');
+  const lbPrompt = $('#lbPrompt');
+  const lbCopy = $('#lbCopy');
+  const lbStatus = $('#lbStatus');
+  const lbSource = $('#lbSource');
+  const lbClose = $('#lbClose');
+  const lbPrev = $('#lbPrev');
+  const lbNext = $('#lbNext');
+  const lbState = { open: false, lang: 'zh', wordId: '', index: 0, lastFocus: null, currentPrompt: '' };
+
+  function renderLightbox() {
+    const word = getWord(lbState.lang, lbState.wordId);
+    if (!word) return;
+    const scheme = word.schemes[lbState.index];
+    if (!scheme) return;
+    lbKicker.textContent = `${word.word} · ${word.lang === 'en' ? 'ENGLISH' : '中文'}`;
+    lbCount.textContent = `PLATE ${String(scheme.n).padStart(2, '0')} / ${String(word.schemes.length).padStart(2, '0')}`;
+    lbTitle.textContent = scheme.displayTitle;
+    lbTitle.title = scheme.title;
+    lbMetaphor.textContent = scheme.metaphor;
+    lbColor.textContent = scheme.color;
+    lbComposition.textContent = scheme.composition;
+    lbImagery.textContent = scheme.imagery;
+    lbSource.href = sourceUrl(word);
+    lbMedia.innerHTML = '';
+    lbMedia.style.removeProperty('--lb-ratio');
+    if (scheme.image) {
+      const img = document.createElement('img');
+      img.alt = `${word.word} · ${scheme.displayTitle}`;
+      applyImage(img, scheme.image, '(max-width: 760px) 90vw, 45vw');
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        if (img.dataset.fallback) return;
+        img.dataset.fallback = '1';
+        img.removeAttribute('srcset');
+        img.src = 'https://raw.githubusercontent.com/Greatbeing/font-aesthetics/master/' + encodeURI(scheme.image.source);
+      });
+      lbMedia.appendChild(img);
+    } else {
+      lbMedia.style.setProperty('--lb-ratio', word.lang === 'zh' ? '1' : '0.75');
+      lbMedia.innerHTML = pendingPlate(word, scheme);
+    }
+    if (scheme.prompt) {
+      lbPromptBlock.hidden = false;
+      lbPromptBlock.classList.remove('is-empty');
+      lbState.currentPrompt = scheme.prompt;
+      lbPrompt.textContent = scheme.prompt;
+      lbCopy.disabled = false;
+      lbCopy.textContent = '复制提示词';
+    } else {
+      lbPromptBlock.hidden = true;
+      lbPromptBlock.classList.add('is-empty');
+      lbState.currentPrompt = '';
+      lbPrompt.textContent = '';
+    }
+    lbStatus.textContent = scheme.image
+      ? (scheme.prompt ? '海报已入库 · 提示词已就绪' : '海报已入库 · 原文未附独立提示词')
+      : (scheme.prompt ? '概念方案 · 海报待显影 · 提示词已就绪' : '概念方案 · 海报与提示词待补全');
+    lbInfoScrollReset();
+  }
+  let lbInfoEl;
+  function lbInfoScrollReset() {
+    lbInfoEl = lbInfoEl || $('#lbInfo');
+    if (lbInfoEl) lbInfoEl.scrollTop = 0;
+  }
+  function getFocusable() {
+    return $$('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])', lightbox).filter(el => {
+      if (el.hidden || el.closest('[hidden]')) return false;
+      const style = getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  }
+  function openLightbox(lang, wordId, n) {
+    if (menuOpenState) closeMenu(false);
+    const word = getWord(lang, wordId);
+    if (!word) return;
+    lbState.open = true;
+    lbState.lang = lang;
+    lbState.wordId = wordId;
+    const idx = word.schemes.findIndex(s => s.n === n);
+    lbState.index = idx >= 0 ? idx : 0;
+    lbState.lastFocus = document.activeElement;
+    lightbox.hidden = false;
+    header.inert = true;
+    main.inert = true;
+    body.classList.add('is-locked');
+    renderLightbox();
+    requestAnimationFrame(() => lbClose.focus({ preventScroll: true }));
+  }
+  function closeLightbox() {
+    if (!lbState.open) return;
+    lbState.open = false;
+    lightbox.hidden = true;
+    header.inert = false;
+    main.inert = false;
+    body.classList.remove('is-locked');
+    const prev = lbState.lastFocus;
+    if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+  }
+  function stepLightbox(dir) {
+    const word = getWord(lbState.lang, lbState.wordId);
+    if (!word) return;
+    const count = word.schemes.length;
+    lbState.index = (lbState.index + dir + count) % count;
+    renderLightbox();
+  }
+  lbClose.addEventListener('click', closeLightbox);
+  $$('[data-close]', lightbox).forEach(el => el.addEventListener('click', closeLightbox));
+  lbPrev.addEventListener('click', () => stepLightbox(-1));
+  lbNext.addEventListener('click', () => stepLightbox(1));
+  lbCopy.addEventListener('click', async () => {
+    if (!lbState.currentPrompt) return;
+    const ok = await copyText(lbState.currentPrompt);
+    if (ok) { flashLabel(lbCopy, '已复制 ✓'); showToast('生成提示词已复制'); }
+    else showToast('复制失败，请选中文本手动复制');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (lbState.open) { closeLightbox(); return; }
+      if (menuOpenState) { closeMenu(); return; }
+    }
+    if (!lbState.open) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+    else if (e.key === 'Tab') {
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !lightbox.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  /* ── Copy buttons outside the lightbox ───────────────────────── */
+  $$('.copy-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.dataset.copy || '');
+      if (ok) { flashLabel(btn, '已复制 ✓'); showToast('命令已复制'); }
+      else showToast('复制失败，请手动选择命令');
+    });
+  });
+
+  /* ── Hash navigation (back/forward) ───────────────────────────── */
+  window.addEventListener('hashchange', () => {
+    if (setGalleryFromHash()) {
+      $$('.lang-btn').forEach(b => {
+        const on = b.dataset.lang === galleryState.lang;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderWordList();
+      renderRoom();
+    }
+  });
+
+  /* ── Entrance ─────────────────────────────────────────────────── */
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('is-loaded')));
+  // If the browser restores a scrolled position or the observer misses the first paint.
+  setTimeout(() => $$('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('is-in');
+  }), 350);
+})();

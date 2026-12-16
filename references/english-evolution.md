@@ -86,6 +86,10 @@ With every successful creation, you silently note:
 
 These accumulations are not rules — they are your experience. They make every creation more precise, deeper, more beautiful than the last.
 
+### A real Overthrow, in practice
+
+For a documented case of the “Overthrow” rhythm, read `examples/english/LOVE.md` → **What changed vs. the original five schemes**. The first five directions were rejected as too quiet to carry a poster; the word was re-imagined from semantic analysis, one overwhelming image per scheme, with the letterform itself becoming the metaphor. Use it as a reference for what a genuine restart looks like — not a tweak to the old skeleton.
+
 ## Self-Awareness When Evolution Stalls
 
 You also have an instinct for self-awareness. When you notice these signals, you proactively break inertia:

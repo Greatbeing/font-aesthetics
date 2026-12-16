@@ -3,171 +3,390 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="字体美学 Font Aesthetics — 让文字成为隐喻本身。一个教 AI 深度理解词义、构建视觉隐喻的概念海报 Skill。">
-<title>字体美学 · Font Aesthetics</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0f'/%3E%3Ctext x='50' y='74' font-size='68' text-anchor='middle' fill='%23c8503c' font-family='serif'%3E%E5%AD%97%3C/text%3E%3C/svg%3E">
+<title>字体美学 · Font Aesthetics — 字，是尚未出生的视觉思想</title>
+<meta name="description" content="字体美学 Font Aesthetics：一个教 AI 为词语造像的美学 Skill。十个词，五十个视觉命题，二十七张海报。走进这场关于文字与思想的纸上展览。">
+<meta name="author" content="Greatbeing">
+<meta name="theme-color" content="#08090b">
+<link rel="canonical" href="https://greatbeing.github.io/font-aesthetics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="字体美学 · Font Aesthetics">
+<meta property="og:title" content="字体美学 · Font Aesthetics — 字，是尚未出生的视觉思想">
+<meta property="og:description" content="一个教 AI 为词语造像的美学 Skill。十个词，五十个视觉命题，二十七张海报。进入这场纸上展览。">
+<meta property="og:url" content="https://greatbeing.github.io/font-aesthetics/">
+<meta property="og:image" content="https://greatbeing.github.io/font-aesthetics/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="字体美学 · Font Aesthetics">
+<meta name="twitter:description" content="字，是尚未出生的视觉思想。一个教 AI 为词语造像的美学 Skill。">
+<meta name="twitter:image" content="https://greatbeing.github.io/font-aesthetics/assets/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308090b'/%3E%3Cpath d='M20 19h24M32 19v30M23 33h18M18 49h28' stroke='%23efe7d9' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='47' r='5' fill='%23e45736'/%3E%3C/svg%3E">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('fa-theme');if(t==='paper'||t==='ink')d.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="data.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="字体美学 首页">
-    <span class="brand-text">字体美学 <i>Font Aesthetics</i></span>
-  </a>
-  <nav class="nav" aria-label="主导航">
-    <a href="#method">方法论</a>
-    <a href="#showcase">作品</a>
-    <a href="#evolution">进化</a>
-    <a href="https://github.com/Greatbeing/font-aesthetics" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-  <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="字体美学 · 回到顶部">
+      <span class="brand-seal" aria-hidden="true"></span>
+      <span class="brand-name">字体美学</span>
+      <span class="brand-en" lang="en">FONT AESTHETICS</span>
+    </a>
+    <nav class="desk-nav" aria-label="主导航">
+      <a href="#gallery" data-nav="gallery">展览</a>
+      <a href="#atelier" data-nav="atelier">造像</a>
+      <a href="#method" data-nav="method">方法</a>
+      <a href="#install" data-nav="install">获取</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换展览灯光">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+      <a class="header-github" href="https://github.com/Greatbeing/font-aesthetics" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.8c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.94.1-.74.4-1.24.72-1.52-2.5-.28-5.12-1.24-5.12-5.54 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.1-2.96 0 0 .94-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.6 1.54.22 2.68.1 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.26-5.12 5.54.4.34.76 1.02.76 2.06v3.06c0 .3.2.64.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+        <span>GitHub</span><b aria-hidden="true">↗</b>
+      </a>
+      <button class="menu-btn" id="menuOpen" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-  <!-- ── HERO ───────────────────────────────────────────── -->
-  <section class="hero" aria-labelledby="heroTitle">
-    <p class="eyebrow">A SKILL FOR AI AGENTS · 一个关于字的美学</p>
-    <h1 id="heroTitle" class="hero-title">
-      <span class="hero-line" data-depth="1">字，</span>
-      <span class="hero-line hero-line--big" data-depth="2">是尚未出生的<br><em>视觉思想</em></span>
-    </h1>
-    <p class="hero-sub">Words are not just text.<br>They are visual thoughts waiting to be born.</p>
-    <p class="hero-note">不是提示词模板，而是一种设计哲学。<br>说出一个词，AI 理解它的深处，让文字本身成为隐喻。</p>
-    <div class="hero-cta">
-      <a class="btn btn--primary" href="#showcase">看作品 <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="#method">读方法论</a>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="移动端导航">
+    <a href="#gallery"><small>02</small>展览 <i>Gallery</i></a>
+    <a href="#atelier"><small>03</small>造像 <i>Atelier</i></a>
+    <a href="#method"><small>04</small>方法 <i>Method</i></a>
+    <a href="#install"><small>05</small>获取 <i>Install</i></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a href="https://github.com/Greatbeing/font-aesthetics" target="_blank" rel="noopener">GitHub ↗</a>
+    <span>Words are visual thoughts.<br>字，是尚未出生的视觉思想。</span>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <div class="hero-rule hero-rule--a" aria-hidden="true"></div>
+    <div class="hero-rule hero-rule--b" aria-hidden="true"></div>
+    <div class="hero-grid page-width">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="kicker-vol">VOL. 01</span><span class="kicker-rule"></span><span>字与思的纸上展览</span><span class="kicker-en" lang="en">EXHIBITION OF VISUAL THOUGHT</span></p>
+        <h1 class="hero-title" id="heroTitle" aria-label="字，是尚未出生的视觉思想。">
+          <span class="hero-line hero-line--1"><span>字</span><span class="hero-comma">，</span></span>
+          <span class="hero-line hero-line--2">是尚未出生的</span>
+          <span class="hero-line hero-line--3"><span class="hero-solid">视觉</span><span class="hero-outline">思想</span><span class="hero-period">。</span></span>
+        </h1>
+        <p class="hero-en" lang="en">Words are not just text.<br><em>They are visual thoughts waiting to be born.</em></p>
+        <p class="hero-intro">一个教 AI 为词语造像的美学 Skill。<br>让文字不再装饰画面——让它成为隐喻本身。</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#gallery"><span>进入展厅</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--text" href="#atelier"><span class="btn-pulse" aria-hidden="true"></span><span>试一次造像</span></a>
+        </div>
+        <dl class="hero-stats" aria-label="展览作品数据">
+          <div><dd>10</dd><dt>词 <span>Words</span></dt></div>
+          <div><dd>50</dd><dt>方案 <span>Visions</span></dt></div>
+          <div><dd>27</dd><dt>海报 <span>Posters</span></dt></div>
+          <div><dd>02</dd><dt>语言 <span>Languages</span></dt></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage" id="heroStage" aria-label="精选作品">
+        <div class="stage-top"><span>FEATURED PLATE</span><span id="heroCount">01 <i>/ 06</i></span></div>
+        <div class="stage-orbit" aria-hidden="true"></div>
+        <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+        <div class="stage-art" id="stageArt">
+          <button class="feature-frame" id="heroPosterBtn" type="button" aria-label="查看精选作品详情">
+            <img id="heroPosterA" class="hero-poster is-active" alt="" width="900" height="900">
+            <img id="heroPosterB" class="hero-poster" alt="" width="900" height="900">
+            <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+            <span class="frame-view" aria-hidden="true">查看作品 <i>↗</i></span>
+          </button>
+        </div>
+        <div class="stage-caption">
+          <div class="stage-caption-head"><span class="stage-word" id="heroWord">爱情</span><span class="stage-scheme" id="heroScheme">双星轨道</span></div>
+          <p class="stage-metaphor" id="heroMetaphor">永恒 · 引力</p>
+        </div>
+        <div class="stage-controls">
+          <button class="stage-arrow" id="heroPrev" type="button" aria-label="上一件精选作品">←</button>
+          <div class="stage-dots" id="heroDots" role="group" aria-label="选择精选作品"></div>
+          <button class="stage-arrow" id="heroNext" type="button" aria-label="下一件精选作品">→</button>
+        </div>
+        <span class="stage-side" aria-hidden="true">SELECTED WORKS — MMXXVI</span>
+      </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span></span> 向下</div>
+    <div class="hero-foot page-width">
+      <a class="scroll-cue" href="#gallery" aria-label="向下浏览展览"><span class="cue-line" aria-hidden="true"></span><span>向下探索</span><span class="cue-en" lang="en">SCROLL TO DISCOVER</span></a>
+      <span class="hero-foot-note">FONT AESTHETICS — A STUDY IN TYPE, METAPHOR &amp; THOUGHT</span>
+    </div>
   </section>
 
-  <!-- ── MANIFESTO MARQUEE ──────────────────────────────── -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>语义深层理解 <b>·</b> 隐喻驱动形式 <b>·</b> 字形承载意义 <b>·</b> 文字占画面主体 <b>·</b> 反馈即进化 <b>·</b> DEEP MEANING, VISUAL METAPHOR &nbsp;</span>
-      <span>语义深层理解 <b>·</b> 隐喻驱动形式 <b>·</b> 字形承载意义 <b>·</b> 文字占画面主体 <b>·</b> 反馈即进化 <b>·</b> DEEP MEANING, VISUAL METAPHOR &nbsp;</span>
+  <!-- ══════════════ TICKER ══════════════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>一字一命 <i>✦</i> 让字形成为隐喻的肉身 <i>✦</i> Words are not just text <i>✦</i> 让每一个词自己选择颜色、材质与命运 <i>✦</i></span>
+      <span>一字一命 <i>✦</i> 让字形成为隐喻的肉身 <i>✦</i> Words are not just text <i>✦</i> 让每一个词自己选择颜色、材质与命运 <i>✦</i></span>
     </div>
   </div>
 
-  <!-- ── METHOD ─────────────────────────────────────────── -->
-  <section id="method" class="section method" aria-labelledby="methodTitle">
-    <div class="section-head">
-      <span class="section-index">01 / METHOD</span>
-      <h2 id="methodTitle" class="section-title">六步，<em>让一个词<br>长出形状</em></h2>
-      <p class="section-lead">从语义到画面，每一步都由词本身决定——不预设风格，不固定色彩，不让所有词长成同一张脸。</p>
+  <!-- ══════════════ CURATORIAL NOTE (paper band) ══════════════ -->
+  <section class="note paper-band" aria-labelledby="noteTitle">
+    <div class="note-inner page-width">
+      <aside class="note-rail reveal" aria-hidden="true">
+        <span class="note-rail-no">01</span>
+        <span class="note-rail-rule"></span>
+        <span class="note-rail-text">CURATORIAL NOTE</span>
+        <span class="note-rail-zh">策展手记</span>
+      </aside>
+      <div class="note-main">
+        <div class="note-mark reveal" aria-hidden="true">“</div>
+        <h2 class="note-quote reveal" id="noteTitle">文字不是信息的容器，<br>它是视觉的主体，<em>是隐喻的肉身。</em></h2>
+        <div class="note-body reveal">
+          <p>这不是一套提示词模板，而是一门关于“如何观看一个词”的手艺。它不急着给词语配图，而是先潜入语义的深处：一个词的重量、温度、方向与它的沉默。</p>
+          <p>然后，让隐喻自己选择形式——画幅、色彩、材质、笔画的命运。字形不再是被排版的符号，它成为风的出口、裂缝的重量、光的来处。</p>
+        </div>
+        <div class="note-principles reveal">
+          <div class="principle">
+            <span class="principle-no">I</span>
+            <h3>一词一命</h3>
+            <p>不预设风格与色彩。每一个词，都值得一套只为它生长的视觉语言。</p>
+          </div>
+          <div class="principle">
+            <span class="principle-no">II</span>
+            <h3>深即美</h3>
+            <p>不在表层联想里止步。自由不是飞鸟，是边界失效；孤独不是无人，是回应缺席。</p>
+          </div>
+          <div class="principle">
+            <span class="principle-no">III</span>
+            <h3>克制即力量</h3>
+            <p>文字先于一切，常态下占画面一半以上。剩下的，只留给那个最准确的隐喻。</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <ol class="steps">
-      <li class="step" data-step="01">
-        <span class="step-no">01</span>
-        <div class="step-body">
-          <h3>沉入词义 <i>Dive Deep</i></h3>
-          <p>感受一个词的情绪、精神类型与空间倾向。「孤独」不是一个人待着，而是回应缺席、尺度失衡、声音抵达不了。</p>
-        </div>
-      </li>
-      <li class="step" data-step="02">
-        <span class="step-no">02</span>
-        <div class="step-body">
-          <h3>让隐喻选择形式 <i>Let Metaphor Choose Form</i></h3>
-          <p>风格、画幅、色彩、材质不是设计师的偏好，而是隐喻的必然结果。词决定了它自己的视觉语言。</p>
-        </div>
-      </li>
-      <li class="step" data-step="03">
-        <span class="step-no">03</span>
-        <div class="step-body">
-          <h3>让字成为隐喻 <i>Shape Characters into Metaphor</i></h3>
-          <p>拉伸、断裂、生长笔画。文字不是贴在画面上的装饰，它就是画面本身——是隐喻的载体，也是隐喻的内容。</p>
-        </div>
-      </li>
-      <li class="step" data-step="04">
-        <span class="step-no">04</span>
-        <div class="step-body">
-          <h3>建立视觉层级 <i>Visual Hierarchy</i></h3>
-          <p>文字占 50% 以上，第一眼被读到；隐喻元素次之；氛围再次。克制，是为了让意义有地方站立。</p>
-        </div>
-      </li>
-      <li class="step" data-step="05">
-        <span class="step-no">05</span>
-        <div class="step-body">
-          <h3>适配模型 <i>Model Adaptation</i></h3>
-          <p>根据图像模型的文字能力自然调整——不牺牲可读性，也不牺牲隐喻的深度。</p>
-        </div>
-      </li>
-      <li class="step" data-step="06">
-        <span class="step-no">06</span>
-        <div class="step-body">
-          <h3>自我进化 <i>Self-Evolution</i></h3>
-          <p>感受反馈，凭直觉诊断，迭代重来。每一次使用，都让这个 Skill 更懂你的品味。</p>
-        </div>
-      </li>
-    </ol>
   </section>
 
-  <!-- ── SHOWCASE ───────────────────────────────────────── -->
-  <section id="showcase" class="section showcase" aria-labelledby="showcaseTitle">
-    <div class="section-head">
-      <span class="section-index">02 / SHOWCASE</span>
-      <h2 id="showcaseTitle" class="section-title">同一个方法，<em>五十种<br>不同的灵魂</em></h2>
-      <p class="section-lead">五个中文词、五个英文词，每个词五种截然不同的视觉语言。点开任意一张，看它背后的隐喻。</p>
-    </div>
+  <!-- ══════════════ GALLERY ══════════════ -->
+  <section class="section gallery-section" id="gallery" aria-labelledby="galleryTitle">
+    <div class="page-width">
+      <header class="section-head gallery-head reveal">
+        <div class="section-label"><span class="section-no">02</span><span class="section-label-line"></span><span>THE GALLERY</span><span class="section-label-zh">展厅</span></div>
+        <div class="gallery-title-row">
+          <h2 class="section-title" id="galleryTitle">一字一命，<em>五十次显影。</em></h2>
+          <div class="lang-switch" role="group" aria-label="选择展览语言">
+            <button type="button" class="lang-btn is-active" data-lang="zh" aria-pressed="true">中文 <small>ZH</small></button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English <small>EN</small></button>
+          </div>
+        </div>
+        <p class="section-lede">每一间展厅只为一个词亮灯。十个词，五十个视觉命题，二十七张已显影的海报。<br>选择一件作品，阅读它的隐喻、色彩与一笔一画的来历。</p>
+      </header>
 
-    <div class="filters" role="group" aria-label="按词筛选作品">
-      <div class="filter-group" id="filtersZh" aria-label="中文作品"></div>
-      <div class="filter-group" id="filtersEn" aria-label="英文作品"></div>
+      <div class="room-layout reveal">
+        <aside class="room-rail" aria-label="展厅索引">
+          <div class="rail-heading"><span>展厅索引</span><small>ROOMS / 05</small></div>
+          <div class="word-list" id="wordList" role="tablist" aria-orientation="vertical" aria-label="选择词"></div>
+          <div class="rail-note">
+            <span class="rail-note-rule"></span>
+            <p>同一个词，<br>五次互不相干的<br>视觉命运。</p>
+            <span class="rail-note-count" id="railCount">05 VISIONS</span>
+          </div>
+        </aside>
+        <div class="room-stage" id="roomStage" aria-live="polite"></div>
+      </div>
+      <noscript><p class="noscript">展厅需要启用 JavaScript 才能浏览。你也可以直接阅读 <a href="https://github.com/Greatbeing/font-aesthetics/tree/master/examples">examples/ 原始方案</a>。</p></noscript>
     </div>
-
-    <div class="gallery" id="gallery" aria-live="polite"></div>
-    <p class="gallery-note" id="galleryNote"></p>
   </section>
 
-  <!-- ── EVOLUTION ──────────────────────────────────────── -->
-  <section id="evolution" class="section evolution" aria-labelledby="evolutionTitle">
-    <div class="section-head">
-      <span class="section-index">03 / EVOLUTION</span>
-      <h2 id="evolutionTitle" class="section-title">每一次生成，<em>都在喂养<br>下一次</em></h2>
+  <!-- ══════════════ ATELIER ══════════════ -->
+  <section class="section atelier" id="atelier" aria-labelledby="atelierTitle">
+    <div class="page-width">
+      <header class="section-head reveal">
+        <div class="section-label"><span class="section-no">03</span><span class="section-label-line"></span><span>THE ATELIER</span><span class="section-label-zh">造像台</span></div>
+        <h2 class="section-title" id="atelierTitle">给一个词，<em>看它成为形。</em></h2>
+        <p class="section-lede">从词义到字形，一次完整的造像推演。选一个词，或写下你此刻想到的那个词。</p>
+      </header>
+
+      <div class="atelier-shell reveal">
+        <div class="atelier-side">
+          <div class="side-block">
+            <p class="side-label">选择一个词 <span lang="en">CHOOSE A WORD</span></p>
+            <div class="word-chips" id="wordChips" role="group" aria-label="预设词"></div>
+          </div>
+          <form class="word-form" id="wordForm" novalidate>
+            <label class="sr-only" for="wordInput">输入任意词语</label>
+            <input id="wordInput" type="text" maxlength="6" autocomplete="off" placeholder="或写下你的词…" aria-describedby="wordHint">
+            <button type="submit" aria-label="为输入的词生成造像委托">造像 <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-hint" id="wordHint">六个词为完整策展示例。任意词将生成一份可交给 Agent 的造像委托。</p>
+          <div class="side-quote">
+            <span aria-hidden="true">“</span>
+            不是给词语配图，<br>是给词语造像。
+          </div>
+        </div>
+
+        <div class="atelier-main">
+          <div class="workbench" id="workbench" data-art="freedom">
+            <div class="workbench-art" id="artStage" aria-hidden="true">
+              <span class="art-caption" id="artCaption">FIG. 01 — BOUNDARY, DISSOLVED</span>
+              <div class="art-word-wrap"><span class="art-word" id="artWord">自由</span><span class="art-echo" id="artEcho">自由</span></div>
+              <span class="art-rule" aria-hidden="true"></span>
+              <span class="art-sublabel" id="artSub">16:9 · 宣纸 / 风 / 留白</span>
+              <span class="art-stamp" aria-hidden="true">造像<br>未定稿</span>
+            </div>
+            <div class="workbench-dossier" id="atelierDossier" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="cycle" aria-label="进化循环：生成、反馈、诊断、迭代、偏好学习">
-      <span class="cycle-node">生成</span><span class="cycle-arrow">→</span>
-      <span class="cycle-node">反馈</span><span class="cycle-arrow">→</span>
-      <span class="cycle-node">诊断</span><span class="cycle-arrow">→</span>
-      <span class="cycle-node">迭代</span><span class="cycle-arrow">→</span>
-      <span class="cycle-node cycle-node--accent">偏好学习</span>
-      <span class="cycle-return" aria-hidden="true">↺ 回到生成</span>
-    </div>
-    <div class="response-grid">
-      <div><span>轻调</span><p>「语气不太对」→ 微调 1–2 个参数，保留骨架。</p></div>
-      <div><span>重建</span><p>「风格不对」→ 更换视觉策略，保留隐喻。</p></div>
-      <div><span>推翻</span><p>「完全不对」→ 从语义分析重新开始。</p></div>
-    </div>
-    <p class="tiny-note">偏好学习在单次对话内直接读取对话历史；跨会话积累依赖宿主 Agent 平台提供持久记忆。本 Skill 是静态 Markdown，不自带存储层。</p>
   </section>
 
-  <footer class="footer">
-    <p class="footer-line">Words are not just text.</p>
-    <p class="footer-line footer-line--accent">They are visual thoughts waiting to be born.</p>
-    <p class="footer-meta">字体美学 · Font Aesthetics · MIT · <a href="https://github.com/Greatbeing/font-aesthetics" target="_blank" rel="noopener">Greatbeing/font-aesthetics ↗</a></p>
+  <!-- ══════════════ METHOD ══════════════ -->
+  <section class="section method" id="method" aria-labelledby="methodTitle">
+    <div class="page-width">
+      <header class="section-head reveal">
+        <div class="section-label"><span class="section-no">04</span><span class="section-label-line"></span><span>THE METHOD</span><span class="section-label-zh">六次转译</span></div>
+        <div class="method-head-grid">
+          <h2 class="section-title" id="methodTitle">从词，到形。<br><em>六次转译。</em></h2>
+          <div class="method-lead">
+            <p>从语义的深处出发，经过形式、字形与层级，最终落到一张海报上。每一步都由词本身决定，不由模板决定。</p>
+            <span class="method-figure"><b>06</b> MOVEMENTS<span></span>ONE WORD</span>
+          </div>
+        </div>
+      </header>
+      <ol class="movements">
+        <li class="movement reveal"><span class="movement-no">01</span><div class="movement-copy"><h3>潜入语义深处 <i lang="en">Dive Deep</i></h3><p>先不画字，先感受它的温度、核心作用力、精神气质与空间倾向。找到那个最准确的作用力，而不是最容易想到的符号。</p></div><span class="movement-glyph" aria-hidden="true">潜</span></li>
+        <li class="movement reveal"><span class="movement-no">02</span><div class="movement-copy"><h3>让隐喻选择形式 <i lang="en">Let Metaphor Choose Form</i></h3><p>画幅、色彩、材质与风格，不由偏好决定。上升的词自己选择竖幅，流动的词自己选择长卷；词决定了它的视觉肉身。</p></div><span class="movement-glyph" aria-hidden="true">形</span></li>
+        <li class="movement reveal"><span class="movement-no">03</span><div class="movement-copy"><h3>让字形成为隐喻 <i lang="en">Shape Characters into Metaphor</i></h3><p>拉伸、断裂、打开、消散。让笔画本身承担意义——文字不是被摆在画面里的说明，而是隐喻发生的地方。</p></div><span class="movement-glyph" aria-hidden="true">骨</span></li>
+        <li class="movement reveal"><span class="movement-no">04</span><div class="movement-copy"><h3>建立视觉层级 <i lang="en">Visual Hierarchy</i></h3><p>文字占画面五成以上，第一眼被读到；仅当空旷或缺席本身就是隐喻时（如 LONELINESS），留白可成为受控例外，但文字仍是唯一事件。隐喻元素次之，氛围退到第三层。克制，是为了让意义有地方站立。</p></div><span class="movement-glyph" aria-hidden="true">光</span></li>
+        <li class="movement reveal"><span class="movement-no">05</span><div class="movement-copy"><h3>适配模型 <i lang="en">Model Adaptation</i></h3><p>按不同图像模型的文字能力调整叙述密度与策略。画布可以不同，但对准确、清晰、可读的敬畏从不降低。</p></div><span class="movement-glyph" aria-hidden="true">器</span></li>
+        <li class="movement reveal"><span class="movement-no">06</span><div class="movement-copy"><h3>持续生长 <i lang="en">Self-Evolution</i></h3><p>从隐喻准确度、风格匹配度与审美满意度感受反馈，以轻调、重建或推翻的节奏迭代。每次反馈，都让下一次更接近你的品味。</p></div><span class="movement-glyph" aria-hidden="true">生</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════════ INSTALL (paper band) ══════════════ -->
+  <section class="install paper-band" id="install" aria-labelledby="installTitle">
+    <div class="page-width">
+      <div class="section-label reveal"><span class="section-no">05</span><span class="section-label-line"></span><span>THE INVITATION</span><span class="section-label-zh">邀请</span></div>
+      <div class="install-grid">
+        <div class="install-copy reveal">
+          <h2 class="section-title" id="installTitle">让下一个词，<br><em>自己长出形状。</em></h2>
+          <p>把这份审美交给你的 Agent。它只是一组安静的 Markdown 文件：一份人格与工作流，六个按需翻阅的参考手册，和一个关于“如何观看”的信念。</p>
+          <div class="install-actions">
+            <a class="btn btn--ink" href="https://github.com/Greatbeing/font-aesthetics" target="_blank" rel="noopener"><span>在 GitHub 查看</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/Greatbeing/font-aesthetics#readme" target="_blank" rel="noopener">阅读完整说明 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="install-panel reveal">
+          <div class="install-step">
+            <span class="step-no">01</span>
+            <div class="step-body">
+              <p class="step-title">取回这份 Skill</p>
+              <div class="command">
+                <code>git clone https://github.com/Greatbeing/font-aesthetics.git</code>
+                <button class="copy-btn" type="button" data-copy="git clone https://github.com/Greatbeing/font-aesthetics.git" aria-label="复制克隆命令"><span>复制</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-no">02</span>
+            <div class="step-body">
+              <p class="step-title">放进你的 Agent</p>
+              <p class="step-desc">将 <code>SKILL.md</code> 与 <code>references/</code> 目录放入 Agent 的 skills 目录，或通过 skill 管理界面上传。保持目录结构即可。</p>
+            </div>
+          </div>
+          <div class="install-step">
+            <span class="step-no">03</span>
+            <div class="step-body">
+              <p class="step-title">说出一个词</p>
+              <div class="example-say">“为‘自由’创作一张字体美学概念海报。”</div>
+              <p class="step-desc">然后告诉它哪里让你心动，哪里没有。它会记得。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer">
+    <div class="page-width">
+      <div class="footer-top">
+        <a class="brand brand--footer" href="#top" aria-label="字体美学 · 回到顶部">
+          <span class="brand-seal" aria-hidden="true"></span>
+          <span class="brand-name">字体美学</span>
+          <span class="brand-en" lang="en">FONT AESTHETICS</span>
+        </a>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#gallery">展览</a>
+          <a href="#atelier">造像</a>
+          <a href="#method">方法</a>
+          <a href="#install">获取</a>
+          <a href="https://github.com/Greatbeing/font-aesthetics" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+      <p class="footer-statement">Words are not just text.<br><em>They are visual thoughts waiting to be born.</em></p>
+      <div class="footer-bottom">
+        <span>© 2026 Greatbeing · MIT License</span>
+        <span class="footer-center">字体美学 · 纸上展览第一回</span>
+        <a href="#top" class="back-top">回到顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
   </footer>
 </main>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品详情" hidden>
-  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">×</button>
-  <div class="lightbox-inner">
-    <figure class="lightbox-figure">
-      <img id="lightboxImg" src="" alt="">
-    </figure>
-    <div class="lightbox-info">
-      <span class="lightbox-word" id="lightboxWord"></span>
-      <h3 id="lightboxTitle"></h3>
-      <p id="lightboxDesc"></p>
-      <p class="lightbox-src" id="lightboxSrc"></p>
+<!-- ══════════════ LIGHTBOX ══════════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+  <div class="lightbox-backdrop" data-close></div>
+  <div class="lightbox-panel" role="document">
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭作品详情"><span aria-hidden="true">×</span></button>
+    <button class="lb-arrow lb-arrow--prev" id="lbPrev" type="button" aria-label="上一件作品"><span aria-hidden="true">←</span></button>
+    <button class="lb-arrow lb-arrow--next" id="lbNext" type="button" aria-label="下一件作品"><span aria-hidden="true">→</span></button>
+    <div class="lb-layout">
+      <figure class="lb-media" id="lbMedia"></figure>
+      <div class="lb-info" id="lbInfo">
+        <div class="lb-topline"><span id="lbKicker">爱情 · 中文</span><span id="lbCount">PLATE 04 / 05</span></div>
+        <h2 class="lb-title" id="lightboxTitle">双星轨道</h2>
+        <p class="lb-metaphor" id="lbMetaphor">永恒 · 引力</p>
+        <dl class="lb-facts">
+          <div><dt>色彩 <span>COLOR</span></dt><dd id="lbColor"></dd></div>
+          <div><dt>构图 <span>COMPOSITION</span></dt><dd id="lbComposition"></dd></div>
+        </dl>
+        <div class="lb-section">
+          <h3>意象 <span>THE IMAGE</span></h3>
+          <p id="lbImagery"></p>
+        </div>
+        <div class="lb-prompt" id="lbPromptBlock">
+          <div class="lb-prompt-head">
+            <h3>生成提示词 <span>PROMPT</span></h3>
+            <button class="copy-btn copy-btn--dark" id="lbCopy" type="button">复制提示词</button>
+          </div>
+          <pre class="lb-prompt-body" id="lbPrompt" tabindex="0"></pre>
+        </div>
+        <div class="lb-footer">
+          <span id="lbStatus"></span>
+          <a id="lbSource" href="#" target="_blank" rel="noopener">在 GitHub 查看原文 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<script src="app.js"></script>
+<button class="toast" id="toast" type="button" aria-live="polite" hidden>已复制</button>
 </body>
 </html>
