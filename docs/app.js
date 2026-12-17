@@ -126,17 +126,24 @@
   window.matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) closeMenu(false); });
 
   /* ── Hero selected works ──────────────────────────────────────── */
-  const FEATURED = [
-    ['zh', 'love', 4], ['zh', 'happiness', 3], ['zh', 'desire', 1],
-    ['zh', 'struggle', 1], ['zh', 'happiness', 2], ['en', 'love', 1],
-  ];
-  const featured = FEATURED.map(([lang, id, n]) => {
-    const word = getWord(lang, id);
-    const scheme = word && word.schemes.find(s => s.n === n);
-    return word && scheme && scheme.image
-      ? { lang, wordObj: word, schemeObj: scheme, word: word.word, scheme: scheme.displayTitle, metaphor: scheme.shortMetaphor, accent: word.accent, image: scheme.image, room: [lang, id] }
-      : null;
-  }).filter(Boolean);
+  const HERO = [
+    { key: 'love', word: '爱情', scheme: '熔金', metaphor: '熔合 · 不分彼此', accent: '#e9a24b', room: ['zh', 'love'] },
+    { key: 'happiness', word: '幸福', scheme: '暖光', metaphor: '唯一的光', accent: '#f5c56a', room: ['zh', 'happiness'] },
+    { key: 'desire', word: '欲望', scheme: '焰', metaphor: '灼烧 · 不肯熄', accent: '#f08a3c', room: ['zh', 'desire'] },
+    { key: 'struggle', word: '奋斗', scheme: '锻', metaphor: '锤炼 · 成型', accent: '#f0b64a', room: ['zh', 'struggle'] },
+    { key: 'loneliness', word: '孤独', scheme: '光洞', metaphor: '空 · 只有光', accent: '#f6f1e4', room: ['zh', 'loneliness'] },
+    { key: 'love-en', word: 'LOVE', scheme: 'Ligature', metaphor: 'Four letters, one object', accent: '#e9c46a', room: ['en', 'love'] },
+  ].map(h => ({
+    ...h,
+    image: {
+      ratio: 0.75, width: 900, height: 1200,
+      variants: [
+        { w: 480, path: `assets/hero/${h.key}/${h.key}-480.webp` },
+        { w: 900, path: `assets/hero/${h.key}/${h.key}-900.webp` },
+      ],
+      fallback: `assets/hero/${h.key}/${h.key}-900.webp`,
+    },
+  }));
   const hero = $('.hero');
   const heroStage = $('#heroStage');
   const stageArt = $('#stageArt');
@@ -149,6 +156,7 @@
   const heroMetaphor = $('#heroMetaphor');
   const heroCount = $('#heroCount');
   const heroDots = $('#heroDots');
+  const featured = HERO;
   let heroIdx = -1;
   let activePoster = heroPosterA;
   let heroTimer = null;

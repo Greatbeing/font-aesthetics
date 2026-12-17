@@ -1,106 +1,115 @@
 # "STRUGGLE" Font Aesthetics · Five Style Schemes
 
-> Struggle is resistance against a force that does not yield — fracture without collapse, standing while broken.
+> Five propositions for STRUGGLE, each set in its own material world: the word is the only subject, and the letterform is where the metaphor happens.
 > Each image shows only the word "STRUGGLE" — no other text.
 
 ---
 
-## Scheme 1: Fractured Letters Under Pressure ★ Hero Scheme
+## Scheme 1: Split
 
 | Dimension | Description |
 |-----------|-------------|
 | **Core metaphor** | Fracture without collapse |
-| **Color** | Cold steel gray on dark charcoal |
-| **Composition** | Heavy slab weight, cracked stems, every letter holding the line |
-| **Imagery interpretation** | STRUGGLE is set in a heavy slab serif like Clarendon — block-like serifs nearly as thick as the stems, low contrast, built like a hammer — and the letters are cracked. Fine fractures run through the stems of the T and the R; the crossbar of the T is split; the bowl of the G is chipped. Every letter still holds its line — none has moved, none has fallen — and that is the point: the pressure has cracked the metal but not moved it. The cold steel gray of the letters against dark charcoal makes the whole word look like metal under load: stressed, scarred, and unbroken. Struggle is not the crack. Struggle is the fact that the word is still legible after the crack. |
-
+| **Color** | Forged steel · deep crack · cold white light |
+| **Composition** | 3:4 portrait · one crack through the word |
+| **Imagery interpretation** | One enormous crack splits the word from top to bottom — the letters are cut in two, slightly displaced, and still standing. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'STRUGGLE' in a heavy slab serif in the spirit of Clarendon — block-like serifs nearly as thick as the stems, low contrast, built like a hammer — ALL CAPS, huge and centered. Fine fractures run through the stems of the T and R; the crossbar of the T is split; the bowl of the G is chipped. Every letter still holds its line, none has moved or fallen. Cold steel gray letterforms on dark charcoal, rough stone-and-metal texture, chiseled edges, dramatic directional light raking across the scars. The word 'STRUGGLE' must be spelled exactly S-T-R-U-G-G-L-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'STRUGGLE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: a single enormous crack splits the word from top to bottom: the letters are forged steel slabs cut in two and slightly displaced, yet still standing and fully legible, the crack's interior a deep black. Multi-element scene around the word: a single crack splits the forged letters; stone and metal chips fall away from the fracture; dust and fine debris hang in a narrow beam of light; a dark hall behind. Lighting: a single raking light from upper left, deep shadow inside the crack; strong volumetric and rim light with drifting particles. Depth: foreground falling chips, the word in the middle, the dark hall behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly S-T-R-U-G-G-L-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 1](images/STRUGGLE-01.jpg)
 
 ---
 
-## Scheme 2: The Sinking Descender
+## Scheme 2: Rust
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Weight · the word sinking under its load |
-| **Color** | Iron gray and rust on black |
-| **Composition** | Descenders dragging below the baseline |
-| **Imagery interpretation** | "struggle" is set in lowercase, in a bold grotesque like Franklin Gothic, and the two `g`s — the only letters in the word with descenders — are given long, heavy tails that drag below the baseline like anchors, or like roots forced deep by a storm. The rest of the word sits on its line, upright and square; the `g` tails pull downward, and the tension between the upright word and the sinking tails is the whole image. The rust color creeps up from the bottom of the frame, as if the word is standing in rising water. Struggle is gravity with a job to do: the weight does not lift, and the word carries it anyway. |
-
+| **Core metaphor** | Corrosion · what survives the years |
+| **Color** | Rust orange · iron brown · steel blue-grey |
+| **Composition** | 3:4 portrait · corroded steel plate |
+| **Imagery interpretation** | A steel plate left in the weather for decades: rust has eaten into it, but the letters are still there — eaten, pitted, and standing. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'struggle' in lowercase bold grotesque sans-serif in the spirit of Franklin Gothic, huge and centered on black. The two 'g's — the only letters with descenders — have long, heavy tails dragging far below the baseline like anchors or roots forced deep by a storm. The rest of the word sits upright and square on its line, creating intense tension between the upright letters and the sinking tails. Iron gray type with rust creeping upward from the bottom of the frame, as if the word stands in rising dark water, wet rough texture. The word 'struggle' must be spelled exactly s-t-r-u-g-g-l-e, lowercase, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'STRUGGLE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are a steel plate eaten by decades of rust: burnt orange, deep iron brown and cold blue-grey patches, real pitting, flaking and streaks, the letterforms corroded deepest. Multi-element scene around the word: rust flakes and fine iron dust drift off the corroded letters; streaks run down the plate; a low raking light reveals every pit; a dark workshop behind. Lighting: a low raking light revealing every pit and flake, background black; strong volumetric and rim light with drifting particles. Depth: foreground rust dust, the word in the middle, the workshop behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly S-T-R-U-G-G-L-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 2](images/STRUGGLE-02.jpg)
 
 ---
 
-## Scheme 3: The T as a Pillar About to Fall
+## Scheme 3: Ice
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Collapse held back by one degree |
-| **Color** | Stone white on dark slate |
-| **Composition** | The T leaning, the word bracing |
-| **Imagery interpretation** | STRUGGLE is set in a Transitional serif like Baskerville, and the T — the letter that is architecture, a column carrying a roof — leans. Its stem tilts a few degrees off vertical, its crossbar no longer level, and the letters on either side crowd toward it as if bracing it: the S pushes from the left, the R pushes from the right. The word becomes a small piece of engineering — a structure that should have fallen and has not, held up by the pressure of its own parts against each other. The stone-white letters on dark slate make it feel like a monument photographed at the moment before the earthquake, or the moment after, when everything is still standing and nobody knows why. |
-
+| **Core metaphor** | Stillness · the pressure that has not gone away |
+| **Color** | Glacier blue · white frost · pure black |
+| **Composition** | 3:4 portrait · word frozen in ice |
+| **Imagery interpretation** | The word is frozen inside clear ice: you can see it perfectly, but you cannot reach it. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'STRUGGLE' in a Transitional serif in the spirit of Baskerville, ALL CAPS, huge and centered on dark slate. The T — a column carrying a roof — tilts a few degrees off vertical, its crossbar no longer level; the neighbouring S on the left and R on the right lean inward as if bracing it, pressing against the falling pillar. The whole word reads as a small stone structure that should have collapsed and has not. Stone-white letterforms, slate-gray background, carved surface, raking light and deep shadow, a monument caught at the moment before the earthquake. The word 'STRUGGLE' must be spelled exactly S-T-R-U-G-G-L-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'STRUGGLE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the word is frozen inside a block of clear glacier ice: trapped white frost and fine air bubbles form the letters, internal fractures refract them, frost crystals on the surface. Multi-element scene around the word: the word is frozen in clear ice; frost flowers and meltwater run down the surface; fine ice crystals float in the air; a deep blue darkness behind. Lighting: cold white light from behind the ice, glacier-blue translucency, background black; strong volumetric and rim light with drifting particles. Depth: foreground ice crystals, the ice block and word in the middle, darkness behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly S-T-R-U-G-G-L-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 3](images/STRUGGLE-03.jpg)
 
 ---
 
-## Scheme 4: Two Weights Arguing
+## Scheme 4: Bolt
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Conflict inside one word |
-| **Color** | Black and white split down the middle |
-| **Composition** | One word in two weights, fighting itself |
-| **Imagery interpretation** | STRUGGLE is set in a single neo-grotesque family like Helvetica, but split: STRUG in Black, GLE in Light — or the letters alternating heavy and light down the word, like a fight between two forces that live in the same body. The Black letters are massive, certain, immovable; the Light letters are thin, tired, barely holding their shape. Neither side wins. The word is the argument itself — the heavy part saying *push*, the light part saying *I cannot*, and the word continuing anyway, letter by letter, because stopping is not one of the options the word was given. One word in two weights is a word arguing with itself, and struggle is the argument you have with yourself that you refuse to lose. |
-
+| **Core metaphor** | Impact · the instant that changes everything |
+| **Color** | White-violet bolt · storm black · ember orange |
+| **Composition** | 3:4 portrait · lightning lettering |
+| **Imagery interpretation** | One long exposure: a lightning bolt strikes and does not scatter — it writes. The bolt is the word. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'STRUGGLE' in a single neo-grotesque sans-serif family in the spirit of Helvetica, ALL CAPS, huge and centered, split across two weights: 'STRUG' in heavy Black and 'GLE' in very thin Light. The black half is massive, certain, immovable; the light half is thin, tired, barely holding its shape. Stark black and white split down the middle on a clean monochrome field, razor-sharp typography, deep black ink and fine paper grain. The two halves belong to the same word, locked in a silent argument. The word 'STRUGGLE' must be spelled exactly S-T-R-U-G-G-L-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'STRUGGLE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are a lightning bolt: jagged branching white-violet electrical channels with glowing cores and soft halos, each letter a fork of brilliant light, fine secondary branches, the ground beneath scorched ember-orange. Multi-element scene around the word: the lightning letters branch into fine secondary forks; sparks and scorched debris scatter at the ground; storm clouds and rain streak the dark sky. Lighting: the bolt is the only light in a storm-black frame; strong volumetric and rim light with drifting particles. Depth: foreground sparks and debris, the word in the middle, storm sky behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly S-T-R-U-G-G-L-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 4](images/STRUGGLE-04.jpg)
 
 ---
 
-## Scheme 5: The Baseline Shattered
+## Scheme 5: Crush
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | No ground to stand on |
-| **Color** | Ash gray on black, with a single white letter |
-| **Composition** | Broken baseline, letters at different heights |
-| **Imagery interpretation** | STRUGGLE is set in a rugged slab like Rockwell, and the baseline is broken — each letter sits at a slightly different height, as if the ground beneath the word has cracked and shifted. The S is high, the T is low, the R is high again; the word climbs and falls like a road over broken terrain. Only one letter — the U, the open vessel at the word's center — sits exactly on the true baseline, level and calm, holding the word's center of gravity. The ash-gray letters on black make the whole thing feel like a message scratched into a wall during a long night. Struggle is not the absence of ground. It is the act of walking anyway, on ground that will not stay still. |
-
+| **Core metaphor** | Compression · holding under load |
+| **Color** | Heavy iron · stress cracks · cold light |
+| **Composition** | 3:4 portrait · compressed letters |
+| **Imagery interpretation** | The letters are being crushed under an immense weight: the strokes compress, bulge and crack at the edges — and the word still holds. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'STRUGGLE' in a rugged slab serif in the spirit of Rockwell, ALL CAPS, huge and centered on black. The baseline is shattered: each letter sits at a slightly different height, as if the ground has cracked and shifted — the S high, the T low, the R high again — the word climbs and falls like a road over broken terrain. Only the central U, the open vessel, sits exactly on the true baseline, level and calm, and it alone is pure white while all other letters are ash gray. Scratched chalky texture like a message scraped into a wall, dust and grain. The word 'STRUGGLE' must be spelled exactly S-T-R-U-G-G-L-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'STRUGGLE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are being crushed under an immense weight: the strokes compressed and bulging, stress cracks at the edges, the metal deforming but the word still holding its exact form. Multi-element scene around the word: the letters buckle under an immense weight; stress cracks open at the edges; fine metal dust and fragments fall; a hard top light cuts through haze. Lighting: a single hard light from above, deep shadow beneath, background black; strong volumetric and rim light with drifting particles. Depth: foreground falling fragments, the word in the middle, haze behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly S-T-R-U-G-G-L-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 5](images/STRUGGLE-05.jpg)
 
 ---
 
 ## Style Comparison Overview
 
 | # | Scheme name | Core metaphor | Color | Composition |
-|---|-------------|--------------|--------|-------------|
-| 1 | Fractured Letters Under Pressure ★ | Fracture without collapse | Cold steel gray on dark charcoal | Heavy slab weight, cracked stems, every letter holding the line |
-| 2 | The Sinking Descender | Weight · the word sinking under its load | Iron gray and rust on black | Descenders dragging below the baseline |
-| 3 | The T as a Pillar About to Fall | Collapse held back by one degree | Stone white on dark slate | The T leaning, the word bracing |
-| 4 | Two Weights Arguing | Conflict inside one word | Black and white split down the middle | One word in two weights, fighting itself |
-| 5 | The Baseline Shattered | No ground to stand on | Ash gray on black, with a single white letter | Broken baseline, letters at different heights |
+|---|-------------|---------------|-------|-------------|
+| 1 | Split | Fracture without collapse | Forged steel · deep crack · cold white light | 3:4 portrait · one crack through the word |
+| 2 | Rust | Corrosion · what survives the years | Rust orange · iron brown · steel blue-grey | 3:4 portrait · corroded steel plate |
+| 3 | Ice | Stillness · the pressure that has not gone away | Glacier blue · white frost · pure black | 3:4 portrait · word frozen in ice |
+| 4 | Bolt | Impact · the instant that changes everything | White-violet bolt · storm black · ember orange | 3:4 portrait · lightning lettering |
+| 5 | Crush | Compression · holding under load | Heavy iron · stress cracks · cold light | 3:4 portrait · compressed letters |
+
+---
+
+*Edition III · 2026-12-17 · Image models: Nano Banana 3, Seedream 5.5 (OpenDesign Go)*
