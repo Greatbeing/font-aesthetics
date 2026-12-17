@@ -1,106 +1,115 @@
 # "DESIRE" Font Aesthetics · Five Style Schemes
 
-> Desire is gravity — the unending move toward something that cannot be possessed and cannot be refused.
+> Five propositions for DESIRE, each set in its own material world: the word is the only subject, and the letterform is where the metaphor happens.
 > Each image shows only the word "DESIRE" — no other text.
 
 ---
 
-## Scheme 1: Letters Stretched Like Flame ★ Hero Scheme
+## Scheme 1: Smoke
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Tension · the word pulled upward |
-| **Color** | Deep crimson and burgundy on near-black |
-| **Composition** | Vertically elongated, flame-like, centered |
-| **Imagery interpretation** | DESIRE is set in a high-contrast Didone serif like Didot — razor-thin hairlines, extreme thick–thin contrast, vertical stress — and the letters are elongated vertically, stretched upward as if pulled by a force above the frame. The S is the heart of the image: drawn out into a long flame curve, its spine bending like a tongue of fire. The thin strokes are so fine they look as if they could snap at any moment, and that fragility is the point. Desire is beautiful precisely because it is stretched to the edge of breaking — a word pulled taut between wanting and having, burning in the dark. |
-
+| **Core metaphor** | Ungraspable · the shape of wanting |
+| **Color** | Silver-white smoke · amber rim · pure black |
+| **Composition** | 3:4 portrait · smoke lettering |
+| **Imagery interpretation** | DESIRE is written in smoke: you can read it for a second, and then it has already moved. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'DESIRE' in a high-contrast Didone serif in the spirit of Didot — razor-thin hairlines, extreme thick-to-thin contrast, vertical stress — ALL CAPS, huge and centered. The letters are vertically elongated and stretched upward as if pulled by an unseen force above the frame. The S is the heart of the image: drawn out into a long flame curve, its spine bending like a tongue of fire. Deep crimson and burgundy letterforms on near-black textured paper, dramatic low-key light, fine paper grain. The thin strokes look as though they might snap; tension is the beauty. The word 'DESIRE' must be spelled exactly D-E-S-I-R-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'DESIRE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are written in smoke: luminous silver-white filaments curl and braid into letterforms, with a warm amber rim light where the smoke catches the beam; real turbulence and wisps, but the letters remain unmistakably legible. Multi-element scene around the word: the smoke letters curl upward into a rising column; wisps, ash and fine embers drift around them; a warm backlight cuts through the haze. Lighting: a single strong backlight from behind, everything else black; strong volumetric and rim light with drifting particles. Depth: foreground wisps and embers, the word in the middle, haze behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly D-E-S-I-R-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 1](images/DESIRE-01.jpg)
 
 ---
 
-## Scheme 2: The Pull Toward the Center
+## Scheme 2: Stretch
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Gravity · being drawn in |
-| **Color** | Dark gold and wine red on black |
-| **Composition** | Centripetal, letters leaning inward |
-| **Imagery interpretation** | DESIRE is set in a Transitional serif like Baskerville, ALL CAPS, and every letter leans slightly toward the center of the word — the D tilting right, the E tilting left — as if an invisible gravity at the heart of the word is pulling them in. The tracking tightens toward the middle and loosens at the edges, so the word feels denser at its core and thinner at its ends, like something being sucked inward. The I at the center stands perfectly straight, the still point everything else falls toward. Desire is not a fire you watch; it is a force you cannot walk away from. |
-
+| **Core metaphor** | Tension · the taut line between wanting and having |
+| **Color** | Crimson · copper hairline · pure black |
+| **Composition** | 3:4 portrait · vertically stretched hairlines |
+| **Imagery interpretation** | The letters are stretched until the hairlines tremble; the S is drawn out into a long ascending curve. Desire is beautiful precisely because it is pulled taut. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'DESIRE' in a Transitional serif in the spirit of Baskerville, ALL CAPS, huge and centered on deep black. Every letter leans slightly toward the center of the word — the D tilting right, the E tilting left — as if an invisible gravity in the middle is pulling them in. Tracking tightens toward the centre and loosens at the outer edges, while the central I stands perfectly straight, the still point everything falls toward. Dark gold and wine-red letterforms, a single warm amber rim light, rich velvet darkness, restrained and cinematic. The word 'DESIRE' must be spelled exactly D-E-S-I-R-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'DESIRE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are stretched to the breaking point: hairlines pulled so thin they tremble, the S drawn out into a long ascending flame-like curve, razor-thin copper edges on deep crimson strokes. Multi-element scene around the word: the stretched letters tremble; hairline filaments fray at their edges; fine red dust and copper flecks drift in the air; a single warm rim light traces the forms. Lighting: a single warm rim light tracing the edges, background black; strong volumetric and rim light with drifting particles. Depth: foreground dust, the word in the middle, deep black behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly D-E-S-I-R-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 2](images/DESIRE-02.jpg)
 
 ---
 
-## Scheme 3: The Hollow Counters
+## Scheme 3: Void
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Hunger · the hollow that cannot be filled |
-| **Color** | Blood red on charcoal gray |
-| **Composition** | The open forms as vessels |
-| **Imagery interpretation** | DESIRE is set in a heavy slab serif like Clarendon, and the open forms do the talking: the `D`'s great counter is a dark room, the `S` curls like a question, and the word's rhythm of open and closed shapes reads like breathing — in, out, in, out, never satisfied. The letters are large and solid, but their counters are deep black holes, darker than the background itself, as if the word contains hollows that light cannot reach. Desire is the shape of a vessel waiting to be filled — and the terrible, honest truth of the image is that the vessel is the word itself, and it is never full. |
-
+| **Core metaphor** | Hunger · the inside that never fills |
+| **Color** | Deep red lacquer · bottomless black counters |
+| **Composition** | 3:4 portrait · monumental forms with void counters |
+| **Imagery interpretation** | The letters are monumental and solid, but their counters are bottomless black hollows — darker than the background itself. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'DESIRE' in a heavy slab serif in the spirit of Clarendon, ALL CAPS, huge and centered on charcoal-gray paper. The letters are massive and solid blood red, but their open counters are deep black hollows, darker than the background itself — the D's great counter is a dark room, the S curls like a question. The rhythm of open and closed shapes feels like breathing, in and out, never satisfied. Deep contrast, thick tactile ink, subtle paper grain and soft red inner glow around the cavities. The word 'DESIRE' must be spelled exactly D-E-S-I-R-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'DESIRE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are monumental solid forms in deep blood-red lacquer, but their counters are bottomless black voids darker than the background, light falling off sharply into the hollows. Multi-element scene around the word: the monumental letters cast long shadows; their hollow counters swallow the light; fine lacquer dust and drifting ash float in the air; a deep dark hall recedes behind. Lighting: a single grazing light on the outer edges, the interiors in total darkness; strong volumetric and rim light with drifting particles. Depth: foreground dust, the word in the middle, the dark hall behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly D-E-S-I-R-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 3](images/DESIRE-03.jpg)
 
 ---
 
-## Scheme 4: Tight Tracking, No Air
+## Scheme 4: Ember
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Pressure · closeness that suffocates |
-| **Color** | Scarlet on black, with a single gold edge |
-| **Composition** | Letters crushed together, touching |
-| **Imagery interpretation** | DESIRE is set in a bold condensed grotesque like Franklin Gothic, ALL CAPS, with the tracking crushed so tight the letters touch — the D presses against the E, the E against the S, the S against the I — until the word becomes a single crowded mass with no air between its parts. The stems are thick and black, the counters nearly closed. There is no space to breathe inside this word, and that is the metaphor: desire at its most intense stops being spacious and becomes pressure — a crowd, a held breath, a body pressed against a door that will not open. |
-
+| **Core metaphor** | Heat · what remains when it has burned |
+| **Color** | Ember red-orange · ash grey · pure black |
+| **Composition** | 3:4 portrait · glowing ember letters |
+| **Imagery interpretation** | The letters are embers: deep red-orange coal with bright cracks, heat shimmer rising. Desire is what remains burning after the fire has passed. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'DESIRE' in a bold condensed grotesque sans-serif in the spirit of Franklin Gothic, ALL CAPS, huge and centered. The tracking is crushed so tightly that the letters touch and press against one another — D against E, E against S, S against I — turning the word into one crowded, breathless mass. Stems are thick and dark, counters nearly closed. Scarlet red letters on pure black, with a single thin gold edge light tracing the right side of the packed forms; dense, warm, claustrophobic, no air. The word 'DESIRE' must be spelled exactly D-E-S-I-R-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'DESIRE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are glowing embers: deep red-orange coal with bright cracks running through the strokes, heat shimmer rising, fine ash falling away. Multi-element scene around the word: the ember letters glow and crack; sparks, ash and glowing flecks rise from them; heat shimmer distorts the air; a dark ground with faint reflections. Lighting: the embers emit their own light; the background is pure black; strong volumetric and rim light with drifting particles. Depth: foreground sparks and ash, the word in the middle, dark ground behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly D-E-S-I-R-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 4](images/DESIRE-04.jpg)
 
 ---
 
-## Scheme 5: The S as a River
+## Scheme 5: Tension
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Flow · the current that carries you |
-| **Color** | Molten copper and deep red on midnight |
-| **Composition** | The S flowing off the baseline |
-| **Imagery interpretation** | DESIRE is set in a formal script like Bickham Script, flowing and connected — and the S is stretched far beyond the other letters, its curve extended into a long, winding river of copper light that flows off the baseline, down and across the frame, pulling the eye with it. The other letters are smaller, steadier, anchored — but the S will not stay in line. It is the only letter that is pure curve, and here it is allowed to be what it is: a road, a river, a spine bending toward something out of frame. Desire is a current. You do not choose to enter it; you notice, too late, that you are already moving. |
-
+| **Core metaphor** | Suspension · a balance you cannot relax |
+| **Color** | Steel wire silver · hard spotlight · pure black |
+| **Composition** | 3:4 portrait · letters on a single wire |
+| **Imagery interpretation** | A single taut steel wire, and DESIRE balanced on it — not falling, not safe, held up only by tension. |
 
 **Generation prompt:**
 
 ```
-Typographic concept poster, 3:4 vertical portrait. The word 'DESIRE' in a formal flowing script in the spirit of Bickham Script, connected cursive letters, huge and centered on midnight blue-black. The S is stretched far beyond the other letters: its curve becomes a long, winding river of molten copper light that flows off the baseline and across the frame, pulling the eye with it. The other letters remain smaller, steadier and anchored, while the S refuses to stay in line. Molten copper, glowing orange and deep red highlights, subtle liquid-metal sheen, soft reflection on dark ground. The word 'DESIRE' must be spelled exactly D-E-S-I-R-E, no other text, no watermark. The word is the absolute protagonist.
+Cinematic typographic key-art poster, 3:4. The hero is the word 'DESIRE', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters hang suspended on a single taut steel wire, each letter balanced precariously on the wire, casting long shadows downward into the void. Multi-element scene around the word: a single taut steel wire holds the letters; fine dust falls from the wire; long shadows stretch into the void; a hard spotlight cuts through faint haze. Lighting: a single hard spotlight from above, the wire a fine silver line, everything else black; strong volumetric and rim light with drifting particles. Depth: foreground falling dust, the word on its wire in the middle, the void behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly D-E-S-I-R-E, no other text, no letters, no numbers, no logos, no watermark, no signature.
 ```
+
+![Scheme 5](images/DESIRE-05.jpg)
 
 ---
 
 ## Style Comparison Overview
 
 | # | Scheme name | Core metaphor | Color | Composition |
-|---|-------------|--------------|--------|-------------|
-| 1 | Letters Stretched Like Flame ★ | Tension · the word pulled upward | Deep crimson and burgundy on near-black | Vertically elongated, flame-like, centered |
-| 2 | The Pull Toward the Center | Gravity · being drawn in | Dark gold and wine red on black | Centripetal, letters leaning inward |
-| 3 | The Hollow Counters | Hunger · the hollow that cannot be filled | Blood red on charcoal gray | The open forms as vessels |
-| 4 | Tight Tracking, No Air | Pressure · closeness that suffocates | Scarlet on black, with a single gold edge | Letters crushed together, touching |
-| 5 | The S as a River | Flow · the current that carries you | Molten copper and deep red on midnight | The S flowing off the baseline |
+|---|-------------|---------------|-------|-------------|
+| 1 | Smoke | Ungraspable · the shape of wanting | Silver-white smoke · amber rim · pure black | 3:4 portrait · smoke lettering |
+| 2 | Stretch | Tension · the taut line between wanting and having | Crimson · copper hairline · pure black | 3:4 portrait · vertically stretched hairlines |
+| 3 | Void | Hunger · the inside that never fills | Deep red lacquer · bottomless black counters | 3:4 portrait · monumental forms with void counters |
+| 4 | Ember | Heat · what remains when it has burned | Ember red-orange · ash grey · pure black | 3:4 portrait · glowing ember letters |
+| 5 | Tension | Suspension · a balance you cannot relax | Steel wire silver · hard spotlight · pure black | 3:4 portrait · letters on a single wire |
+
+---
+
+*Edition III · 2026-12-17 · Image models: Nano Banana 3, Seedream 5.5 (OpenDesign Go)*

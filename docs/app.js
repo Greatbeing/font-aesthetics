@@ -127,8 +127,8 @@
 
   /* ── Hero selected works ──────────────────────────────────────── */
   const FEATURED = [
-    ['zh', 'love', 4], ['zh', 'happiness', 3], ['zh', 'desire', 1],
-    ['zh', 'struggle', 3], ['en', 'LOVE', 2], ['en', 'HAPPINESS', 1],
+    ['zh', 'love', 2], ['zh', 'desire', 2], ['zh', 'struggle', 1],
+    ['zh', 'loneliness', 1], ['en', 'love', 5], ['en', 'struggle', 4],
   ];
   const hero = $('.hero');
   const heroStage = $('#heroStage');
@@ -364,7 +364,7 @@
     try { history.replaceState(null, '', `#gallery/${galleryState.lang}/${word.id}`); } catch (e) { /* ignore */ }
   }
   function setGalleryFromHash() {
-    const m = location.hash.match(/^#gallery\/(zh|en)\/([A-Za-z]+)$/);
+    const m = location.hash.match(/^#gallery\/(zh|en)\/([a-z]+)$/);
     if (!m) return false;
     const words = CATALOG[m[1]] || [];
     const index = words.findIndex(w => w.id === m[2]);

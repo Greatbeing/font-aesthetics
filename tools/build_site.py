@@ -19,125 +19,95 @@ DOCS = ROOT / "docs"
 POSTERS = DOCS / "assets" / "posters"
 WIDTHS = (480, 900)
 
-# Curated, language-specific editorial metadata. Structure (titles, metaphors,
-# imagery, prompts) is always extracted from the Markdown source of truth.
+# Curated, language-specific editorial metadata for the ten rooms. Scheme structure
+# (titles, metaphors, imagery, prompts, posters) is always parsed from the Markdown.
 WORD_META = {
     "zh": {
         "love": {
             "word": "爱情", "latin": "LOVE", "index": "01", "file": "爱情_字体美学五方案.md",
-            "essence": "不是谁覆盖谁，而是在纠缠中诞生第三种形态。",
-            "statement": "两个独立的引力场彼此牵引，直到轨迹本身成为字形。爱是相遇，也是两个世界共同写出的新物理。",
-            "palette": ["玫瑰金", "银蓝", "樱粉", "夜幕"],
-            "colors": ["#e8b39c", "#9db9d9", "#e8a3b0", "#171827"],
-            "accent": "#e79a8c", "glow": "#713e5c",
+            "essence": "不是谁覆盖谁，是两股力在同一个频率上彼此牵引。",
+            "statement": "缠、熔、溺、嫁、振——爱不是一种形状，是五种物质里同一种靠近。",
+            "palette": ["朱红丝", "熔金", "冷蓝水", "羊脂玉", "鎏金弦"],
+            "colors": ["#d1483a", "#e9a24b", "#7fb8d8", "#f0ead8", "#d9b56a"],
+            "accent": "#e9a24b", "glow": "#7a3b2e",
         },
         "happiness": {
             "word": "幸福", "latin": "HAPPINESS", "index": "02", "file": "幸福_字体美学五方案.md",
-            "essence": "不是远方的宏大叙事，是日常里透出的那一点光。",
-            "statement": "一碗热饭、一束斜阳、一盏为晚归的人亮着的灯。幸福从不喧哗，它只在你低头时发光。",
-            "palette": ["暖杏", "珊瑚粉", "蜜金", "夜褐"],
-            "colors": ["#f2c48f", "#e89182", "#e6bb65", "#241b24"],
-            "accent": "#f1b56b", "glow": "#7e4b2b",
+            "essence": "幸福不在远处，在被认真对待的日常里。",
+            "statement": "透、叠、糖、暖、织——幸福从不宏大，它是被光穿过的那一层。",
+            "palette": ["琥珀金", "宣纸白", "糖霜白", "暖金光", "蜜桃线"],
+            "colors": ["#e8a33d", "#efe6d2", "#ffffff", "#f5c56a", "#f0a58e"],
+            "accent": "#f5c56a", "glow": "#8a5a2a",
         },
         "desire": {
             "word": "欲望", "latin": "DESIRE", "index": "03", "file": "欲望_字体美学五方案.md",
-            "essence": "它先给你看花瓣，再让你忘了刺。",
-            "statement": "丝绒、金液、花与屏幕——欲望总是裹着最危险的美。它让人趋近，又让人深陷。",
-            "palette": ["丝绒红", "熔金", "霓虹粉", "电光蓝"],
-            "colors": ["#9d2d35", "#e0ab52", "#e56baf", "#62bff0"],
-            "accent": "#e3ab5d", "glow": "#6e1e2b",
+            "essence": "它先让你看见美，再让你忘了代价。",
+            "statement": "蚀、燃、磁、碎、蜜——欲望是五种无法逃逸的力。",
+            "palette": ["酸蚀银", "火焰金", "铁屑灰", "水银银", "琥珀蜜"],
+            "colors": ["#cfd6dc", "#f08a3c", "#9aa4ac", "#e2e7ea", "#e8a33d"],
+            "accent": "#f08a3c", "glow": "#6e2a1e",
         },
         "struggle": {
             "word": "奋斗", "latin": "STRUGGLE", "index": "04", "file": "奋斗_字体美学五方案.md",
-            "essence": "不是不累，是把自己重新锻造一次。",
-            "statement": "向上，是掌心磨出的硬度，是竹节顶开岩石的瞬间，是熔炉里还未冷却的字。每一笔都有重量。",
-            "palette": ["炽橙", "炉火金", "竹青", "岩石灰"],
-            "colors": ["#e25d38", "#e9b14d", "#6f9a52", "#8e9496"],
-            "accent": "#ee7a4c", "glow": "#763c22",
+            "essence": "不是不累，是把重量一环一环挣开。",
+            "statement": "锻、裂、锈、冻、沉——奋斗不是胜利的姿态，是还在继续的证据。",
+            "palette": ["白热钢", "花岗岩", "锈橙", "冰川蓝", "铸铁黑"],
+            "colors": ["#f0b64a", "#8d8f92", "#d1602a", "#7fb8d8", "#3a3d42"],
+            "accent": "#f0b64a", "glow": "#6b4a22",
         },
         "loneliness": {
             "word": "孤独", "latin": "LONELINESS", "index": "05", "file": "孤独_字体美学五方案.md",
-            "essence": "不是一个人，是回应的缺席。",
-            "statement": "声音发出去了，却没有抵达；尺度无限大，回应无限小。五个尚未显影的命题，把缺席本身画成了字形。",
-            "palette": ["夜黑", "象牙白", "冷蓝灰", "微暖橙"],
-            "colors": ["#0d1016", "#ede5d6", "#91a7bd", "#d59a6f"],
-            "accent": "#a6bbd0", "glow": "#344b61",
+            "essence": "不是一个人，是回应始终没有抵达。",
+            "statement": "空、散、霜、沉、微——孤独是五处没有人回答的地方。",
+            "palette": ["光洞白", "冷尘灰", "霜白", "深水蓝", "墨黑"],
+            "colors": ["#f6f1e4", "#9aa4ac", "#eaf1f6", "#2c5f7a", "#0d0f13"],
+            "accent": "#f6f1e4", "glow": "#2b3a52",
         },
     },
     "en": {
-        "LOVE": {
+        "love": {
             "word": "LOVE", "local": "爱情", "index": "01", "file": "LOVE.md",
-            "essence": "Love is not unbroken — it broke, and was joined again with gold.",
-            "statement": "One word that glows, cracks, burns and keeps its light. Five propositions for the oldest subject: the letter itself becomes the feeling.",
-            "palette": ["Crimson", "Molten gold", "Ink", "Ember"],
-            "colors": ["#b7282f", "#e7b95f", "#111115", "#ef5634"],
-            "accent": "#f07763", "glow": "#6b1c22",
+            "essence": "Love is not a symbol — it is the shape two things make when they meet.",
+            "statement": "Ligature, Counter, Braid, Submerge, Weld: five ways two separate things become one word.",
+            "palette": ["Molten gold", "Warm light", "Crimson silk", "Cold water", "Weld orange"],
+            "colors": ["#e9c46a", "#f5d9a0", "#c2352f", "#7fb8d8", "#f08a3c"],
+            "accent": "#e9c46a", "glow": "#6b3a24",
         },
-        "HAPPINESS": {
+        "happiness": {
             "word": "HAPPINESS", "local": "幸福", "index": "02", "file": "HAPPINESS.md",
-            "essence": "Happiness is the act of rising — one small step at a time.",
-            "statement": "A word that lifts off its own baseline. Warmth, light and a lightness that almost escapes the page.",
-            "palette": ["Amber", "Cream", "Pale gold", "Dawn"],
-            "colors": ["#e1ad5e", "#efe2ca", "#d6b16f", "#8f5e32"],
-            "accent": "#efc27a", "glow": "#8a642d",
+            "essence": "Happiness is not a place — it is the second you leave the ground.",
+            "statement": "Lift, Glass, Glow, Weave, Feather: five ways joy takes weight off the word.",
+            "palette": ["Warm gold", "Pearl glass", "Glow amber", "Peach yarn", "Feather white"],
+            "colors": ["#e9c46a", "#e8eef2", "#f5c56a", "#f0a58e", "#ffffff"],
+            "accent": "#f5c56a", "glow": "#7a5a2a",
         },
-        "DESIRE": {
+        "desire": {
             "word": "DESIRE", "local": "欲望", "index": "03", "file": "DESIRE.md",
-            "essence": "Desire is the curve that will not stay in line.",
-            "statement": "Elongated like flame, pulled toward its own centre, hollowed out and pressed breathless. Desire is the shape of being drawn beyond yourself.",
-            "palette": ["Burgundy", "Copper", "Blood red", "Night"],
-            "colors": ["#7e2426", "#d98a54", "#db3b36", "#131013"],
-            "accent": "#ec8061", "glow": "#68201f",
+            "essence": "Desire is the shape of being drawn beyond yourself.",
+            "statement": "Smoke, Stretch, Void, Ember, Tension: five distances you cannot close.",
+            "palette": ["Smoke silver", "Crimson", "Lacquer red", "Ember orange", "Steel wire"],
+            "colors": ["#dfe5ea", "#c2352f", "#8f1d24", "#f08a3c", "#b9c4cc"],
+            "accent": "#f08a3c", "glow": "#5a1f1c",
         },
-        "STRUGGLE": {
+        "struggle": {
             "word": "STRUGGLE", "local": "奋斗", "index": "04", "file": "STRUGGLE.md",
-            "essence": "Cracked, but still holding the line.",
-            "statement": "Weight against will. Steel slabs, fractured stems and a baseline that refuses to hold — the letter stands anyway.",
-            "palette": ["Steel", "Ash", "Rust", "Charcoal"],
-            "colors": ["#9da4a8", "#c8c3b8", "#a65f3e", "#1a1c1f"],
-            "accent": "#bfc3c0", "glow": "#48515a",
+            "essence": "The crack is not the end of the word.",
+            "statement": "Split, Rust, Ice, Bolt, Crush: five ways something is broken and still standing.",
+            "palette": ["Forged steel", "Rust orange", "Glacier blue", "Bolt violet", "Heavy iron"],
+            "colors": ["#9aa4ac", "#d1602a", "#7fb8d8", "#b9a6ff", "#4a4d52"],
+            "accent": "#d1602a", "glow": "#5a2f1c",
         },
-        "LONELINESS": {
+        "loneliness": {
             "word": "LONELINESS", "local": "孤独", "index": "05", "file": "LONELINESS.md",
             "essence": "The emptiness is the image.",
-            "statement": "A small word in a wide field, a dot cut loose from its letter, a final S left apart. Loneliness is drawn in the space between.",
-            "palette": ["Fog white", "Blue-grey", "Slate", "Pale blue"],
-            "colors": ["#e9e6df", "#9dafbe", "#4f5c6b", "#b6d0e4"],
-            "accent": "#c2d1de", "glow": "#4e6373",
+            "statement": "Fog, Hollow, Tiny, Shadow, Drift: five ways the word comes apart in silence.",
+            "palette": ["Fog white", "Hollow stone", "Night black", "Warm wall", "Drift grey"],
+            "colors": ["#eef0f1", "#c9c2b4", "#0d0f13", "#e6d9c0", "#8c949c"],
+            "accent": "#e6d9c0", "glow": "#2a3a4a",
         },
     },
 }
 
-# Short display names where source headings are intentionally more literary/long.
-SHORT_TITLES = {
-    "en": {
-        "LOVE": ["The O Is a Living Heart", "Kintsugi", "The Word Burns", "The Word Is a Lighthouse", "The O Is an Eclipse"],
-        "HAPPINESS": ["Steps Toward the Sun", "The Ascenders Reach Up", "Light Weight, Barely There", "The Double P, Two Heartbeats", "Sunshine in the Counters"],
-        "DESIRE": ["Letters Stretched Like Flame", "The Pull Toward the Center", "The Hollow Counters", "Tight Tracking, No Air", "The S as a River"],
-        "STRUGGLE": ["Fractured Letters Under Pressure", "The Sinking Descender", "The T as a Pillar About to Fall", "Two Weights Arguing", "The Baseline Shattered"],
-        "LONELINESS": ["A Small Word in a Vast Empty Field", "The Dot of the I, Lost", "The Long Word as a Horizon", "The Counters Closing Down", "One Letter Left Behind"],
-    }
-}
-
-SHORT_METAPHORS = {
-    "en": {
-        "LOVE": ["The O itself is a heart", "Broken, then joined with gold", "A fire that does not burn out", "The light in the dark", "A rare, total eclipse"],
-        "HAPPINESS": ["Rising, lifting off the baseline", "The word reaching upward", "Lightness, a word that floats", "Joy repeating itself", "Light from inside the letters"],
-        "DESIRE": ["The word pulled upward", "Being drawn toward the centre", "The hollow that cannot be filled", "Closeness that suffocates", "The current that carries you"],
-        "STRUGGLE": ["Fracture without collapse", "Sinking under its load", "Collapse held back by one degree", "Conflict inside one word", "No ground to stand on"],
-        "LONELINESS": ["The emptiness is the image", "A small separate soul, detached", "A road that takes time to travel", "The inside sealed shut", "The one letter left out"],
-    }
-}
-
-# Poster → scheme mapping. Chinese image paths are extracted from the Markdown itself;
-# English files carry a "Poster" row only in LOVE.md, so the rest is explicit here.
-EN_POSTERS = {
-    "LOVE": {1: "LOVE-heart.png", 2: "LOVE-kintsugi.png", 4: "LOVE-lighthouse.png"},
-    "HAPPINESS": {1: "HAPPINESS.png"},
-    "DESIRE": {1: "DESIRE.png"},
-    "STRUGGLE": {1: "STRUGGLE.png"},
-    "LONELINESS": {1: "LONELINESS.png"},
-}
 ZH_KEYS = {"爱情": "love", "幸福": "happiness", "欲望": "desire", "奋斗": "struggle", "孤独": "loneliness"}
 
 
@@ -145,7 +115,7 @@ def clean_inline(s: str) -> str:
     return s.replace("`", "").replace("**", "").strip()
 
 
-def parse_schemes(path: Path, lang: str, word: str) -> list[dict]:
+def parse_schemes(path: Path, lang: str) -> list[dict]:
     text = path.read_text(encoding="utf-8")
     parts = re.split(r"\n## (?:方案[一二三四五]：|Scheme \d+:\s*)", text)[1:6]
     schemes = []
@@ -156,38 +126,34 @@ def parse_schemes(path: Path, lang: str, word: str) -> list[dict]:
             fields[key.strip()] = val.strip()
         prompt_m = re.search(r"```[^\n]*\n(.*?)\n```", part, re.S)
         prompt = prompt_m.group(1).strip() if prompt_m else ""
+        img_m = re.search(r"!\[[^\]]*\]\(([^)]+)\)", part)
+        source_img = img_m.group(1) if img_m else ""
+        if source_img and not source_img.startswith(("http", "/")):
+            resolved = (path.parent / source_img).resolve()
+            try:
+                source_img = resolved.relative_to(ROOT).as_posix()
+            except ValueError:
+                source_img = ""
         if lang == "zh":
+            title = re.sub(r"^方案[一二三四五]：", "", heading).strip()
             metaphor = fields.get("核心隐喻", "")
             color = fields.get("色彩", "")
             composition = fields.get("构图", "")
             imagery = fields.get("意象阐释", "")
-            title = re.sub(r"^方案[一二三四五]：", "", heading).strip()
-            full_title = title
-            display_title = title
-            img_m = re.search(r"!\[[^\]]*\]\(([^)]+)\)", part)
-            source_img = img_m.group(1) if img_m else ""
-            if source_img.startswith("images/"):
-                source_img = "examples/" + source_img
-            short_metaphor = clean_inline(metaphor.split("——")[0].strip()).replace("·", " · ")
+            short = clean_inline(metaphor)
         else:
+            title = re.sub(r"\s*★\s*Hero Scheme\s*$", "", heading).strip()
             metaphor = clean_inline(fields.get("Core metaphor", ""))
             color = clean_inline(fields.get("Color", ""))
             composition = clean_inline(fields.get("Composition", ""))
             imagery = clean_inline(fields.get("Imagery interpretation", ""))
-            full_title = re.sub(r"\s*★\s*Hero Scheme\s*$", "", heading).strip()
-            display_title = SHORT_TITLES["en"][word][i - 1]
-            poster = fields.get("Poster", "")
-            pm = re.search(r"`([^`]+\.png)`", poster)
-            source_img = pm.group(1) if pm else ""
-            if not source_img and i in EN_POSTERS.get(word, {}):
-                source_img = "examples/english/images/" + EN_POSTERS[word][i]
-            short_metaphor = SHORT_METAPHORS["en"][word][i - 1]
+            short = metaphor.split(" · ")[0].strip()
         schemes.append({
             "n": i,
-            "title": full_title,
-            "displayTitle": display_title,
+            "title": title,
+            "displayTitle": title,
             "metaphor": clean_inline(metaphor),
-            "shortMetaphor": short_metaphor,
+            "shortMetaphor": short,
             "color": clean_inline(color),
             "composition": clean_inline(composition),
             "imagery": clean_inline(imagery),
@@ -228,7 +194,7 @@ def build_images(catalog: dict) -> None:
                         h = round(orig_h * w / orig_w)
                         out_path = DOCS / "assets" / "posters" / f"{stem}-{w}.webp"
                         resized = im.resize((w, h), Image.Resampling.LANCZOS)
-                        resized.save(out_path, "WEBP", quality=82, method=6)
+                        resized.save(out_path, "WEBP", quality=84, method=6)
                         sizes.append({"w": w, "h": h, "path": out_path.relative_to(DOCS).as_posix()})
                         total_out += out_path.stat().st_size
                     s["image"] = {
@@ -247,7 +213,7 @@ def main() -> None:
     for lang in ("zh", "en"):
         for key, meta in WORD_META[lang].items():
             file_path = (ROOT / "examples" / meta["file"]) if lang == "zh" else (ROOT / "examples" / "english" / meta["file"])
-            schemes = parse_schemes(file_path, lang, key if lang == "en" else meta["word"])
+            schemes = parse_schemes(file_path, lang)
             word = {"id": key, "lang": lang, **meta, "schemes": schemes}
             if lang == "zh":
                 word["local"] = meta["word"]
