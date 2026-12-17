@@ -1065,3 +1065,15 @@ body.is-loaded .hero-stage { opacity: 1; transform: none; }
   .js .reveal, .js .hero-kicker, .js .hero-line, .js .hero-en, .js .hero-intro, .js .hero-actions, .js .hero-stats, .js .hero-stage { opacity: 1 !important; transform: none !important; }
   .cue-line::after { display: none; }
 }
+
+/* ── 18. Atelier generated plates ───────────────────────────────── */
+.art-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; display: block; }
+.workbench-art.is-image { padding: 0; }
+.workbench-art.is-image::before { display: none; }
+.workbench-art.is-image .art-caption, .workbench-art.is-image .art-sublabel, .workbench-art.is-image .art-stamp { z-index: 5; }
+.workbench-art.is-image .art-caption { top: 1.5rem; left: 1.6rem; text-shadow: 0 1px 12px rgba(0, 0, 0, .75); opacity: .9; }
+.workbench-art.is-image .art-sublabel { bottom: 1.5rem; left: 1.6rem; text-shadow: 0 1px 12px rgba(0, 0, 0, .75); opacity: .9; }
+.workbench-art.is-image .art-stamp { top: 1.3rem; right: 1.4rem; background: rgba(8, 9, 11, .55); border-color: rgba(241, 235, 223, .5); color: #f1ebdf; opacity: .95; }
+.workbench.is-custom { grid-template-columns: 1fr; }
+.workbench.is-custom .workbench-art { display: none; }
+@media (max-width: 1020px) { .workbench.is-custom { grid-template-columns: 1fr; } }

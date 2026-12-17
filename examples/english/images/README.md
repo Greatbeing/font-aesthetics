@@ -14,7 +14,7 @@ Edition III — 25 posters, one per scheme, rendered with Nano Banana 3 / Seedre
 | HAPPINESS | 3. Glow | `HAPPINESS-03.jpg` | Nano Banana 3 |
 | HAPPINESS | 4. Weave | `HAPPINESS-04.jpg` | Nano Banana 3 |
 | HAPPINESS | 5. Feather | `HAPPINESS-05.jpg` | Seedream 5.5 |
-| LONELINESS | 1. Fog | `LONELINESS-01.jpg` | Seedream 5.5 |
+| LONELINESS | 1. Fog | `LONELINESS-01.jpg` | Nano Banana 3 |
 | LONELINESS | 2. Hollow | `LONELINESS-02.jpg` | Seedream 5.5 |
 | LONELINESS | 3. Tiny | `LONELINESS-03.jpg` | Nano Banana 3 |
 | LONELINESS | 4. Shadow | `LONELINESS-04.jpg` | Nano Banana 3 |

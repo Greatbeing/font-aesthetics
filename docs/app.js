@@ -126,10 +126,24 @@
   window.matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) closeMenu(false); });
 
   /* ── Hero selected works ──────────────────────────────────────── */
-  const FEATURED = [
-    ['zh', 'love', 2], ['zh', 'desire', 2], ['zh', 'struggle', 1],
-    ['zh', 'loneliness', 1], ['en', 'love', 5], ['en', 'struggle', 4],
-  ];
+  const HERO = [
+    { key: 'love', word: '爱情', scheme: '熔金', metaphor: '熔合 · 不分彼此', accent: '#e9a24b', room: ['zh', 'love'] },
+    { key: 'happiness', word: '幸福', scheme: '暖光', metaphor: '唯一的光', accent: '#f5c56a', room: ['zh', 'happiness'] },
+    { key: 'desire', word: '欲望', scheme: '焰', metaphor: '灼烧 · 不肯熄', accent: '#f08a3c', room: ['zh', 'desire'] },
+    { key: 'struggle', word: '奋斗', scheme: '锻', metaphor: '锤炼 · 成型', accent: '#f0b64a', room: ['zh', 'struggle'] },
+    { key: 'loneliness', word: '孤独', scheme: '光洞', metaphor: '空 · 只有光', accent: '#f6f1e4', room: ['zh', 'loneliness'] },
+    { key: 'love-en', word: 'LOVE', scheme: 'Ligature', metaphor: 'Four letters, one object', accent: '#e9c46a', room: ['en', 'love'] },
+  ].map(h => ({
+    ...h,
+    image: {
+      ratio: 0.75, width: 900, height: 1200,
+      variants: [
+        { w: 480, path: `assets/hero/${h.key}/${h.key}-480.webp` },
+        { w: 900, path: `assets/hero/${h.key}/${h.key}-900.webp` },
+      ],
+      fallback: `assets/hero/${h.key}/${h.key}-900.webp`,
+    },
+  }));
   const hero = $('.hero');
   const heroStage = $('#heroStage');
   const stageArt = $('#stageArt');
@@ -142,12 +156,7 @@
   const heroMetaphor = $('#heroMetaphor');
   const heroCount = $('#heroCount');
   const heroDots = $('#heroDots');
-  const featured = FEATURED.map(([lang, id, n]) => {
-    const word = getWord(lang, id);
-    const scheme = word && word.schemes.find(s => s.n === n);
-    return { lang, word, scheme };
-  }).filter(x => x.word && x.scheme && x.scheme.image);
-
+  const featured = HERO;
   let heroIdx = -1;
   let activePoster = heroPosterA;
   let heroTimer = null;
@@ -160,7 +169,7 @@
     heroTimer = setInterval(() => showHero(heroIdx + 1), 5600);
   }
   function renderHeroDots() {
-    heroDots.innerHTML = featured.map((f, i) => `<button class="stage-dot" type="button" aria-label="精选作品 ${i + 1}：${esc(f.word.word)} · ${esc(f.scheme.displayTitle)}"></button>`).join('');
+    heroDots.innerHTML = featured.map((f, i) => `<button class="stage-dot" type="button" aria-label="精选作品 ${i + 1}：${esc(f.word)} · ${esc(f.scheme)}"></button>`).join('');
     $$('.stage-dot', heroDots).forEach((dot, i) => dot.addEventListener('click', () => { showHero(i); startHeroTimer(); }));
   }
   function showHero(index) {
@@ -168,14 +177,14 @@
     const i = ((index % featured.length) + featured.length) % featured.length;
     const f = featured[i];
     heroIdx = i;
-    const image = f.scheme.image;
-    heroWord.textContent = f.word.word;
-    heroScheme.textContent = f.scheme.displayTitle;
-    heroMetaphor.textContent = f.scheme.shortMetaphor;
+    const image = f.image;
+    heroWord.textContent = f.word;
+    heroScheme.textContent = f.scheme;
+    heroMetaphor.textContent = f.metaphor;
     heroCount.innerHTML = `${String(i + 1).padStart(2, '0')} <i>/ ${String(featured.length).padStart(2, '0')}</i>`;
-    heroPosterBtn.setAttribute('aria-label', `查看精选作品：${f.word.word} · ${f.scheme.displayTitle}`);
-    hero.style.setProperty('--hero-accent', f.word.accent);
-    stageGlow.style.setProperty('--stage-accent', f.word.accent);
+    heroPosterBtn.setAttribute('aria-label', `进入展厅：${f.word} · ${f.scheme}`);
+    hero.style.setProperty('--hero-accent', f.accent);
+    stageGlow.style.setProperty('--stage-accent', f.accent);
     stageArt.style.setProperty('--poster-ratio', image.ratio);
     const incoming = activePoster === heroPosterA ? heroPosterB : heroPosterA;
     const outgoing = activePoster;
@@ -185,7 +194,7 @@
       activePoster = incoming;
     };
     applyImage(incoming, image, '(max-width: 1020px) 80vw, 34vw');
-    incoming.alt = `${f.word.word} · ${f.scheme.displayTitle}`;
+    incoming.alt = `${f.word} · ${f.scheme}`;
     if (incoming.complete && incoming.naturalWidth > 0) {
       requestAnimationFrame(swap);
     } else {
@@ -209,7 +218,7 @@
   $('#heroNext').addEventListener('click', () => { showHero(heroIdx + 1); startHeroTimer(); });
   heroPosterBtn.addEventListener('click', () => {
     const f = featured[heroIdx];
-    openLightbox(f.lang, f.word.id, f.scheme.n);
+    gotoRoom(f.room[0], f.room[1]);
   });
 
   // Gentle pointer parallax — fine pointers only, never with reduced motion.
@@ -363,6 +372,24 @@
     const word = CATALOG[galleryState.lang][galleryState.wordIndex];
     try { history.replaceState(null, '', `#gallery/${galleryState.lang}/${word.id}`); } catch (e) { /* ignore */ }
   }
+  function gotoRoom(lang, wordId) {
+    const words = CATALOG[lang] || [];
+    const idx = words.findIndex(w => w.id === wordId);
+    if (idx < 0) return;
+    galleryState.lang = lang;
+    galleryState.wordIndex = idx;
+    galleryState.userNavigated = true;
+    $$('.lang-btn').forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderWordList();
+    renderRoom();
+    updateGalleryHash();
+    const g = document.getElementById('gallery');
+    if (g) g.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  }
   function setGalleryFromHash() {
     const m = location.hash.match(/^#gallery\/(zh|en)\/([a-z]+)$/);
     if (!m) return false;
@@ -403,87 +430,97 @@
   /* ── Atelier : commissioned studies ───────────────────────────── */
   const PRESETS = [
     {
-      id: 'freedom', word: '自由', latin: 'FREEDOM', fig: '01', caption: 'BOUNDARY, DISSOLVED', artSub: '16:9 · 宣纸 / 风 / 留白',
+      id: 'freedom', word: '自由', latin: 'FREEDOM', fig: '01', caption: 'BOUNDARY, DISSOLVED', artSub: '3:4 · 宣纸 / 风 / 天青',
       essence: '自由不是飞向天空，而是框不再能定义你。',
       meta: {
         core: '边界失效——风从被打开的字形里穿过',
-        form: '16:9 超宽横幅 · 让字有地方消失',
-        palette: '雾白 · 天青 · 朱砂一点',
+        form: '3:4 竖版 · 让字有地方消失',
+        palette: '雾白 · 天青 · 冷灰',
         material: '宣纸 / 风 / 留白 / 极细墨线',
         gesture: '打开“自”的外框，让“由”的竖笔越出纸界',
       },
-      prompt: '字体美学概念海报，横版 16:9。目标文字“自由”是绝对主角，占画面 50% 以上。雾白色宣纸如被风平铺，二字以极淡的天青墨写成，字形清瘦、疏朗；“自”的外部方框被一道水平裂口打开，墨迹沿着裂口被风带走，框不再闭合；“由”的竖笔越出纸面边界，向上生长成一道极细的天青线，消失在留白中。右下角只留一枚针尖大的朱砂红点，与广阔留白对峙。整体空、轻、却有力量：不是飞起来，而是不再被框住。画面只出现“自由”二字，无其他文字，文字准确无错字，无水印签名。',
+      prompt: "电影级字体主视觉，竖版 3:4。画面主体是巨大的简体中文「自由」二字，横排一行，占画面宽度约 80%，粗壮端正的现代黑体，笔画厚重、结构清晰，是绝对的第一视觉焦点，在小尺寸下依然清晰可读。字的材质与状态：「自」字的外框被一道水平裂口打开，墨迹沿着裂口被风带走，框不再闭合；「由」字的竖笔越出画面边界，向上生长成一道极细的天青线，消失在留白中；字的材质是雾白色的宣纸与天青墨，笔画清晰锐利。围绕字的多元素场景：风从字的开口穿过，带走细小的纸屑与墨粒，背景是深色与天青的雾气。光影：柔和的侧逆光，风的轨迹在光里可见；强烈的体积光与轮廓光，粒子在光束中浮动。画面层次：前景是飘散的纸屑，中景是字，远景是雾气。极致的明暗对比与色彩张力，超高清细节，构图居中、字占满画面，极具视觉冲击力，像一部年度大片的终极主视觉。画面只出现「自由」二字，结构准确、无错别字；无其他文字、字母、数字、标志、签名或水印。",
+      image: 'assets/atelier/freedom/freedom',
     },
     {
-      id: 'control', word: '控制', latin: 'CONTROL', fig: '02', caption: 'THE INVISIBLE THREAD', artSub: '1:1 · 金属网格 / 玻璃 / 细线',
+      id: 'control', word: '控制', latin: 'CONTROL', fig: '02', caption: 'THE INVISIBLE THREAD', artSub: '3:4 · 金属网格 / 玻璃 / 细线',
       essence: '控制不是锁链，是你以为自己在选择。',
       meta: {
         core: '看不见的牵引——所有自由都在同一根线上',
-        form: '1:1 方形 · 精确、封闭、不可逃逸的秩序',
-        palette: '墨黑 · 灰白 · 荧光青一根',
+        form: '3:4 竖版 · 精确、封闭、不可逃逸的秩序',
+        palette: '墨黑 · 冷白 · 荧光青',
         material: '金属网格 / 玻璃 / 极细丝线',
         gesture: '等距网格切割笔画，每根笔画末端连向同一个消失点',
       },
-      prompt: '字体美学概念海报，方形 1:1。目标文字“控制”以灰白色占据画面中央 50% 以上，被等距的细金属网格精确切割成规整模块。每个笔画的末端都连着一根极细的荧光青线，所有线向上汇入同一个看不见的中心；网格间隙里是深黑而光滑的玻璃反光。字形绝对清晰、冷静、对称，唯一的高饱和色是那几根细线。冷峻、精确、令人不安，不出现人物。画面只出现“控制”二字，无其他文字，文字准确无错字，无水印签名。',
+      prompt: "电影级字体主视觉，竖版 3:4。画面主体是巨大的简体中文「控制」二字，横排一行，占画面宽度约 80%，粗壮端正的现代黑体，笔画厚重、结构清晰，是绝对的第一视觉焦点，在小尺寸下依然清晰可读。字的材质与状态：字被等距的细金属网格精确切割成规整模块，每个笔画的末端都连着一根极细的荧光青线，所有线向上汇入同一个看不见的中心；网格间隙里是深黑而光滑的玻璃反光。围绕字的多元素场景：悬浮的金属碎屑与细线在周围漂浮，背景是冷峻的深黑与磁场光晕。光影：冷白的硬光与荧光青的体积光；强烈的体积光与轮廓光，粒子在光束中浮动。画面层次：前景是悬浮碎屑，中景是字与细线，远景是光晕。极致的明暗对比与色彩张力，超高清细节，构图居中、字占满画面，极具视觉冲击力，像一部年度大片的终极主视觉。画面只出现「控制」二字，结构准确、无错别字；无其他文字、字母、数字、标志、签名或水印。",
+      image: 'assets/atelier/control/control',
     },
     {
-      id: 'time', word: '时间', latin: 'TIME', fig: '03', caption: 'A LENGTH YOU CANNOT HOLD', artSub: '3:1 长卷 · 旧金 / 深褐 / 日影',
+      id: 'time', word: '时间', latin: 'TIME', fig: '03', caption: 'A LENGTH YOU CANNOT HOLD', artSub: '3:4 · 旧金 / 深褐 / 日影',
       essence: '时间不是钟表，是你握不住的长度。',
       meta: {
         core: '流逝的刻度——一切都是同一束光的回声',
-        form: '3:1 超长横幅 · 让目光沿着时间走',
+        form: '3:4 竖版 · 让目光沿着时间走',
         palette: '旧金 · 深褐 · 象牙白',
-        material: '氧化铜 / 旧纸 / 斜阳 / 金尘',
+        material: '氧化铜 / 斜阳 / 金尘',
         gesture: '“时”的竖钩被拉长成日晷指针，末端化作飘散的金尘',
       },
-      prompt: '字体美学概念海报，超宽横幅 3:1。目标文字“时间”是绝对主角，占据画面 50% 以上。氧化铜与旧纸质感的长卷上，二字以深褐色古铜衬线写成，字形端庄；“时”的竖钩被极度拉长为日晷的指针，斜斜投下一道金色的长影，指针末端渐渐碎成飘散的金色微尘，向右上方延伸并消失。画面左侧暗如旧夜，右侧被一束斜阳照亮，时间在光里被拉得很长。极简、克制、史诗感，背景只有细腻的铜绿与纸纤维。画面只出现“时间”二字，无其他文字，文字准确无错字，无水印签名。',
+      prompt: "电影级字体主视觉，竖版 3:4。画面主体是巨大的简体中文「时间」二字，横排一行，占画面宽度约 80%，粗壮端正的现代黑体，笔画厚重、结构清晰，是绝对的第一视觉焦点，在小尺寸下依然清晰可读。字的材质与状态：字以深褐色古铜衬线写成，端庄厚重；「时」的竖钩被极度拉长为日晷的指针，斜斜投下一道金色的长影，指针末端碎成飘散的金色微尘。围绕字的多元素场景：飘散的金尘与铜绿碎屑在周围浮动，背景是由暗夜渐变到斜阳的天空。光影：一束斜射的暖光穿过字身，金尘在光中闪烁；强烈的体积光与轮廓光，粒子在光束中浮动。画面层次：前景是金尘，中景是字与指针，远景是天空。极致的明暗对比与色彩张力，超高清细节，构图居中、字占满画面，极具视觉冲击力，像一部年度大片的终极主视觉。画面只出现「时间」二字，结构准确、无错别字；无其他文字、字母、数字、标志、签名或水印。",
+      image: 'assets/atelier/time/time',
     },
     {
-      id: 'silence', word: '沉默', latin: 'SILENCE', fig: '04', caption: 'THE WEIGHT OF WHAT IS UNSAID', artSub: '3:4 竖版 · 石 / 雾 / 厚纸',
+      id: 'silence', word: '沉默', latin: 'SILENCE', fig: '04', caption: 'THE WEIGHT OF WHAT IS UNSAID', artSub: '3:4 · 石 / 雾 / 厚纸',
       essence: '沉默不是没有声音，是所有的声音都停在字里。',
       meta: {
         core: '说不出口的重量——所有声音被压回笔画',
         form: '3:4 竖版 · 让沉默向下沉淀',
-        palette: '墨黑 · 骨白 · 冷灰 · 一点朱砂',
+        palette: '墨黑 · 骨白 · 冷灰',
         material: '厚纸 / 石灰岩 / 雾 / 印刷颗粒',
         gesture: '字形被压成极扁的横带，大量负形成为唯一的回声',
       },
-      prompt: '字体美学概念海报，竖版 3:4。目标文字“沉默”是绝对主角，以骨白色占据画面中央 50% 以上，但字形被无形重量压成极扁的横向比例，笔画粗重、相互贴近，像把话咽回去。“沉”与“默”之间被压出一条极细的黑色缝隙；字的下方是层层加深的黑色阴影，如同声音沉入水底。背景为深墨黑与冷灰雾气，唯一的高光是字面上一层微弱的哑光，右下角只有一粒极小的朱砂红点。大面积的负形不是空白，而是没有回声的回声。画面只出现“沉默”二字，无其他文字，文字准确无错字，无水印签名。',
+      prompt: "电影级字体主视觉，竖版 3:4。画面主体是巨大的简体中文「沉默」二字，横排一行，占画面宽度约 80%，粗壮端正的现代黑体，笔画厚重、结构清晰，是绝对的第一视觉焦点，在小尺寸下依然清晰可读。字的材质与状态：字形被无形重量压成极扁的横向比例，笔画粗重、相互贴近，像把话咽回去；「沉」与「默」之间被压出一条极细的黑色缝隙；字的下方是层层加深的黑色阴影。围绕字的多元素场景：下沉的墨粒与雾气在字的下方缓缓沉降，背景是深墨黑与冷灰。光影：顶光垂直打下，字的下方沉入黑暗；强烈的体积光与轮廓光，粒子在光束中浮动。画面层次：前景是下沉的墨粒，中景是字，远景是深黑。极致的明暗对比与色彩张力，超高清细节，构图居中、字占满画面，极具视觉冲击力，像一部年度大片的终极主视觉。画面只出现「沉默」二字，结构准确、无错别字；无其他文字、字母、数字、标志、签名或水印。",
+      image: 'assets/atelier/silence/silence',
     },
     {
-      id: 'dream', word: '梦', latin: 'DREAM', fig: '05', caption: 'WHERE BOUNDARIES DISSOLVE', artSub: '9:16 超竖版 · 墨 / 雾 / 叠影',
+      id: 'dream', word: '梦', latin: 'DREAM', fig: '05', caption: 'WHERE BOUNDARIES DISSOLVE', artSub: '3:4 · 墨 / 雾 / 叠影',
       essence: '梦不解释，它只让形状变得不确定。',
       meta: {
         core: '边界的溶解——字的轮廓在醒来的边缘失焦',
-        form: '9:16 超竖版 · 像一场向下坠落的睡眠',
+        form: '3:4 竖版 · 像一场向下坠落的睡眠',
         palette: '靛青 · 藕紫 · 月白',
         material: '湿墨 / 雾 / 胶片叠影 / 微光',
-        gesture: '笔画向下融成流动的墨，字的边缘失焦成双重倒影',
+        gesture: '笔画向下融成流动的墨，字的边缘失焦成倒影',
       },
-      prompt: '字体美学概念海报，9:16 超竖版。目标文字“梦”是绝对主角，占据画面中央 50% 以上，以月白色写成，字形微微倾斜，像在上升又像在下坠。字的边缘失焦，向下方拖出两层由藕紫到靛青的柔软倒影，笔画像被水慢慢化开的湿墨，逐渐融进深靛色的雾里。背景是午夜蓝与深紫的渐变，局部有一缕极淡的月光从上方斜照下来，没有明确边界。整体迷离、安静、轻盈而略带不安。画面只出现“梦”字，无其他文字，文字准确无错字，无水印签名。',
+      prompt: "电影级字体主视觉，竖版 3:4。画面主体是巨大的简体中文「梦」二字，横排一行，占画面宽度约 80%，粗壮端正的现代黑体，笔画厚重、结构清晰，是绝对的第一视觉焦点，在小尺寸下依然清晰可读。字的材质与状态：字以月白色写成，字形微微倾斜；字的边缘失焦，向下方拖出两层由藕紫到靛青的柔软倒影，笔画像被水慢慢化开的湿墨。围绕字的多元素场景：漂浮的微光与雾气在周围弥漫，背景是午夜蓝与深紫的渐变。光影：一缕极淡的月光从上方斜照下来，雾气中有体积光；强烈的体积光与轮廓光，粒子在光束中浮动。画面层次：前景是微光，中景是字与倒影，远景是深紫。极致的明暗对比与色彩张力，超高清细节，构图居中、字占满画面，极具视觉冲击力，像一部年度大片的终极主视觉。画面只出现「梦」二字，结构准确、无错别字；无其他文字、字母、数字、标志、签名或水印。",
+      image: 'assets/atelier/dream/dream',
     },
     {
-      id: 'elsewhere', word: '远方', latin: 'ELSEWHERE', fig: '06', caption: 'A COORDINATE NEVER REACHED', artSub: '21:9 电影宽幅 · 沙 / 地平线 / 逆光',
+      id: 'elsewhere', word: '远方', latin: 'ELSEWHERE', fig: '06', caption: 'A COORDINATE NEVER REACHED', artSub: '3:4 · 沙 / 地平线 / 逆光',
       essence: '远方不是一个地方，是眼睛的延长线。',
       meta: {
         core: '不可抵达的坐标——目光的尽头仍是更远',
-        form: '21:9 电影宽幅 · 让距离成为画面的主角',
+        form: '3:4 竖版 · 让距离成为画面的主角',
         palette: '沙金 · 暮蓝 · 暖白 · 余烬橙',
         material: '沙 / 地平线 / 逆光 / 薄膜颗粒',
         gesture: '“远”的长捺化入地平线，笔画在逆光里越来越淡',
       },
-      prompt: '字体美学概念海报，21:9 电影宽幅。目标文字“远方”是绝对主角，占画面 50% 以上，字形极为疏朗、字距开阔，以暖白色立于画面中央的黄昏天光里。背景只有一条极低的地平线：上方是由暮蓝渐变到余烬橙的天空，下方是沙金色的荒原；“远”的长捺被拉得极长，渐渐变细、变淡，最终与地平线融为一体，像一条通往不可抵达之处的路。逆光从字的背后穿过，在笔画边缘留出细薄的金色亮线，沙尘在光中缓缓悬浮。宽阔、安静、苍茫、克制。画面只出现“远方”二字，无其他文字，文字准确无错字，无水印签名。',
+      prompt: "电影级字体主视觉，竖版 3:4。画面主体是巨大的简体中文「远方」二字，横排一行，占画面宽度约 80%，粗壮端正的现代黑体，笔画厚重、结构清晰，是绝对的第一视觉焦点，在小尺寸下依然清晰可读。字的材质与状态：字形极为疏朗、字距开阔，以暖白色立于黄昏天光里；背景只有一条极低的地平线，上方是由暮蓝渐变到余烬橙的天空，下方是沙金色的荒原；「远」的长捺被拉得极长，渐渐变细、变淡，最终与地平线融为一体。围绕字的多元素场景：沙尘在逆光中缓缓悬浮，远处有极淡的山影。光影：逆光从字的背后穿过，笔画边缘有金色亮线；强烈的体积光与轮廓光，粒子在光束中浮动。画面层次：前景是沙尘，中景是字与地平线，远景是天空。极致的明暗对比与色彩张力，超高清细节，构图居中、字占满画面，极具视觉冲击力，像一部年度大片的终极主视觉。画面只出现「远方」二字，结构准确、无错别字；无其他文字、字母、数字、标志、签名或水印。",
+      image: 'assets/atelier/elsewhere/elsewhere',
     },
-  ];
+  ].map(p => ({
+    ...p,
+    img: {
+      ratio: 0.75, width: 900, height: 1200,
+      variants: [{ w: 480, path: `${p.image}-480.webp` }, { w: 900, path: `${p.image}-900.webp` }],
+      fallback: `${p.image}-900.webp`,
+    },
+  }));
   const workbench = $('#workbench');
   const wordChips = $('#wordChips');
   const wordForm = $('#wordForm');
   const wordInput = $('#wordInput');
   const dossierEl = $('#atelierDossier');
-  const artWord = $('#artWord');
-  const artEcho = $('#artEcho');
-  const artCaption = $('#artCaption');
-  const artSub = $('#artSub');
+  const artStage = $('#artStage');
   const atelierState = { kind: 'preset', index: 0, customWord: '' };
 
   function customPromptFor(word) {
@@ -521,11 +558,12 @@
     atelierState.kind = 'preset';
     atelierState.index = index;
     workbench.dataset.art = p.id;
-    artWord.textContent = p.word;
-    artEcho.textContent = p.word;
-    artCaption.textContent = `FIG. ${p.fig} — ${p.caption}`;
-    artSub.textContent = p.artSub;
-    artWord.style.fontSize = '';
+    workbench.classList.remove('is-custom');
+    artStage.classList.add('is-image');
+    artStage.innerHTML = `<img class="art-img" src="${p.img.fallback}" srcset="${p.img.variants.map(v => `${v.path} ${v.w}w`).join(', ')}" sizes="(max-width: 1020px) 92vw, 30vw" width="${p.img.width}" height="${p.img.height}" alt="${esc(p.word)} · ${esc(p.caption)}" decoding="async">
+      <span class="art-caption">FIG. ${p.fig} — ${esc(p.caption)}</span>
+      <span class="art-sublabel">${esc(p.artSub)}</span>
+      <span class="art-stamp">造像<br>已显影</span>`;
     syncChips();
     dossierEl.innerHTML = `
       <div class="dossier-top"><span><b>策展示例 ${p.fig} / 06</b></span><span>${esc(p.latin)} · WORD → FORM</span></div>
@@ -554,11 +592,9 @@
     atelierState.kind = 'custom';
     atelierState.customWord = word;
     workbench.dataset.art = 'custom';
-    artWord.textContent = word;
-    artEcho.textContent = '';
-    artCaption.textContent = 'FIG. — A COMMISSION IN WAITING';
-    artSub.textContent = 'YOUR WORD · 待推演 / UNTITLED';
-    artWord.style.fontSize = word.length >= 4 ? 'clamp(2.2rem, 5vw, 4.4rem)' : '';
+    workbench.classList.add('is-custom');
+    artStage.classList.remove('is-image');
+    artStage.innerHTML = '';
     syncChips();
     const prompt = customPromptFor(word);
     dossierEl.innerHTML = `
