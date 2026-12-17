@@ -58,7 +58,7 @@ WORD_META = {
         "loneliness": {
             "word": "孤独", "latin": "LONELINESS", "index": "05", "file": "孤独_字体美学五方案.md",
             "essence": "不是一个人，是回应的缺席。",
-            "statement": "声音发出去了，却没有抵达；尺度无限大，回应无限小。五个尚未显影的命题，把缺席本身画成了字形。",
+            "statement": "声音发出去了，却没有抵达；尺度无限大，回应无限小。五个命题把缺席本身画成了字形。",
             "palette": ["夜黑", "象牙白", "冷蓝灰", "微暖橙"],
             "colors": ["#0d1016", "#ede5d6", "#91a7bd", "#d59a6f"],
             "accent": "#a6bbd0", "glow": "#344b61",
@@ -136,7 +136,7 @@ EN_POSTERS = {
     "HAPPINESS": {1: "HAPPINESS.png"},
     "DESIRE": {1: "DESIRE.png"},
     "STRUGGLE": {1: "STRUGGLE.png"},
-    "LONELINESS": {1: "LONELINESS.png"},
+    "LONELINESS": {1: "LONELINESS.png", 2: "LONELINESS-02.jpg"},
 }
 ZH_KEYS = {"爱情": "love", "幸福": "happiness", "欲望": "desire", "奋斗": "struggle", "孤独": "loneliness"}
 

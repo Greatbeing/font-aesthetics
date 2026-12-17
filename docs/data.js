@@ -94,14 +94,14 @@ window.FA_CATALOG = {
           "metaphor": "亲密·距离",
           "shortMetaphor": "亲密 · 距离",
           "color": "琥珀色肌肤 + 暖光",
-          "composition": "侧脸对接",
+          "composition": "3:4 竖版，双剪影对望",
           "imagery": "「爱情」二字由两张即将亲吻的脸组成——嘴唇几乎相触，眼睛闭合，两人脸庞之间的光形成了文字的笔划。一方的侧脸构成一个字，另一方构成另一个字——它们分离时才成为两个字符，靠近时才成为完整的「爱情」。文字是两张脸之间的空间。",
-          "prompt": "字体美学概念海报，横向 3:2。目标文字是「爱情」二字，它是画面的绝对主角：两字并排占据画面中心、占画面 50% 以上，第一眼就被看到。二字由两张即将亲吻的侧脸构成：左脸构成「爱」，右脸构成「情」，两张脸闭着眼、双唇几乎相触但不接触；脸庞的轮廓曲线、鼻梁与唇线自然化为笔画，更重要的是，两人脸庞之间那道被光穿透的缝隙——光本身构成了笔画的关键连接处。琥珀色的肌肤，柔和的暖光从侧面掠过来，肌肤有细腻的质感与微光，背景是深棕的暗场，人物只是轮廓和光，不抢文字。构图左右对称、近距离特写裁切，强调亲密与距离之间的张力。画面只出现「爱情」二字，无其他文字，文字准确无错字，无水印签名。",
-          "sourceImage": "examples/images/zh/7535562ddfba4e2983ddae6bbe43caea.png",
+          "prompt": "顶级字体美学概念海报，竖版 3:4。画面绝对主角是中文「爱情」二字，占据画面 55% 以上，第一眼就被读到。二字由两张即将亲吻的侧脸剪影构成：左脸构成「爱」，右脸构成「情」，两张脸闭着眼、双唇几乎相触但不接触；脸不是写实照片，而是极简的剪影与轮廓光——只保留鼻梁、唇线与下颌的优雅曲线，肌肤细节被压到最低，形成克制的高级感。两道剪影之间那道被暖光穿透的缝隙本身构成了笔画的关键连接处，光成为字的骨架。背景是深棕近黑的暗场，柔和的琥珀暖光从侧后方掠过，勾勒出剪影的边缘，画面干净、对称、克制、充满亲密与距离的张力。只出现「爱情」二字，无其他文字，二字准确无错字，无水印无签名。",
+          "sourceImage": "examples/images/zh/love-03.jpg",
           "image": {
             "ratio": 1.0,
-            "width": 1024,
-            "height": 1024,
+            "width": 1350,
+            "height": 1350,
             "variants": [
               {
                 "w": 480,
@@ -115,7 +115,7 @@ window.FA_CATALOG = {
               }
             ],
             "fallback": "assets/posters/zh/love-03-900.webp",
-            "source": "examples/images/zh/7535562ddfba4e2983ddae6bbe43caea.png"
+            "source": "examples/images/zh/love-03.jpg"
           }
         },
         {
@@ -737,7 +737,7 @@ window.FA_CATALOG = {
       "index": "05",
       "file": "孤独_字体美学五方案.md",
       "essence": "不是一个人，是回应的缺席。",
-      "statement": "声音发出去了，却没有抵达；尺度无限大，回应无限小。五个尚未显影的命题，把缺席本身画成了字形。",
+      "statement": "声音发出去了，却没有抵达；尺度无限大，回应无限小。五个命题把缺席本身画成了字形。",
       "palette": [
         "夜黑",
         "象牙白",
@@ -763,7 +763,26 @@ window.FA_CATALOG = {
           "composition": "3:4 竖版，巨大文字主导",
           "imagery": "「孤独」二字以象牙白占据画面上半部 55% 以上，深黑如夜。「独」字的末笔向下延展成三重逐渐消散的残影——像一声呼喊在空气中衰减，一层比一层淡，最终融入黑暗。残影尽头什么都没有被照亮：右下角极远处悬浮一个针尖大的暖光点，它存在，但光从未抵达文字。呼喊发出过，回应缺席——缺席本身就是画面的主体。",
           "prompt": "顶级字体美学概念海报。画面绝对主角是中文「孤独」二字：象牙白色，占据画面上半部 55% 以上，深黑色背景如夜。「独」字的末笔向下延展为三重逐渐消散的残影，一层比一层淡，最终消融于黑暗，残影尽头没有任何回应。画面右下角极远处有一个针尖大小的微弱暖橙色光点，光点与文字之间是完全的黑暗——声音发出过，从未抵达。3:4 竖版构图，高对比，极简，印刷颗粒质感。只出现「孤独」二字，无其他文字，二字准确无错字，无水印无签名。",
-          "sourceImage": ""
+          "sourceImage": "examples/images/zh/lonely-01.jpg",
+          "image": {
+            "ratio": 0.75,
+            "width": 1350,
+            "height": 1800,
+            "variants": [
+              {
+                "w": 480,
+                "h": 640,
+                "path": "assets/posters/zh/loneliness-01-480.webp"
+              },
+              {
+                "w": 900,
+                "h": 1200,
+                "path": "assets/posters/zh/loneliness-01-900.webp"
+              }
+            ],
+            "fallback": "assets/posters/zh/loneliness-01-900.webp",
+            "source": "examples/images/zh/lonely-01.jpg"
+          }
         },
         {
           "n": 2,
@@ -775,7 +794,26 @@ window.FA_CATALOG = {
           "composition": "16:9 横版，文字横贯整个画面",
           "imagery": "「孤独」二字以银白色横贯 16:9 画面全宽，笔画粗壮、结构完整，占画面 50% 以上——词本身是绝对的尺度。唯一的其他元素：画面最右端远端，一个灰色的小点，小到来不及被称为形状。它不是人，不是灯，只是\"另一个存在\"的残影。文字与点之间的距离占满整个横版——孤独不是身边没有人，是回应永远差着一个不可压缩的距离。",
           "prompt": "顶级字体美学概念海报。中文「孤独」二字以银白色横贯 16:9 横版画面全宽，笔画粗壮、结构完整、占画面 50% 以上，是绝对的视觉主角。背景为冷蓝灰的垂直渐变（上深下浅）。画面最右端远端有一个极小的灰色圆点——不是人也不是灯，只是\"另一个存在\"的残影，与文字之间隔着占满整个画面的距离。极简，克制，冷峻，印刷颗粒质感。只出现「孤独」二字，无其他文字，二字准确无错字，无水印无签名。",
-          "sourceImage": ""
+          "sourceImage": "examples/images/zh/lonely-02.jpg",
+          "image": {
+            "ratio": 0.75,
+            "width": 1350,
+            "height": 1800,
+            "variants": [
+              {
+                "w": 480,
+                "h": 640,
+                "path": "assets/posters/zh/loneliness-02-480.webp"
+              },
+              {
+                "w": 900,
+                "h": 1200,
+                "path": "assets/posters/zh/loneliness-02-900.webp"
+              }
+            ],
+            "fallback": "assets/posters/zh/loneliness-02-900.webp",
+            "source": "examples/images/zh/lonely-02.jpg"
+          }
         },
         {
           "n": 3,
@@ -787,7 +825,26 @@ window.FA_CATALOG = {
           "composition": "1:1 方形，中心纪念碑式",
           "imagery": "「孤独」二字以浮雕石材铸成纪念碑式方块，占画面 60% 以上，置于中心。一道裂缝从「孤」字的斜钩贯穿到「独」字的竖笔——两个字被裂缝分成左右两半，各自略微错位、各自独立，但整体仍然是完整的「孤独」。裂缝是负形：断裂本身成为画面里最深的颜色。孤独是关系断裂后的形状——不是消失，是带着裂缝继续矗立。",
           "prompt": "顶级字体美学概念海报。中文「孤独」二字以浮雕石材铸成纪念碑式方形结构，占画面 60% 以上，居中置于 1:1 方形画面，冷灰单色石材纹理。一道裂缝从「孤」字的斜钩贯穿至「独」字的竖笔，将两字分为左右两半，两半略微错位、各自独立，但整体仍可读为「孤独」。裂缝是画面中最深的负形色。石材、凿痕、纪念碑感，克制而沉重。只出现「孤独」二字，无其他文字，二字准确无错字，无水印无签名。",
-          "sourceImage": ""
+          "sourceImage": "examples/images/zh/lonely-03.jpg",
+          "image": {
+            "ratio": 0.75,
+            "width": 1350,
+            "height": 1800,
+            "variants": [
+              {
+                "w": 480,
+                "h": 640,
+                "path": "assets/posters/zh/loneliness-03-480.webp"
+              },
+              {
+                "w": 900,
+                "h": 1200,
+                "path": "assets/posters/zh/loneliness-03-900.webp"
+              }
+            ],
+            "fallback": "assets/posters/zh/loneliness-03-900.webp",
+            "source": "examples/images/zh/lonely-03.jpg"
+          }
         },
         {
           "n": 4,
@@ -799,7 +856,26 @@ window.FA_CATALOG = {
           "composition": "9:16 超竖版，纵向堆叠",
           "imagery": "「孤」字在上、「独」字在下，墨色，纵向堆叠占满 9:16 竖版的中轴，合计占画面 50% 以上。「孤」字的下半部分笔画逐渐解离成无数细小的墨色微粒，向下飘向「独」字——但每一粒微粒都在半途消散，从未有任何一粒落进「独」字。两字之间悬着一条由消散微粒构成的、永远无法完成的桥。米白底，东方书法的呼吸感。想抵达的东西在半途散掉——这就是孤独。",
           "prompt": "顶级字体美学概念海报。中文「孤」「独」二字以墨色纵向堆叠于 9:16 超竖版画面中轴，占画面 50% 以上，米白色背景，东方书法气质。「孤」字下半部分笔画逐渐解离为细小墨色微粒，向下飘向「独」字，但所有微粒都在半途消散，无一抵达——两字之间悬着一条由消散微粒构成、永远无法完成的桥。微粒消散处留有极淡的墨晕。极简、留白聪明、印刷颗粒质感。只出现「孤」「独」二字，无其他文字，二字准确无错字，无水印无签名。",
-          "sourceImage": ""
+          "sourceImage": "examples/images/zh/lonely-04.jpg",
+          "image": {
+            "ratio": 0.75,
+            "width": 1350,
+            "height": 1800,
+            "variants": [
+              {
+                "w": 480,
+                "h": 640,
+                "path": "assets/posters/zh/loneliness-04-480.webp"
+              },
+              {
+                "w": 900,
+                "h": 1200,
+                "path": "assets/posters/zh/loneliness-04-900.webp"
+              }
+            ],
+            "fallback": "assets/posters/zh/loneliness-04-900.webp",
+            "source": "examples/images/zh/lonely-04.jpg"
+          }
         },
         {
           "n": 5,
@@ -811,7 +887,26 @@ window.FA_CATALOG = {
           "composition": "1:1 方形，瑞士网格",
           "imagery": "「孤独」二字被拆解进严格的瑞士网格：所有笔画都被规训成精准的几何模块，银灰色，对齐、等距、冷静，占画面 55% 以上。只有一个例外——「孤」字里的一横偏离了网格基线几毫米，没有对齐任何模块，悬在自己的位置上。整张画面其余部分精确得令人不安，唯独那一笔失位。孤独不是被系统排除，是在系统内无处可归。",
           "prompt": "顶级字体美学概念海报。中文「孤独」二字置于严格的瑞士网格系统中，占 1:1 方形画面 55% 以上：笔画被规训为精准的几何模块，银灰色，对齐、等距、冷静，冷蓝背景带极淡的网格线。唯一的例外——「孤」字中的一横偏离网格基线数毫米，未对齐任何模块，悬在自己的位置上；这一笔以略带暖色的银白突出。包豪斯/瑞士国际风格，理性、克制、精密。只出现「孤独」二字，无其他文字，二字准确无错字，无水印无签名。",
-          "sourceImage": ""
+          "sourceImage": "examples/images/zh/lonely-05.jpg",
+          "image": {
+            "ratio": 0.75,
+            "width": 1350,
+            "height": 1800,
+            "variants": [
+              {
+                "w": 480,
+                "h": 640,
+                "path": "assets/posters/zh/loneliness-05-480.webp"
+              },
+              {
+                "w": 900,
+                "h": 1200,
+                "path": "assets/posters/zh/loneliness-05-900.webp"
+              }
+            ],
+            "fallback": "assets/posters/zh/loneliness-05-900.webp",
+            "source": "examples/images/zh/lonely-05.jpg"
+          }
         }
       ],
       "local": "孤独"
@@ -1341,7 +1436,26 @@ window.FA_CATALOG = {
           "composition": "The dot raised and separated from its letter",
           "imagery": "LONELINESS is set in a light humanist sans like Gill Sans, lowercase, small and quiet — and the dot of the i is detached. It floats above the word, higher than it should be, drifting slowly away from its stem, a small separate soul that has come loose. Everything else in the word is in its place; only the dot has left. The dot is the whole metaphor: the i is the self, and its dot is the part of the self that used to be held by someone else — and now it is alone in the white space, pale blue, the only color in the frame, still visible, still there, but no longer attached to anything. Loneliness is not the loss of the self. It is the loss of the small thing that used to complete it.",
           "prompt": "Typographic concept poster, 3:4 vertical portrait. The word 'LONELINESS' in lowercase light humanist sans-serif in the spirit of Gill Sans, pale warm gray on a vast white field, small and quiet, widely tracked. The dot of the 'i' is detached: it floats high above the word, drifting slowly away from its stem, a separate small soul. That dot is the only color in the frame — a faint pale blue — while everything else remains gray and still. All other letters are in their proper places. Huge white negative space around the word, soft paper texture, delicate and fragile. The word 'LONELINESS' must be spelled exactly l-o-n-e-l-i-n-e-s-s, lowercase, no other text, no watermark. The word is the absolute protagonist.",
-          "sourceImage": ""
+          "sourceImage": "examples/english/images/LONELINESS-02.jpg",
+          "image": {
+            "ratio": 0.75,
+            "width": 1350,
+            "height": 1800,
+            "variants": [
+              {
+                "w": 480,
+                "h": 640,
+                "path": "assets/posters/en/LONELINESS-02-480.webp"
+              },
+              {
+                "w": 900,
+                "h": 1200,
+                "path": "assets/posters/en/LONELINESS-02-900.webp"
+              }
+            ],
+            "fallback": "assets/posters/en/LONELINESS-02-900.webp",
+            "source": "examples/english/images/LONELINESS-02.jpg"
+          }
         },
         {
           "n": 3,
