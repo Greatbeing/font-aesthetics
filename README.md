@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://greatbeing.github.io/font-aesthetics/"><b>✦ 进入线上展厅 · Visit the online exhibition ↗</b></a><br>
-  <sub>10 words · 50 visual propositions · 33 posters · 2 languages — an interactive gallery of visual thought.</sub>
+  <sub>10 words · 50 visual propositions · 27 posters · 2 languages — an interactive gallery of visual thought.</sub>
 </p>
 
 <p align="center">
@@ -282,7 +282,7 @@ font-aesthetics/
 
 ### Notes on the archive
 
-- **33 current posters** are published in the exhibition: 20 Chinese posters (爱情 / 幸福 / 欲望 / 奋斗) and 7 English posters (LOVE-heart, LOVE-kintsugi, LOVE-lighthouse, HAPPINESS, DESIRE, STRUGGLE, LONELINESS). The remaining **23 schemes are concept-only** and clearly labelled as unrendered in the gallery; all 50 schemes now carry a generation prompt.
+- **27 current posters** are published in the exhibition: 20 Chinese posters (爱情 / 幸福 / 欲望 / 奋斗) and 7 English posters (LOVE-heart, LOVE-kintsugi, LOVE-lighthouse, HAPPINESS, DESIRE, STRUGGLE, LONELINESS). The remaining **23 schemes are concept-only** and clearly labelled as unrendered in the gallery; all 50 schemes now carry a generation prompt.
 - Some posters in `examples/images/zh/` are early model outputs (2026-06, Agnes image model) and may differ from their current prompts in aspect ratio or fine detail. Treat each prompt as the creative target, and re-check every rendered word against the accuracy standard before publishing new work. `examples/english/images/LOVE.png` is a legacy first-generation study, kept for provenance only; it is not one of the current five LOVE schemes.
 - The exhibition at **https://greatbeing.github.io/font-aesthetics/** is generated from these same Markdown files by `tools/build_site.py`, so the gallery counts and edition titles stay grounded in the source of truth.
 
