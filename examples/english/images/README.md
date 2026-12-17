@@ -1,33 +1,24 @@
-# English edition posters
+# English example posters
 
-Edition III — 25 posters, one per scheme, rendered with Nano Banana 3 / Seedream 5.5 at 2K.
+This folder contains eight PNG files: **seven current posters** and **one legacy study**. All are 3:4 vertical portraits.
 
-| Word | Scheme | Poster | Model |
-|------|--------|--------|-------|
-| DESIRE | 1. Smoke | `DESIRE-01.jpg` | Nano Banana 3 |
-| DESIRE | 2. Stretch | `DESIRE-02.jpg` | Seedream 5.5 |
-| DESIRE | 3. Void | `DESIRE-03.jpg` | Seedream 5.5 |
-| DESIRE | 4. Ember | `DESIRE-04.jpg` | Seedream 5.5 |
-| DESIRE | 5. Tension | `DESIRE-05.jpg` | Nano Banana 3 |
-| HAPPINESS | 1. Lift | `HAPPINESS-01.jpg` | Seedream 5.5 |
-| HAPPINESS | 2. Glass | `HAPPINESS-02.jpg` | Seedream 5.5 |
-| HAPPINESS | 3. Glow | `HAPPINESS-03.jpg` | Nano Banana 3 |
-| HAPPINESS | 4. Weave | `HAPPINESS-04.jpg` | Nano Banana 3 |
-| HAPPINESS | 5. Feather | `HAPPINESS-05.jpg` | Seedream 5.5 |
-| LONELINESS | 1. Fog | `LONELINESS-01.jpg` | Nano Banana 3 |
-| LONELINESS | 2. Hollow | `LONELINESS-02.jpg` | Seedream 5.5 |
-| LONELINESS | 3. Tiny | `LONELINESS-03.jpg` | Nano Banana 3 |
-| LONELINESS | 4. Shadow | `LONELINESS-04.jpg` | Nano Banana 3 |
-| LONELINESS | 5. Drift | `LONELINESS-05.jpg` | Nano Banana 3 |
-| LOVE | 1. Ligature | `LOVE-01.jpg` | Seedream 5.5 |
-| LOVE | 2. Counter | `LOVE-02.jpg` | Nano Banana 3 |
-| LOVE | 3. Braid | `LOVE-03.jpg` | Nano Banana 3 |
-| LOVE | 4. Submerge | `LOVE-04.jpg` | Nano Banana 3 |
-| LOVE | 5. Weld | `LOVE-05.jpg` | Seedream 5.5 |
-| STRUGGLE | 1. Split | `STRUGGLE-01.jpg` | Seedream 5.5 |
-| STRUGGLE | 2. Rust | `STRUGGLE-02.jpg` | Nano Banana 3 |
-| STRUGGLE | 3. Ice | `STRUGGLE-03.jpg` | Nano Banana 3 |
-| STRUGGLE | 4. Bolt | `STRUGGLE-04.jpg` | Seedream 5.5 |
-| STRUGGLE | 5. Crush | `STRUGGLE-05.jpg` | Nano Banana 3 |
+## Current hero posters — one per word
 
-Every word is spelled exactly; spelling remains the Skill's hard line.
+Each of these is Scheme 1 of its word's example file:
+
+- `LOVE-heart.png` — *The O Is a Living Heart*: the O is a living, glowing heart; crimson on near-black. From `examples/english/LOVE.md` Scheme 1.
+- `HAPPINESS.png` — *Steps Toward the Sun*: warm gold type rising across pale cream, light falling diagonally. From `examples/english/HAPPINESS.md` Scheme 1.
+- `DESIRE.png` — *Letters Stretched Like Flame*: high-contrast Didone, flame-like S, deep crimson on near-black. From `examples/english/DESIRE.md` Scheme 1.
+- `STRUGGLE.png` — *Fractured Letters Under Pressure*: heavy cracked-steel slab type on charcoal. From `examples/english/STRUGGLE.md` Scheme 1.
+- `LONELINESS.png` — *A Small Word in a Vast Empty Field*: small, widely tracked gray-blue type in a vast off-white field. From `examples/english/LONELINESS.md` Scheme 1. This is the intentional negative-space study described in `SKILL.md`.
+
+## Additional current LOVE posters
+
+- `LOVE-kintsugi.png` — *Kintsugi — Broken, Then Joined with Gold*: black stone letters with glowing molten-gold seams. From `examples/english/LOVE.md` Scheme 2.
+- `LOVE-lighthouse.png` — *The Word Is a Lighthouse*: golden light beams breaking through deep blue-black cloud. From `examples/english/LOVE.md` Scheme 4.
+
+## Legacy study (not one of the current five schemes)
+
+- `LOVE.png` — *One Continuous Line*: an earlier gold-line poster from the rejected first generation. It is kept for provenance only. The current `LOVE.md` uses `LOVE-heart.png` as its hero poster; see the "What changed vs. the original five schemes" section at the bottom of `LOVE.md`.
+
+All five words are spelled correctly in the current hero posters; exact spelling remains the Skill's hard line. Schemes without a listed poster are concept-only and marked "Not yet generated" in their example files.

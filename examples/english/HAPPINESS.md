@@ -1,115 +1,106 @@
 # "HAPPINESS" Font Aesthetics · Five Style Schemes
 
-> Five propositions for HAPPINESS, each set in its own material world: the word is the only subject, and the letterform is where the metaphor happens.
+> Happiness is lightness after weight — the moment the body and the word lift off the ground.
 > Each image shows only the word "HAPPINESS" — no other text.
 
 ---
 
-## Scheme 1: Lift
+## Scheme 1: Steps Toward the Sun ★ Hero Scheme
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Ascent · joy as lift |
-| **Color** | Warm gold · soft shadow · pure black |
-| **Composition** | 3:4 portrait · letters lifting off the surface |
-| **Imagery interpretation** | Each letter lifts slightly higher than the last, casting long soft shadows, the final letter almost leaving the frame. Happiness is the second you leave the ground. |
+| **Core metaphor** | Rising · lifting off the baseline |
+| **Color** | Warm gold and amber on pale cream |
+| **Composition** | Rising baseline, left to right, like steps |
+| **Imagery interpretation** | HAPPINESS is set on a baseline that rises from left to right — each letter slightly higher than the last, like steps climbing toward the sun. The H stands firmly on the ground; the letters that follow lift, one by one, until the final S is highest of all, catching the light. Warm gold and amber wash across the word from the upper right, as if morning light is breaking over it. Happiness is not a place you arrive at — it is the act of rising itself, one small step at a time, the whole word climbing out of its own weight. |
+
 
 **Generation prompt:**
 
 ```
-Cinematic typographic key-art poster, 3:4. The hero is the word 'HAPPINESS', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are lifting off the surface: each letter hovers slightly higher than the last, casting long soft shadows downward across the black ground, the final letter almost leaving the top of the frame. Multi-element scene around the word: the letters lift off the ground one by one, casting long soft shadows; warm dust motes rise around them; faint golden haze and a soft light beam cross the frame. Lighting: a single warm key light from upper left, long soft shadows, background pure black; strong volumetric and rim light with drifting particles. Depth: foreground dust, the word in the middle, soft shadows and haze behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly H-A-P-P-I-N-E-S-S, no other text, no letters, no numbers, no logos, no watermark, no signature.
+Typographic concept poster, 3:4 vertical portrait. The word 'HAPPINESS' in a warm classical serif, ALL CAPS, huge and centered, set on a baseline that rises from left to right — each letter slightly higher than the last, like steps climbing toward the sun. The H stands firmly on the ground; the letters that follow lift one by one until the final S catches the light highest of all. Warm gold and amber wash across the word from the upper right, as if morning light is breaking over it. The background is pale cream paper with delicate fibers, soft diagonal shafts of morning light, generous negative space, subtle print grain. The word 'HAPPINESS' must be spelled exactly H-A-P-P-I-N-E-S-S, no other text, no watermark. The word is the absolute protagonist.
 ```
-
-![Scheme 1](images/HAPPINESS-01.jpg)
 
 ---
 
-## Scheme 2: Glass
+## Scheme 2: The Ascenders Reach Up
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Lightness · joy that cannot be held |
-| **Color** | Iridescent glass · pearl · pure black |
-| **Composition** | 3:4 portrait · hand-blown glass letters |
-| **Imagery interpretation** | The letters are hand-blown glass — thin-walled, iridescent, translucent. Beautiful precisely because it cannot be kept. |
+| **Core metaphor** | Aspiration · the word reaching upward |
+| **Color** | Sky blue and white on pale yellow |
+| **Composition** | Tall ascenders, open sky above |
+| **Imagery interpretation** | HAPPINESS is set in a geometric sans like Futura, lowercase, with its ascender — the `h` — stretched tall, far beyond its normal height, like an arm thrown up in the air, and the `p`s' bowls dropping below the baseline like small weights the word is shaking off. The word's skyline is uneven and joyful: short letters stay low, tall letters reach, and the whole word reads like a small crowd jumping at once. The double `pp` in the middle is a visual rhyme, two small leaps side by side. Happiness is the word refusing to stay at one height. |
+
 
 **Generation prompt:**
 
 ```
-Cinematic typographic key-art poster, 3:4. The hero is the word 'HAPPINESS', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are hand-blown glass, thin-walled, iridescent and translucent, with real refraction and delicate highlights; the strokes are hollow and weightless, with faint rainbow dispersion at the edges. Multi-element scene around the word: hand-blown glass letters refract light into dancing caustics on the dark ground; tiny bubbles, prismatic fringes and fine glass dust float around; a soft backlight glows behind. Lighting: a single hard back light making the glass glow from within, deep black around; strong volumetric and rim light with drifting particles. Depth: foreground glass dust and fringes, the word in the middle, caustic patterns behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly H-A-P-P-I-N-E-S-S, no other text, no letters, no numbers, no logos, no watermark, no signature.
+Typographic concept poster, 3:4 vertical portrait. The word 'HAPPINESS' in lowercase, geometric sans-serif in the spirit of Futura, huge and centered on a pale yellow field. Its ascender 'h' is stretched extraordinarily tall, like an arm thrown up into the air; the bowls of the two 'p's drop below the baseline like small weights being shaken off. The word's skyline is uneven and joyful — short letters stay low, tall letters reach upward, and the central double 'pp' reads as two small leaps side by side. Sky blue and crisp white letters against open pale-yellow sky, bright airy negative space above. The word 'HAPPINESS' must be spelled exactly H-A-P-P-I-N-E-S-S, no other text, no watermark. The word is the absolute protagonist.
 ```
-
-![Scheme 2](images/HAPPINESS-02.jpg)
 
 ---
 
-## Scheme 3: Glow
+## Scheme 3: Light Weight, Barely There
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Warmth · a light that does not go out |
-| **Color** | Warm gold emission · tungsten white · pure black |
-| **Composition** | 3:4 portrait · emissive letters |
-| **Imagery interpretation** | The letters are the only light source in the frame, warm gold radiating from inside the strokes. Happiness is the small light that refuses to go out. |
+| **Core metaphor** | Lightness · a word that floats |
+| **Color** | Pale gold on white, almost dissolving |
+| **Composition** | Extreme negative space, the word floating |
+| **Imagery interpretation** | HAPPINESS is set in an Old Style serif like Garamond, in its lightest weight, in lowercase — a word barely there, floating in a vast field of white, its thin strokes catching the light like dust in a sunbeam. The letters are loosely tracked, each one with air around it, as if the word has just exhaled. Nothing is heavy; nothing presses down. Happiness at its purest is not loud — it is light, and the lightness is the whole point: a word that has put its weight down and forgotten to pick it up again. |
+
 
 **Generation prompt:**
 
 ```
-Cinematic typographic key-art poster, 3:4. The hero is the word 'HAPPINESS', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are the only light source in the frame: warm golden light radiating from inside the strokes like heated tungsten or glowing amber, with a flowing core and soft halos spreading into the black. Multi-element scene around the word: the letters are the only light source; warm golden halos spread outward, lighting drifting dust and a faint haze; a dark room with a faint window frame recedes behind. Lighting: the letters emit their own light; the background is pure black and the halo fades outward; strong volumetric and rim light with drifting particles. Depth: foreground dust, the word and halo in the middle, the dark room behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly H-A-P-P-I-N-E-S-S, no other text, no letters, no numbers, no logos, no watermark, no signature.
+Typographic concept poster, 3:4 vertical portrait. The word 'HAPPINESS' in an Old Style serif in the spirit of Garamond, lowercase, in its lightest, most delicate weight, floating in a vast luminous field of white. Pale champagne-gold letterforms, widely tracked so each letter has air around it, thin strokes catching light like dust in a sunbeam; a barely visible paper texture and soft pale-gold glow. The word is large enough to read immediately but feels weightless, almost dissolving into light — lightness itself is the image. The word 'HAPPINESS' must be spelled exactly H-A-P-P-I-N-E-S-S, no other text, no watermark. The word is the absolute protagonist.
 ```
-
-![Scheme 3](images/HAPPINESS-03.jpg)
 
 ---
 
-## Scheme 4: Weave
+## Scheme 4: The Double P, Two Heartbeats
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Care · softness that holds |
-| **Color** | Warm white yarn · peach · pure black |
-| **Composition** | 3:4 portrait · woven letters |
-| **Imagery interpretation** | The letters are woven from warm yarn, warp and weft visible. Happiness is soft, and someone chose to make it one thread at a time. |
+| **Core metaphor** | Echo · joy repeating itself |
+| **Color** | Coral and tangerine on warm ivory |
+| **Composition** | The repeated letters as the image |
+| **Imagery interpretation** | HAPPINESS is set in a warm humanist sans like Gill Sans, ALL CAPS, bold and round — and the double `PP` at its center is the whole image: two identical letters standing side by side like two heartbeats, two laughs, two people delighted by the same thing at the same moment. The repeated letter is a visual rhyme, and the poster lets the rhyme do the work: the `PP` is set slightly larger and slightly higher than the rest of the word, as if the joy in the middle of the word is too big to stay in line. Happiness repeats itself — that is how you know it is real. |
+
 
 **Generation prompt:**
 
 ```
-Cinematic typographic key-art poster, 3:4. The hero is the word 'HAPPINESS', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are woven from warm yarn: visible warp and weft, soft fibres, thick tactile strokes whose colour runs from warm white to peach. Multi-element scene around the word: woven yarn letters with loose threads running out of frame; balls of yarn, a small pair of scissors and stray fibres scattered around; a warm wooden table and soft window light behind. Lighting: a soft side light revealing the rise and fall of the weave, background black; strong volumetric and rim light with drifting particles. Depth: foreground yarn balls and fibres, the word in the middle, warm table behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly H-A-P-P-I-N-E-S-S, no other text, no letters, no numbers, no logos, no watermark, no signature.
+Typographic concept poster, 3:4 vertical portrait. The word 'HAPPINESS' in a warm humanist sans-serif in the spirit of Gill Sans, ALL CAPS, bold and rounded, in coral and tangerine on warm ivory paper. The central double 'PP' is the whole image: set slightly larger and slightly higher than the rest of the word, the two identical letters stand side by side like two heartbeats or two laughs — a joyful visual echo. The remaining letters sit on a steady line on either side, framing the lift in the middle. Clean, tactile print texture, warm sunlight, subtle soft shadow, no extra decoration. The word 'HAPPINESS' must be spelled exactly H-A-P-P-I-N-E-S-S, no other text, no watermark. The word is the absolute protagonist.
 ```
-
-![Scheme 4](images/HAPPINESS-04.jpg)
 
 ---
 
-## Scheme 5: Feather
+## Scheme 5: Sunshine in the Counters
 
 | Dimension | Description |
 |-----------|-------------|
-| **Core metaphor** | Weightlessness · the lightest thing |
-| **Color** | Feather white · pearl grey · pure black |
-| **Composition** | 3:4 portrait · letters made of feathers |
-| **Imagery interpretation** | Each stroke is made of overlapping feathers. Happiness at its purest is not loud — it is light enough to be carried away. |
+| **Core metaphor** | Light from inside the letters |
+| **Color** | Golden yellow glowing from within, on soft cream |
+| **Composition** | Counters as small suns |
+| **Imagery interpretation** | HAPPINESS is set in a bold grotesque like Franklin Gothic, ALL CAPS, and the counters — the enclosed spaces inside the `A`, the `P`s — glow warm gold, like small suns lit from inside the letters. The word is solid and dark around the edges, but its insides are light. The `A`'s triangular counter is a tiny peak with the sun behind it; the `P`s hold two round, warm lights. Happiness is not something that happens to the word from outside — it is a light the word carries inside itself, shining out through its own openings. |
+
 
 **Generation prompt:**
 
 ```
-Cinematic typographic key-art poster, 3:4. The hero is the word 'HAPPINESS', filling 60–80% of the frame, set in a bold monumental serif, ALL CAPS, heavy strokes, crisp and exact — the absolute first focus. Material and state: the letters are formed by white feathers: each stroke made of overlapping barbs and soft vanes, weightless and slightly trembling, with fine filaments catching the light. Multi-element scene around the word: white feathers form the letters and drift around them; loose barbs and fine filaments float in the air; soft backlight makes the feathers glow against deep black. Lighting: a soft back light making the feathers glow, deep black around; strong volumetric and rim light with drifting particles. Depth: foreground floating feathers, the word in the middle, black behind. Maximum chiaroscuro and colour tension, ultra-detailed, volumetric light, particles, depth of field and atmosphere — a rich, layered, overwhelming composition like the final key art of a blockbuster. The word must read exactly H-A-P-P-I-N-E-S-S, no other text, no letters, no numbers, no logos, no watermark, no signature.
+Typographic concept poster, 3:4 vertical portrait. The word 'HAPPINESS' in a bold grotesque sans-serif in the spirit of Franklin Gothic, ALL CAPS, huge and centered on soft cream paper. The letters are solid and dark around their edges, but the enclosed counters inside the 'A' and the two 'P's glow warm golden yellow from within, like tiny suns lit inside the letterforms — the counter of the A a small peak before a rising sun, each P holding a round lamp of light. Inner radiance spills gently onto the letter edges; outside is calm, minimal, warm. The word 'HAPPINESS' must be spelled exactly H-A-P-P-I-N-E-S-S, no other text, no watermark. The word is the absolute protagonist.
 ```
-
-![Scheme 5](images/HAPPINESS-05.jpg)
 
 ---
 
 ## Style Comparison Overview
 
 | # | Scheme name | Core metaphor | Color | Composition |
-|---|-------------|---------------|-------|-------------|
-| 1 | Lift | Ascent · joy as lift | Warm gold · soft shadow · pure black | 3:4 portrait · letters lifting off the surface |
-| 2 | Glass | Lightness · joy that cannot be held | Iridescent glass · pearl · pure black | 3:4 portrait · hand-blown glass letters |
-| 3 | Glow | Warmth · a light that does not go out | Warm gold emission · tungsten white · pure black | 3:4 portrait · emissive letters |
-| 4 | Weave | Care · softness that holds | Warm white yarn · peach · pure black | 3:4 portrait · woven letters |
-| 5 | Feather | Weightlessness · the lightest thing | Feather white · pearl grey · pure black | 3:4 portrait · letters made of feathers |
-
----
-
-*Edition III · 2026-12-17 · Image models: Nano Banana 3, Seedream 5.5 (OpenDesign Go)*
+|---|-------------|--------------|--------|-------------|
+| 1 | Steps Toward the Sun ★ | Rising · lifting off the baseline | Warm gold and amber on pale cream | Rising baseline, left to right, like steps |
+| 2 | The Ascenders Reach Up | Aspiration · the word reaching upward | Sky blue and white on pale yellow | Tall ascenders, open sky above |
+| 3 | Light Weight, Barely There | Lightness · a word that floats | Pale gold on white, almost dissolving | Extreme negative space, the word floating |
+| 4 | The Double P, Two Heartbeats | Echo · joy repeating itself | Coral and tangerine on warm ivory | The repeated letters as the image |
+| 5 | Sunshine in the Counters | Light from inside the letters | Golden yellow glowing from within, on soft cream | Counters as small suns |

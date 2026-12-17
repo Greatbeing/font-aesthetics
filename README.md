@@ -37,8 +37,8 @@ You say: "孤独"
 AI thinks: Loneliness ≠ a person alone.
            = Absence of response. Scale imbalance. Sound that never reaches.
 
-AI designs: 16:9 black field. The left character whole and sharp;
-            the right one dissolving into dust that drifts away and never arrives.
+AI designs: 3:4 vertical. Deep black. Two characters spaced 440px apart.
+            Triple-fading echoes downward. A distant warm light — unreachable.
 ```
 
 ---
@@ -102,44 +102,51 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
 
 <p align="center">
   <b>Same Skill. Five Chinese words. Twenty-five visions.</b><br>
-  <sub>All 25 schemes rendered — every poster is a monumental object in which the letterform itself is the metaphor.</sub>
+  <sub>20 posters generated · 5 prompt-ready schemes for 孤独 awaiting their render.</sub>
 </p>
 
 <table>
 <tr>
   <td align="center" width="50%">
-    <b>爱情 · 熔</b><br>
-    <em>"Molten gold where two metals meet"</em><br>
-    <img src="examples/images/zh/love-02.jpg" width="100%">
+    <b>爱情 · 双星轨道</b><br>
+    <em>"Two stars locked in eternal orbit"</em><br>
+    <img src="examples/images/zh/73389eb4b6d2461c9307eb14b08940f2.png" width="100%">
   </td>
   <td align="center" width="50%">
-    <b>幸福 · 暖</b><br>
-    <em>"The only light in the room"</em><br>
-    <img src="examples/images/zh/happiness-04.jpg" width="100%">
-  </td>
-</tr>
-<tr>
-  <td align="center" width="50%">
-    <b>欲望 · 燃</b><br>
-    <em>"The strokes are the fire"</em><br>
-    <img src="examples/images/zh/desire-02.jpg" width="100%">
-  </td>
-  <td align="center" width="50%">
-    <b>奋斗 · 锻</b><br>
-    <em>"White-hot steel under the hammer"</em><br>
-    <img src="examples/images/zh/struggle-01.jpg" width="100%">
+    <b>幸福 · 暖光镂空</b><br>
+    <em>"Warm light shining through cut-out letters"</em><br>
+    <img src="examples/images/zh/8cb36155c26b4552babcd44767e83741.png" width="100%">
   </td>
 </tr>
 <tr>
   <td align="center" width="50%">
-    <b>孤独 · 空</b><br>
-    <em>"The word is an opening of light"</em><br>
-    <img src="examples/images/zh/loneliness-01.jpg" width="100%">
+    <b>欲望 · 丝绒金液</b><br>
+    <em>"Liquid gold swirling in black velvet"</em><br>
+    <img src="examples/images/zh/b1c9ed7128e9447eb7b1d9198f2b46c4.png" width="100%">
   </td>
   <td align="center" width="50%">
-    <b>幸福 · 织</b><br>
-    <em>"Woven, one thread at a time"</em><br>
-    <img src="examples/images/zh/happiness-05.jpg" width="100%">
+    <b>奋斗 · 攀登者</b><br>
+    <em>"A climber's silhouette against golden dawn"</em><br>
+    <img src="examples/images/zh/d53daf4588b5485b80f4aa54025fa4d9.png" width="100%">
+  </td>
+</tr>
+<tr>
+  <td align="center" width="50%">
+    <b>欲望 · 万手攀援</b><br>
+    <em>"A thousand hands reaching upward — desire as collective gravity"</em><br>
+    <img src="examples/images/zh/2c0a8d0ee0ff421088136166e6186ef0.png" width="100%">
+  </td>
+  <td align="center" width="50%">
+    <b>奋斗 · 千里长跑</b><br>
+    <em>"A thousand runners on a winding mountain road at dawn"</em><br>
+    <img src="examples/images/zh/55500f54730445f2996d9968ba322315.png" width="100%">
+  </td>
+</tr>
+<tr>
+  <td align="center" colspan="2">
+    <b>幸福 · 人间烟火</b><br>
+    <em>"Happiness is a warm bowl of rice — the ordinary, the abundant"</em><br>
+    <img src="examples/images/zh/f587d107f4964d6bb7806be34b9d6fe7.png" width="100%">
   </td>
 </tr>
 </table>
@@ -149,51 +156,46 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
   <a href="examples/幸福_字体美学五方案.md">幸福 5×</a> ·
   <a href="examples/欲望_字体美学五方案.md">欲望 5×</a> ·
   <a href="examples/奋斗_字体美学五方案.md">奋斗 5×</a> ·
-  <a href="examples/孤独_字体美学五方案.md">孤独 5×</a>
+  <a href="examples/孤独_字体美学五方案.md">孤独 5×（提示词已就绪，海报待显影）</a>
   <br>
-  <sub>Each word → 5 completely different visual languages. See all 50 posters in the <a href="https://greatbeing.github.io/font-aesthetics/#gallery">online gallery</a> or in <code>examples/</code>.</sub>
+  <sub>Each word → 5 completely different visual languages. See all 25 propositions in the <a href="https://greatbeing.github.io/font-aesthetics/#gallery">online gallery</a> or in <code>examples/</code>.</sub>
 </p>
 
 <p align="center">
-  <b>English Showcase — Same Method. Five Words. Twenty-five Posters.</b><br>
-  <sub>The same method, rebuilt for Latin letterforms: ligature, counter, tracking, baseline and case become the metaphor.</sub>
+  <b>English Showcase — Same Method. Five Words. Five Hero Posters.</b><br>
+  <sub>Each hero poster below is Scheme 1 of its word. LOVE also has Kintsugi and Lighthouse posters in the repo.</sub>
 </p>
 
 <table>
 <tr>
   <td align="center" width="50%">
-    <b>LOVE · Weld</b><br>
-    <em>"The seam is the strongest part"</em><br>
-    <img src="examples/english/images/LOVE-05.jpg" width="100%">
+    <b>LOVE · The O Is a Living Heart</b><br>
+    <em>"The O itself is a heart — not a symbol of one"</em><br>
+    <img src="examples/english/images/LOVE-heart.png" width="100%">
   </td>
   <td align="center" width="50%">
-    <b>HAPPINESS · Glass</b><br>
-    <em>"Weightless, and it knows it"</em><br>
-    <img src="examples/english/images/HAPPINESS-02.jpg" width="100%">
-  </td>
-</tr>
-<tr>
-  <td align="center" width="50%">
-    <b>DESIRE · Ember</b><br>
-    <em>"Still burning after the fire"</em><br>
-    <img src="examples/english/images/DESIRE-04.jpg" width="100%">
-  </td>
-  <td align="center" width="50%">
-    <b>STRUGGLE · Bolt</b><br>
-    <em>"The strike, and what stands after it"</em><br>
-    <img src="examples/english/images/STRUGGLE-04.jpg" width="100%">
+    <b>HAPPINESS · Steps Toward the Sun</b><br>
+    <em>"A rising baseline — joy lifting off the page"</em><br>
+    <img src="examples/english/images/HAPPINESS.png" width="100%">
   </td>
 </tr>
 <tr>
   <td align="center" width="50%">
-    <b>LONELINESS · Shadow</b><br>
-    <em>"It exists only as a shadow"</em><br>
-    <img src="examples/english/images/LONELINESS-04.jpg" width="100%">
+    <b>DESIRE · Letters Stretched Like Flame</b><br>
+    <em>"Stretched like flame — desire pulling the word upward"</em><br>
+    <img src="examples/english/images/DESIRE.png" width="100%">
   </td>
   <td align="center" width="50%">
-    <b>LOVE · Ligature</b><br>
-    <em>"Four letters, one unbroken object"</em><br>
-    <img src="examples/english/images/LOVE-01.jpg" width="100%">
+    <b>STRUGGLE · Fractured Letters Under Pressure</b><br>
+    <em>"Cracked steel holding the line — pressure that cannot break it"</em><br>
+    <img src="examples/english/images/STRUGGLE.png" width="100%">
+  </td>
+</tr>
+<tr>
+  <td align="center" colspan="2">
+    <b>LONELINESS · A Small Word in a Vast Empty Field</b><br>
+    <em>"The emptiness is the image — a small word, widely tracked, in a vast field"</em><br>
+    <img src="examples/english/images/LONELINESS.png" width="50%">
   </td>
 </tr>
 </table>
@@ -205,7 +207,7 @@ Generate → Collect Feedback → Diagnose → Iterate → Generate Again
   <a href="examples/english/STRUGGLE.md">STRUGGLE 5×</a> ·
   <a href="examples/english/LONELINESS.md">LONELINESS 5×</a>
   <br>
-  <sub>All 50 schemes include a ready-to-use generation prompt. Posters are catalogued in <a href="examples/english/images/README.md"><code>examples/english/images/README.md</code></a> and <a href="examples/images/README.md"><code>examples/images/README.md</code></a>.</sub>
+  <sub>Each word → 5 completely different visual languages; all 25 schemes include a ready-to-use generation prompt. Current posters and the legacy first-generation LOVE study are catalogued in <a href="examples/english/images/README.md"><code>examples/english/images/README.md</code></a>.</sub>
 </p>
 
 ---
@@ -272,19 +274,16 @@ font-aesthetics/
     ├── 幸福_字体美学五方案.md
     ├── 欲望_字体美学五方案.md
     ├── 奋斗_字体美学五方案.md
-    ├── 孤独_字体美学五方案.md
-    ├── images/                       # 25 Chinese posters + catalogue README
-    │   └── zh/                       # love-01.jpg … loneliness-05.jpg
-    ├── english/                      # LOVE, HAPPINESS, DESIRE, STRUGGLE, LONELINESS — 5 schemes + prompts each
-    │   └── images/                   # 25 English posters + catalogue README
-    └── legacy/                       # Edition I–II posters, kept for provenance only
+    ├── 孤独_字体美学五方案.md         # 5 prompt-ready propositions; posters awaiting generation
+    ├── images/zh/                    # Self-hosted showcase images (Chinese)
+    └── english/                      # LOVE, HAPPINESS, DESIRE, STRUGGLE, LONELINESS — 5 schemes + prompts each
+        └── images/                   # Current hero/LOVE posters, legacy LOVE study + provenance README
 ```
 
 ### Notes on the archive
 
-- **All 50 schemes are rendered**: 25 Chinese posters (`examples/images/zh/`) and 25 English posters (`examples/english/images/`). Every scheme carries the exact prompt that produced its poster, so each image and its prompt stay in sync.
-- Posters were generated with **Nano Banana 3** and **Seedream 5.5** (OpenDesign Go) at 2K, then checked glyph by glyph. Spelling and character accuracy remain the Skill's hard line — re-check any new render before publishing.
-- `examples/legacy/` holds the first-generation posters (Edition I–II). They are kept for provenance only and are not part of the current edition.
+- **27 current posters** are published in the exhibition: 20 Chinese posters (爱情 / 幸福 / 欲望 / 奋斗) and 7 English posters (LOVE-heart, LOVE-kintsugi, LOVE-lighthouse, HAPPINESS, DESIRE, STRUGGLE, LONELINESS). The remaining **23 schemes are concept-only** and clearly labelled as unrendered in the gallery; all 50 schemes now carry a generation prompt.
+- Some posters in `examples/images/zh/` are early model outputs (2026-06, Agnes image model) and may differ from their current prompts in aspect ratio or fine detail. Treat each prompt as the creative target, and re-check every rendered word against the accuracy standard before publishing new work. `examples/english/images/LOVE.png` is a legacy first-generation study, kept for provenance only; it is not one of the current five LOVE schemes.
 - The exhibition at **https://greatbeing.github.io/font-aesthetics/** is generated from these same Markdown files by `tools/build_site.py`, so the gallery counts and edition titles stay grounded in the source of truth.
 
 ## Key Design Decisions
