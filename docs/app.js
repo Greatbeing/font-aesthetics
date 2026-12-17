@@ -126,19 +126,25 @@
   window.matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) closeMenu(false); });
 
   /* ── Hero selected works ──────────────────────────────────────── */
-  // One plate per room — five words, five different images, no repeats.
   const FEATURED = [
-    ['zh', 'love', 4], ['zh', 'happiness', 3], ['zh', 'desire', 1],
-    ['zh', 'struggle', 1], ['zh', 'loneliness', 2],
-  ];
-  const featured = FEATURED.map(([lang, id, n]) => {
-    const word = getWord(lang, id);
-    const scheme = word && word.schemes.find(s => s.n === n);
-    return word && scheme && scheme.image
-      ? { lang, wordObj: word, schemeObj: scheme, word: word.word, scheme: scheme.displayTitle,
-          metaphor: scheme.shortMetaphor, accent: word.accent, image: scheme.image, room: [lang, id] }
-      : null;
-  }).filter(Boolean);
+    { word: '自由', scheme: '边界消失', metaphor: '自由不是飞向天空，而是框不再能定义你。', accent: '#7fb8d8', key: 'freedom', label: 'FREEDOM' },
+    { word: '控制', scheme: '看不见的线', metaphor: '控制不是锁链，是你以为自己在选择。', accent: '#4fd6e0', key: 'control', label: 'CONTROL' },
+    { word: '时间', scheme: '握不住的长度', metaphor: '时间不是钟表，是你握不住的长度。', accent: '#c9a36a', key: 'time', label: 'TIME' },
+    { word: '沉默', scheme: '压回去的声音', metaphor: '沉默不是没有声音，是所有的声音都停在字里。', accent: '#9aa4ac', key: 'silence', label: 'SILENCE' },
+    { word: '梦', scheme: '边界溶解', metaphor: '梦不解释，它只让形状变得不确定。', accent: '#b9a6ff', key: 'dream', label: 'DREAM' },
+    { word: '远方', scheme: '不可抵达的坐标', metaphor: '远方不是一个地方，是眼睛的延长线。', accent: '#f0a64a', key: 'elsewhere', label: 'ELSEWHERE' },
+  ].map(h => ({
+    ...h,
+    image: {
+      ratio: 0.75, width: 900, height: 1200,
+      variants: [
+        { w: 480, path: `assets/atelier/${h.key}/${h.key}-480.webp` },
+        { w: 900, path: `assets/atelier/${h.key}/${h.key}-900.webp` },
+      ],
+      fallback: `assets/atelier/${h.key}/${h.key}-900.webp`,
+    },
+  }));
+  const featured = FEATURED;
   const hero = $('.hero');
   const heroStage = $('#heroStage');
   const stageArt = $('#stageArt');
@@ -176,7 +182,7 @@
     heroScheme.textContent = f.scheme;
     heroMetaphor.textContent = f.metaphor;
     heroCount.innerHTML = `${String(i + 1).padStart(2, '0')} <i>/ ${String(featured.length).padStart(2, '0')}</i>`;
-    heroPosterBtn.setAttribute('aria-label', `进入展厅：${f.word} · ${f.scheme}`);
+    heroPosterBtn.setAttribute('aria-label', `前往造像台：${f.word} · ${f.scheme}`);
     hero.style.setProperty('--hero-accent', f.accent);
     stageGlow.style.setProperty('--stage-accent', f.accent);
     stageArt.style.setProperty('--poster-ratio', image.ratio);
@@ -211,8 +217,8 @@
   $('#heroPrev').addEventListener('click', () => { showHero(heroIdx - 1); startHeroTimer(); });
   $('#heroNext').addEventListener('click', () => { showHero(heroIdx + 1); startHeroTimer(); });
   heroPosterBtn.addEventListener('click', () => {
-    const f = featured[heroIdx];
-    if (f) gotoRoom(f.room[0], f.room[1]);
+    const target = document.getElementById('atelier');
+    if (target) target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   });
 
   // Gentle pointer parallax — fine pointers only, never with reduced motion.
