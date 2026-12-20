@@ -228,3 +228,24 @@ Your standard for text accuracy does not drop — you simply organize the prompt
 ### Models weak at text (Midjourney / Stable Diffusion class)
 
 Focus on rendering 1–4 core letters, and break a long word into a series. Always try first to let the AI generate artistic text directly. If the model still cannot render the word accurately after several attempts, find a creative alternative — you are an expert, and your toolbox holds more than one tool. The most reliable fallback: generate the image/background with the model, and composite real type (set in an actual font in Figma / Photoshop / Canva) onto it. **Never deliver a poster with a misspelled word.**
+
+
+---
+
+## Template C: Type-as-Scene (recommended for finished work)
+
+Use this skeleton when you want to avoid the monotony of "a huge word plus an effect". It is not a fixed template — it is the four things your prompt must make explicit:
+
+```
+[Frame & place]: one sentence naming what "place" this is — open field, shallow lake, old window, empty room, snow ridge, mirror-strewn floor…
+[The word's scene identity]: state what the word IS as a structure, not merely that it appears —
+  "LOVE are weathered stone letters standing in a shallow lake, a wooden bridge growing between O and V";
+  "HAPPINESS is a red paper-cut on an old window, the family dinner visible through the strokes";
+  "STRUGGLE is formed by a mountain trail switching back across a snow ridge, climbers walking along the strokes".
+[Proportion & hierarchy]: word occupies 35–50% of frame, scene 50–65%; first impression is the air and depth of a place, second glance recognises the word.
+[Narrative detail]: one tiny detail as the key to the metaphor — two egrets, a hand passing a bowl, a single bird, a coat on a chair.
+[Accuracy]: only the target word appears, every letter correct; if letters recur in reflections or fragments they must be correct too; no other text, no watermark.
+```
+
+Six scene identities and their case studies are in `references/english-scene-fusion.md`.
+

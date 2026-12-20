@@ -50,7 +50,7 @@ AI designs: 16:9 black field. The left character whole and sharp;
 | **1. Dive Deep** | Feels the word's emotion, metaphor, spirit type, spatial tendency |
 | **2. Let Metaphor Choose Form** | Auto-selects style, aspect ratio, color, material — the word itself decides |
 | **3. Shape Characters into Metaphor** | Stretches, fractures, grows the typography to embody the meaning |
-| **4. Visual Hierarchy** | Text first (50%+ by default; one controlled negative-space exception is documented in SKILL.md for words where emptiness *is* the metaphor) > metaphor elements > atmosphere |
+| **4. Scene Fusion** | Type is not pasted onto the image — it IS the scene: architecture, path, window, trace, reflection, dissolution. Word occupies 35–50% of frame; scene-world > word-structure > narrative detail. |
 | **5. Model Adaptation** | Naturally adapts to different AI models' text capabilities |
 | **6. Self-Evolution** | Feels feedback, diagnoses by intuition, iterates, learns your taste |
 
